@@ -1,0 +1,344 @@
+{
+  "comment": "Synthetic input of the session CSV golden (v0.22.0, Batch 7 module E). Captured from the unchanged seed 0f862e0 by calling the exportCsv branch of src/app/api/instructor/session/route.ts through a harness; the outputs are in sessionCsv.golden.json.",
+  "scenarios": [
+    {
+      "id": "affective_priming_assignment_reveal_repeats",
+      "note": "assignment factor of the design plus one stored beyond it, closesAtReveal (after_reveal column), device classes, repeat rows, negative numbers, numeric strings, a formula-trigger string, quotes/semicolon/newline, booleans, null and missing values, a summary key named like a fixed column, a version-like string",
+      "session": {
+        "sessionCode": "GOLDA1",
+        "taskName": "affective_priming",
+        "config": {},
+        "isTest": false
+      },
+      "summaries": [
+        {
+          "version": "1.0",
+          "sessionCode": "GOLDA1",
+          "taskName": "affective_priming",
+          "taskVersion": "1.0",
+          "summaryId": "c-2-s",
+          "clientId": "c-2",
+          "sentAtIso": "2026-11-08T10:02:00.000Z",
+          "summary": {
+            "meanRtCongruent": 512.25,
+            "meanRtIncongruent": 540.5,
+            "primingEffect": -28.25,
+            "accuracy": 0.9375,
+            "note": "=HYPERLINK(\"x\")",
+            "label": "a;b \"quoted\"\nnext",
+            "participant": "SHOULD-NOT-OVERWRITE",
+            "versionLike": "2.0",
+            "negativeString": "-2.4",
+            "flag": true,
+            "empty": null
+          },
+          "quality": {
+            "suspectRate": 0,
+            "timeoutRate": 0.03125,
+            "completedTrials": 64,
+            "focusLostRate": 0,
+            "isLowPrecision": false
+          },
+          "meta": {
+            "userAgent": "Mozilla/5.0",
+            "viewportWidth": 390,
+            "viewportHeight": 844
+          },
+          "assignment": {
+            "keyMapping": "positiveRight",
+            "legacyFactor": "b"
+          },
+          "deviceClass": "phone"
+        },
+        {
+          "version": "1.0",
+          "sessionCode": "GOLDA1",
+          "taskName": "affective_priming",
+          "taskVersion": "1.0",
+          "summaryId": "c-1-s",
+          "clientId": "c-1",
+          "sentAtIso": "2026-11-08T10:01:00.000Z",
+          "summary": {
+            "meanRtCongruent": 498,
+            "meanRtIncongruent": 530.125,
+            "primingEffect": -32.125,
+            "accuracy": 1,
+            "note": "-cmd|' /C calc'!A0",
+            "label": "plain",
+            "extraOnlyHere": 3.5
+          },
+          "quality": {
+            "suspectRate": 0.015625,
+            "timeoutRate": 0,
+            "completedTrials": 64,
+            "focusLostRate": 0.1,
+            "isLowPrecision": true
+          },
+          "meta": {
+            "userAgent": "Mozilla/5.0",
+            "viewportWidth": 1280,
+            "viewportHeight": 800
+          },
+          "assignment": {
+            "keyMapping": "positiveLeft"
+          },
+          "deviceClass": "laptop"
+        },
+        {
+          "version": "1.0",
+          "sessionCode": "GOLDA1",
+          "taskName": "affective_priming",
+          "taskVersion": "1.0",
+          "summaryId": "c-3-s",
+          "clientId": "c-3",
+          "sentAtIso": "2026-11-08T10:05:00.000Z",
+          "summary": {
+            "meanRtCongruent": 600.0001,
+            "meanRtIncongruent": 580,
+            "primingEffect": 20.9999,
+            "accuracy": 0.5
+          },
+          "quality": {
+            "suspectRate": 0,
+            "timeoutRate": 0,
+            "completedTrials": 64,
+            "focusLostRate": 0,
+            "isLowPrecision": false
+          },
+          "meta": {
+            "userAgent": "Mozilla/5.0",
+            "viewportWidth": 768,
+            "viewportHeight": 1024
+          },
+          "afterReveal": true
+        },
+        {
+          "version": "1.0",
+          "sessionCode": "GOLDA1",
+          "taskName": "affective_priming",
+          "taskVersion": "1.0",
+          "summaryId": "c-4-s",
+          "clientId": "c-4",
+          "summary": {
+            "meanRtCongruent": -0.5,
+            "primingEffect": 1e-07,
+            "accuracy": 0
+          },
+          "quality": {
+            "suspectRate": 0,
+            "timeoutRate": 0,
+            "completedTrials": 10,
+            "focusLostRate": 0,
+            "isLowPrecision": false
+          },
+          "meta": {
+            "userAgent": "Mozilla/5.0",
+            "viewportWidth": 390,
+            "viewportHeight": 844
+          },
+          "deviceClass": "tablet"
+        }
+      ],
+      "repeats": [
+        {
+          "version": "1.0",
+          "sessionCode": "GOLDA1",
+          "taskName": "affective_priming",
+          "taskVersion": "1.0",
+          "summaryId": "c-1-s",
+          "clientId": "c-1",
+          "sentAtIso": "2026-11-08T10:09:00.000Z",
+          "summary": {
+            "meanRtCongruent": 470.75,
+            "meanRtIncongruent": 505,
+            "primingEffect": -34.25,
+            "accuracy": 0.96875,
+            "repeat": true
+          },
+          "quality": {
+            "suspectRate": 0,
+            "timeoutRate": 0,
+            "completedTrials": 64,
+            "focusLostRate": 0,
+            "isLowPrecision": false
+          },
+          "meta": {
+            "userAgent": "Mozilla/5.0",
+            "viewportWidth": 1280,
+            "viewportHeight": 800
+          },
+          "assignment": {
+            "keyMapping": "positiveLeft"
+          },
+          "deviceClass": "laptop"
+        },
+        {
+          "version": "1.0",
+          "sessionCode": "GOLDA1",
+          "taskName": "affective_priming",
+          "taskVersion": "1.0",
+          "summaryId": "c-9-s",
+          "clientId": "c-9",
+          "sentAtIso": "2026-11-08T10:10:00.000Z",
+          "summary": {
+            "meanRtCongruent": 1,
+            "repeat": true
+          },
+          "quality": {
+            "suspectRate": 0,
+            "timeoutRate": 0,
+            "completedTrials": 1,
+            "focusLostRate": 0,
+            "isLowPrecision": false
+          },
+          "meta": {
+            "userAgent": "Mozilla/5.0",
+            "viewportWidth": 1,
+            "viewportHeight": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "stroop_short_rehearsal_simulated",
+      "note": "rehearsal session (isTest): simulated column from the simulated user agent, TESTDATA filename, no assignment, no after_reveal",
+      "session": {
+        "sessionCode": "GOLDB2",
+        "taskName": "stroop_short",
+        "config": {},
+        "isTest": true
+      },
+      "summaries": [
+        {
+          "version": "1.0",
+          "sessionCode": "GOLDB2",
+          "taskName": "stroop_short",
+          "taskVersion": "1.0",
+          "summaryId": "s-1-s",
+          "clientId": "s-1",
+          "sentAtIso": "2026-11-08T11:00:00.000Z",
+          "summary": {
+            "congruentRt": 610.5,
+            "incongruentRt": 702.25,
+            "stroopEffect": 91.75,
+            "accuracy": 0.95
+          },
+          "quality": {
+            "suspectRate": 0,
+            "timeoutRate": 0,
+            "completedTrials": 40,
+            "focusLostRate": 0,
+            "isLowPrecision": false
+          },
+          "meta": {
+            "userAgent": "Mozilla/5.0 (instructor dry run)",
+            "viewportWidth": 1280,
+            "viewportHeight": 800
+          },
+          "deviceClass": "laptop"
+        },
+        {
+          "version": "1.0",
+          "sessionCode": "GOLDB2",
+          "taskName": "stroop_short",
+          "taskVersion": "1.0",
+          "summaryId": "s-2-s",
+          "clientId": "s-2",
+          "sentAtIso": "2026-11-08T11:00:01.000Z",
+          "summary": {
+            "congruentRt": 655,
+            "incongruentRt": 640.5,
+            "stroopEffect": -14.5,
+            "accuracy": 1
+          },
+          "quality": {
+            "suspectRate": 0.025,
+            "timeoutRate": 0,
+            "completedTrials": 40,
+            "focusLostRate": 0,
+            "isLowPrecision": false
+          },
+          "meta": {
+            "userAgent": "cogclass-simulated-student",
+            "viewportWidth": 390,
+            "viewportHeight": 844
+          },
+          "deviceClass": "phone"
+        },
+        {
+          "version": "1.0",
+          "sessionCode": "GOLDB2",
+          "taskName": "stroop_short",
+          "taskVersion": "1.0",
+          "summaryId": "s-3-s",
+          "clientId": "s-3",
+          "sentAtIso": "2026-11-08T11:00:02.000Z",
+          "summary": {
+            "congruentRt": 700.125,
+            "incongruentRt": 800,
+            "stroopEffect": 99.875,
+            "accuracy": 0.875
+          },
+          "quality": {
+            "suspectRate": 0,
+            "timeoutRate": 0.05,
+            "completedTrials": 40,
+            "focusLostRate": 0.2,
+            "isLowPrecision": true
+          },
+          "meta": {
+            "userAgent": "cogclass-simulated-student",
+            "viewportWidth": 390,
+            "viewportHeight": 844
+          }
+        }
+      ],
+      "repeats": []
+    },
+    {
+      "id": "digit_span_assignment_no_rows_assigned",
+      "note": "a design factor in the session config (digit span directionOrder) that no stored assignment carries: the column exists, the cells are empty",
+      "session": {
+        "sessionCode": "GOLDC3",
+        "taskName": "digit_span",
+        "config": {
+          "sequencesPerLength": 2,
+          "directionOrder": 0,
+          "forwardBlock": 1,
+          "backwardBlock": 1
+        },
+        "isTest": false
+      },
+      "summaries": [
+        {
+          "version": "1.0",
+          "sessionCode": "GOLDC3",
+          "taskName": "digit_span",
+          "taskVersion": "2.0",
+          "summaryId": "d-1-s",
+          "clientId": "d-1",
+          "sentAtIso": "2026-11-08T12:00:00.000Z",
+          "summary": {
+            "forwardSpan": 6,
+            "backwardSpan": 4.5,
+            "totalCorrect": 14
+          },
+          "quality": {
+            "suspectRate": 0,
+            "timeoutRate": 0,
+            "completedTrials": 14,
+            "focusLostRate": 0,
+            "isLowPrecision": false
+          },
+          "meta": {
+            "userAgent": "Mozilla/5.0",
+            "viewportWidth": 390,
+            "viewportHeight": 844
+          },
+          "deviceClass": "phone"
+        }
+      ],
+      "repeats": []
+    }
+  ]
+}

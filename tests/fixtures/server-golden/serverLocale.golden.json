@@ -1,0 +1,141 @@
+{
+  "comment": "The locale the unprefixed redirect stubs (/, /news, /try, /privacy, /instructor all gave 307 to /<locale>/...) and the root layout's <html lang> chose on the unchanged seed 0f862e0 (production build, curl), per cookie cognimize_locale and Accept-Language. `seed` is what the seed gave; `expected` is what getPreferredLocale gives since module E: the same, except the three rows marked with deviation (d) (DECISIONS-B7 §11), whose q-values disagree with their list order.",
+  "cases": [
+    {
+      "name": "none",
+      "cookie": null,
+      "acceptLanguage": null,
+      "seed": "en",
+      "expected": "en"
+    },
+    {
+      "name": "cookie_en",
+      "cookie": "en",
+      "acceptLanguage": null,
+      "seed": "en",
+      "expected": "en"
+    },
+    {
+      "name": "cookie_de",
+      "cookie": "de",
+      "acceptLanguage": null,
+      "seed": "de",
+      "expected": "de"
+    },
+    {
+      "name": "cookie_xx",
+      "cookie": "xx",
+      "acceptLanguage": null,
+      "seed": "en",
+      "expected": "en"
+    },
+    {
+      "name": "cookie_DE",
+      "cookie": "DE",
+      "acceptLanguage": null,
+      "seed": "de",
+      "expected": "de"
+    },
+    {
+      "name": "cookie_de-AT",
+      "cookie": "de-AT",
+      "acceptLanguage": null,
+      "seed": "de",
+      "expected": "de"
+    },
+    {
+      "name": "cookie_fr",
+      "cookie": "fr",
+      "acceptLanguage": null,
+      "seed": "en",
+      "expected": "en"
+    },
+    {
+      "name": "al_en-US",
+      "cookie": null,
+      "acceptLanguage": "en-US",
+      "seed": "en",
+      "expected": "en"
+    },
+    {
+      "name": "al_de-AT",
+      "cookie": null,
+      "acceptLanguage": "de-AT",
+      "seed": "de",
+      "expected": "de"
+    },
+    {
+      "name": "al_fr-FR,fr;q=0.9,de;q=0.5",
+      "cookie": null,
+      "acceptLanguage": "fr-FR,fr;q=0.9,de;q=0.5",
+      "seed": "de",
+      "expected": "de"
+    },
+    {
+      "name": "al_fr;q=0.5, de;q=0.9",
+      "cookie": null,
+      "acceptLanguage": "fr;q=0.5, de;q=0.9",
+      "seed": "de",
+      "expected": "de"
+    },
+    {
+      "name": "al_de;q=0.1, en;q=0.9",
+      "cookie": null,
+      "acceptLanguage": "de;q=0.1, en;q=0.9",
+      "seed": "de",
+      "expected": "en",
+      "deviation": "(d) Accept-Language sorted by q: the seed took the list order"
+    },
+    {
+      "name": "al_en;q=0.2, de;q=0.8",
+      "cookie": null,
+      "acceptLanguage": "en;q=0.2, de;q=0.8",
+      "seed": "en",
+      "expected": "de",
+      "deviation": "(d) Accept-Language sorted by q: the seed took the list order"
+    },
+    {
+      "name": "al_en;q=0, de",
+      "cookie": null,
+      "acceptLanguage": "en;q=0, de",
+      "seed": "en",
+      "expected": "de",
+      "deviation": "(d) Accept-Language sorted by q: the seed took the list order"
+    },
+    {
+      "name": "al_*",
+      "cookie": null,
+      "acceptLanguage": "*",
+      "seed": "en",
+      "expected": "en"
+    },
+    {
+      "name": "al_de-DE,de;q=0.9,en;q=0.8",
+      "cookie": null,
+      "acceptLanguage": "de-DE,de;q=0.9,en;q=0.8",
+      "seed": "de",
+      "expected": "de"
+    },
+    {
+      "name": "al_garbage",
+      "cookie": null,
+      "acceptLanguage": ";;,q=,de;q=abc",
+      "seed": "de",
+      "expected": "de"
+    },
+    {
+      "name": "cookie_xx+al_de",
+      "cookie": "xx",
+      "acceptLanguage": "de",
+      "seed": "de",
+      "expected": "de"
+    },
+    {
+      "name": "cookie_en+al_de",
+      "cookie": "en",
+      "acceptLanguage": "de",
+      "seed": "en",
+      "expected": "en"
+    }
+  ]
+}

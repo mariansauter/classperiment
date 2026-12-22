@@ -1,0 +1,81 @@
+import { section, type TaskRuntimeCopyEntry } from "../types"
+
+// No entry may match a word of the material (affectivePrimingMaterials.ts):
+// the stimulus words pass through this table too (tests/affectivePriming.test.ts).
+export default {
+    instructions: section({
+        "Classifying words": "Classificare parole",
+        "You will see two words in quick succession. Classify the second word as positive or negative as quickly and accurately as possible. Ignore the first word.": "Vedrai due parole, una subito dopo l’altra. Classifica la seconda come positiva o negativa, il più velocemente possibile, cercando di non sbagliare. Non badare alla prima parola.",
+        "Use the keys F and J or, on a touch screen, the two side buttons. Your response keys stay the same throughout.": "Usa i tasti F e J oppure, su uno schermo touch, i due pulsanti laterali. L’assegnazione dei tasti resta la stessa per tutto il compito.",
+        "You will practise before three short sections. In a classroom session, the explanation and results appear after the instructor releases them.": "Prima delle tre brevi sezioni c’è una fase di pratica. In aula, spiegazione e risultati compaiono solo quando vengono mostrati a tutto il gruppo.",
+        // the example sentence around the two practice words (spans with lang="de")
+        "Example: ": "Esempio: ",
+        " = positive, ": " = positivo, ",
+        " = negative.": " = negativo.",
+        "Total trials: 12 practice trials, then 96 in 3 sections": "Prove totali: 12 di pratica, poi 96 in 3 sezioni"
+    }),
+    runner: section({
+        "F / left means positive; J / right means negative.": "F / sinistra vuol dire positivo; J / destra vuol dire negativo.",
+        "F / left means negative; J / right means positive.": "F / sinistra vuol dire negativo; J / destra vuol dire positivo.",
+        "First 12 practice trials with feedback, then three sections of 32 trials.": "Prima 12 prove di pratica in cui vedi se la risposta è corretta, poi tre sezioni da 32 prove.",
+        "Start practice": "Inizia la pratica",
+        "Positive": "Positivo",
+        "Negative": "Negativo",
+        "Left": "Sinistra",
+        "Right": "Destra",
+        "Section ": "Sezione ",
+        " of 3": " di 3",
+        " of 96 done": " di 96 completate",
+        "Practice": "Fase di pratica",
+        "Trial ": "Prova ",
+        " of 12": " di 12",
+        "Correct": "Corretto",
+        "Other category": "Era l’altra categoria",
+        "Please answer faster": "Rispondi più in fretta",
+        "The task paused: please use either the keys or the side buttons within a trial. Continue when you are ready.": "Il compito si è fermato: in una stessa prova usa solo i tasti o solo i pulsanti laterali. Continua quando vuoi.",
+        "The task paused because the page was in the background or not in focus. Continue when you are ready.": "Il compito è in pausa perché la pagina era in secondo piano o non attiva. Continua quando vuoi.",
+        "Continue": "Continua",
+        "The practice is over. In the sections there is no feedback after individual answers. The mapping stays the same.": "La fase di pratica è finita. Nelle sezioni non vedi più se ogni singola risposta è corretta. L’assegnazione dei tasti resta la stessa.",
+        "Section 1 of 3 – Start": "Inizia la sezione 1 di 3",
+        "Please check the mapping once more.": "Ricontrolla l’assegnazione dei tasti.",
+        "Repeat practice": "Ripeti la pratica",
+        "The mapping was not yet secure enough during the practice, so the task ends here without the main part. Your participation is counted.": "Nella fase di pratica l’assegnazione dei tasti non era ancora abbastanza sicura, quindi il compito finisce qui, senza la parte principale. La tua partecipazione viene comunque conteggiata.",
+        "Pause – continue with section 2 of 3": "Pausa: continua con la sezione 2 di 3",
+        "Pause – continue with section 3 of 3": "Pausa: continua con la sezione 3 di 3",
+        "Done. Thank you.": "Fine, grazie!",
+        // the example of the preview: a practice word and its category
+        "positive": "positivo",
+        "negative": "negativo"
+    }),
+    summary: section({
+        "Affective / evaluative priming": "Priming affettivo / valutativo",
+        "Your observed difference is": "La differenza che hai ottenuto è di",
+        ": mismatching minus matching word pairs.": ": coppie di parole non concordanti meno coppie concordanti.",
+        "This describes this run. A single run does not show a stable trait of yours.": "Il risultato vale solo per questa volta: una sola esecuzione non mostra una tua caratteristica stabile.",
+        "For your run, there are not enough valid answers in at least one condition. Your participation is counted in the progress.": "In almeno una condizione le tue risposte valide non bastano. La tua partecipazione viene comunque conteggiata nell’avanzamento.",
+        "Difference": "Differenza",
+        "practice not passed: no main part": "fase di pratica non superata: niente parte principale",
+        "not all 96 trials completed": "non tutte le 96 prove completate",
+        "fewer than 12 usable answers in a condition": "meno di 12 risposte utilizzabili in una condizione",
+        "mismatching minus matching": "non concordanti meno concordanti",
+        "Evaluation matches": "Valutazione concordante",
+        "Evaluation does not match": "Valutazione non concordante",
+        "mean of two medians": "media di due mediane",
+        "Accuracy": "Accuratezza",
+        "all valid trials": "tutte le prove valide",
+        "First word → second word": "Prima parola → seconda parola",
+        "Median": "Mediana",
+        "Correct / valid": "Corrette / valide",
+        "Usable": "Utilizzabili",
+        "Errors": "Errori",
+        "Timeouts": "Fuori tempo",
+        "Under 200 ms": "Sotto 200 ms",
+        "Technical": "Problemi tecnici",
+        "positive → positive": "positivo → positivo",
+        "negative → negative": "negativo → negativo",
+        "positive → negative": "positivo → negativo",
+        "negative → positive": "negativo → positivo",
+        "Usable: correct answers from 200 to 1800 ms in valid trials; at least 12 per condition are needed.": "Utilizzabili: risposte corrette tra 200 e 1800 ms nelle prove valide; ne servono almeno 12 per condizione.",
+        "Presses before the second word:": "Tasti premuti prima della seconda parola:"
+    })
+} satisfies TaskRuntimeCopyEntry

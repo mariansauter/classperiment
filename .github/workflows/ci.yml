@@ -1,0 +1,57 @@
+name: CI
+
+on:
+    push:
+        branches:
+            - main
+            - develop
+    pull_request:
+
+# the checks only read the repository; pull requests from forks get no more
+permissions:
+    contents: read
+
+jobs:
+    ci:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  persist-credentials: false
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 24
+                  cache: npm
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Lint
+              run: npm run lint
+
+            - name: Smoke checks
+              run: npm run test:smoke
+
+            - name: Unit tests
+              run: npm test
+
+            - name: Build
+              run: npm run build
+
+            # v0.22.0: the production build routes exactly the live locales
+            # (v0.23: en, de, fr, es, pt-BR, it; no /fr-XA); the script also
+            # fails when an env file of the app sets the preview variable
+            - name: Production locales
+              run: node scripts/i18n/assertProductionLocales.cjs
+
+            # the same app with the pseudo locale, as reviewers build it
+            # locally; must build and route it (never deployed). Until v0.23
+            # this built fr and es, which are live now.
+            - name: Preview build (fr-XA)
+              env:
+                  NEXT_PUBLIC_PREVIEW_LOCALES: fr-XA
+              run: npm run build
+
+            - name: Preview locales
+              run: node scripts/i18n/assertProductionLocales.cjs --preview=fr-XA

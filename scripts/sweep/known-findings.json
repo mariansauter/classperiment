@@ -1,0 +1,4 @@
+{
+    "about": "Known layout-sweep findings (owner decision 27, v0.22.0). layout_sweep.py reports a finding that matches an entry (one rule on one page, viewport and locale with every element that breaks it; locale, page, viewport, rule equal and the entry's detail inside the detail of one of those elements) in the section 'Known findings (Batch 8)' and does not fail on it; an entry that did not occur although the run swept its locale, page and viewport against the English baseline is reported as resolved: then remove it here. Seeded from the final sweep of module X (2026-11-09). See scripts/sweep/README.md.",
+    "findings": []
+}

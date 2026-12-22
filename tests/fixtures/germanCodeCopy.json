@@ -1,0 +1,1694 @@
+{
+ "allais_choices": [
+  {
+   "path": "comprehension.status",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "comprehension.confirm",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "comprehension.skip",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "ended",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "progress",
+   "sections": [
+    "runner"
+   ],
+   "args": [
+    [
+     1
+    ],
+    [
+     2
+    ]
+   ]
+  },
+  {
+   "path": "offerLabel",
+   "sections": [
+    "runner",
+    "summary"
+   ],
+   "args": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ],
+    [
+     "C"
+    ],
+    [
+     "D"
+    ]
+   ]
+  },
+  {
+   "path": "skip",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "save",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "saved",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "result.title",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.endedNote",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.choicesTitle",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.pairLabel",
+   "sections": [
+    "summary"
+   ],
+   "args": [
+    [
+     1
+    ],
+    [
+     2
+    ]
+   ]
+  },
+  {
+   "path": "result.equalAnswer",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.skippedAnswer",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.combinationLabel",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.combination",
+   "sections": [
+    "summary"
+   ],
+   "args": [
+    [
+     "A",
+     "C"
+    ],
+    [
+     "A",
+     "D"
+    ],
+    [
+     "A",
+     "equal"
+    ],
+    [
+     "A",
+     "skipped"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "B",
+     "equal"
+    ],
+    [
+     "B",
+     "skipped"
+    ],
+    [
+     "equal",
+     "C"
+    ],
+    [
+     "equal",
+     "D"
+    ],
+    [
+     "equal",
+     "equal"
+    ],
+    [
+     "equal",
+     "skipped"
+    ],
+    [
+     "skipped",
+     "C"
+    ],
+    [
+     "skipped",
+     "D"
+    ],
+    [
+     "skipped",
+     "equal"
+    ],
+    [
+     "skipped",
+     "skipped"
+    ]
+   ]
+  },
+  {
+   "path": "result.noScore",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "resolution.title",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "resolution.intro",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "resolution.pairHeader",
+   "sections": [
+    "summary"
+   ],
+   "args": [
+    [
+     1
+    ],
+    [
+     2
+    ]
+   ]
+  },
+  {
+   "path": "resolution.sentences",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "expected",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "singleDraw",
+   "sections": [
+    "runner"
+   ]
+  }
+ ],
+ "counting_bounces": [
+  {
+   "path": "start.heading",
+   "sections": [
+    "runner"
+   ],
+   "args": [
+    [
+     "white"
+    ],
+    [
+     "black"
+    ]
+   ]
+  },
+  {
+   "path": "start.countThese",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "start.notThese",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "start.reducedMotion",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "start.next",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "status",
+   "sections": [
+    "runner"
+   ],
+   "args": [
+    [
+     1,
+     "white"
+    ],
+    [
+     2,
+     "white"
+    ],
+    [
+     3,
+     "white"
+    ],
+    [
+     1,
+     "black"
+    ],
+    [
+     2,
+     "black"
+    ],
+    [
+     3,
+     "black"
+    ],
+    [
+     4,
+     "white"
+    ]
+   ]
+  },
+  {
+   "path": "startRound",
+   "sections": [
+    "runner"
+   ],
+   "args": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ]
+   ]
+  },
+  {
+   "path": "restartRound",
+   "sections": [
+    "runner"
+   ],
+   "args": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ]
+   ]
+  },
+  {
+   "path": "interruptedRestart",
+   "sections": [
+    "runner"
+   ],
+   "args": [
+    [
+     "hidden"
+    ],
+    [
+     "width"
+    ],
+    [
+     "zoom"
+    ],
+    [
+     "pinch"
+    ],
+    [
+     "orientation"
+    ],
+    [
+     "stage"
+    ]
+   ]
+  },
+  {
+   "path": "interruptedContinue",
+   "sections": [
+    "runner"
+   ],
+   "args": [
+    [
+     "hidden"
+    ],
+    [
+     "width"
+    ],
+    [
+     "zoom"
+    ],
+    [
+     "pinch"
+    ],
+    [
+     "orientation"
+    ],
+    [
+     "stage"
+    ]
+   ]
+  },
+  {
+   "path": "scrollHint",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "fieldName",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "count.hint",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "count.next",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "report3.heading",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "shape3.heading",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "seen4.heading",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "familiarity.heading",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "save",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "skip",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "continueLabel",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "done",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "end",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "result.title",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.resolution",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.group",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.yesCross",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.yesOther",
+   "sections": [
+    "summary"
+   ],
+   "args": [
+    [
+     "cross"
+    ],
+    [
+     "letterE"
+    ],
+    [
+     "circle"
+    ],
+    [
+     "triangle"
+    ]
+   ]
+  },
+  {
+   "path": "result.yesNone",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.noCross",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.noOther",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.noAnswer",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.round4Shape",
+   "sections": [
+    "summary"
+   ],
+   "args": [
+    [
+     "cross"
+    ],
+    [
+     "letterE"
+    ],
+    [
+     "circle"
+    ],
+    [
+     "triangle"
+    ]
+   ]
+  },
+  {
+   "path": "result.round4Nothing",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.tableCaption",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.tableHeader",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.roundLabel",
+   "sections": [
+    "summary"
+   ],
+   "args": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ]
+   ]
+  },
+  {
+   "path": "result.reasons",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "replay",
+   "sections": [
+    "summary"
+   ]
+  }
+ ],
+ "endowment_hypothetical": [
+  {
+   "path": "title",
+   "sections": [
+    "instructions"
+   ]
+  },
+  {
+   "path": "notebookLabel",
+   "sections": [
+    "runner",
+    "summary"
+   ]
+  },
+  {
+   "path": "amountLabel",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "extraOptionsLabel",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "outOfRange",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "formatError",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "finalHint",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "check.reshowLabel",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "check.failedEnd",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "rolePageLabel",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "checkPageLabel",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "pricePageLabel",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "awarePageLabel",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "continueLabel",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "doneLine",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "summary.heading",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "summary.answers",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "summary.roleLabel",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "summary.roleDescriptions",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "summary.awarenessLabel",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "summary.awarenessNotAsked",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "summary.repeatNote",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "summary.objectLabel",
+   "sections": [
+    "summary"
+   ]
+  }
+ ],
+ "mouselab_search": [
+  {
+   "path": "runner.start",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "runner.startPractice",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "runner.skipTask",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "runner.practiceHeading",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "runner.practiceHint",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "runner.practiceNote",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "runner.save",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "runner.transition",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "runner.transitionButton",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "runner.decisionHeading",
+   "sections": [
+    "runner"
+   ],
+   "args": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ]
+   ]
+  },
+  {
+   "path": "runner.gridDescription",
+   "sections": [
+    "runner"
+   ],
+   "args": [
+    [
+     2
+    ],
+    [
+     5
+    ]
+   ]
+  },
+  {
+   "path": "runner.practiceGridDescription",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "runner.done",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "runner.end",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "result.title",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.skipped",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.smallTile",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.largeTile",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.differenceTile",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.siSmallTile",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.siLargeTile",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.openingsTile",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.pointsUnit",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.searchHeading",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.chosen",
+   "sections": [
+    "summary"
+   ],
+   "args": [
+    [
+     "A"
+    ],
+    [
+     "B"
+    ],
+    [
+     "C"
+    ],
+    [
+     "D"
+    ],
+    [
+     "E"
+    ]
+   ]
+  },
+  {
+   "path": "result.searchNote",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.noSearch",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.aborted",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.repeat",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.debriefing",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "panel.board",
+   "sections": [
+    "summary"
+   ],
+   "args": [
+    [
+     "S1"
+    ],
+    [
+     "S2"
+    ],
+    [
+     "L1"
+    ],
+    [
+     "L2"
+    ]
+   ]
+  },
+  {
+   "path": "panel.room",
+   "sections": [
+    "summary"
+   ],
+   "args": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ]
+   ]
+  },
+  {
+   "path": "panel.chosen",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "panel.note",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "panel.noData",
+   "sections": [
+    "summary"
+   ]
+  }
+ ],
+ "risky_lotteries": [
+  {
+   "path": "comprehension.status",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "comprehension.confirm",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "comprehension.skip",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "ended",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "continueLabel",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "skip",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "save",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "end",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "prior.status",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "prior.save",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "saved",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "progress",
+   "sections": [
+    "runner"
+   ],
+   "args": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ],
+    [
+     10
+    ],
+    [
+     11
+    ],
+    [
+     12
+    ],
+    [
+     13
+    ],
+    [
+     14
+    ]
+   ]
+  },
+  {
+   "path": "result.title",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.repeat",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.gainsTile",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.lossesTile",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.differenceTile",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.pointsUnit",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.tableCaption",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.tableHeader",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.expectedValue",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.checksOut",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.tooFew",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.endedEarly",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.endedBefore",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.notSolved",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.cell.lottery",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.cell.sure",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.cell.skipped",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "panel.title",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "panel.columns",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "panel.stepOne",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "panel.show",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "panel.hide",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "panel.axis.outcome",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "panel.axis.gain",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "panel.axis.value",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "panel.text",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.pattern",
+   "sections": [
+    "summary"
+   ],
+   "args": [
+    [
+     "sure",
+     "sure"
+    ],
+    [
+     "sure",
+     "even"
+    ],
+    [
+     "sure",
+     "lottery"
+    ],
+    [
+     "even",
+     "sure"
+    ],
+    [
+     "even",
+     "even"
+    ],
+    [
+     "even",
+     "lottery"
+    ],
+    [
+     "lottery",
+     "sure"
+    ],
+    [
+     "lottery",
+     "even"
+    ],
+    [
+     "lottery",
+     "lottery"
+    ]
+   ]
+  },
+  {
+   "path": "result.pairLabel",
+   "sections": [
+    "summary"
+   ],
+   "args": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     6
+    ]
+   ]
+  },
+  {
+   "path": "result.controls",
+   "sections": [
+    "summary"
+   ],
+   "args": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     2
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     2,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     0
+    ],
+    [
+     2,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "path": "panel.lotteryText",
+   "sections": [
+    "summary"
+   ],
+   "args": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     6
+    ]
+   ]
+  },
+  {
+   "path": "domainLine",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "note",
+   "sections": [
+    "runner"
+   ]
+  }
+ ],
+ "repeated_pair_choices": [
+  {
+   "path": "intro",
+   "sections": [
+    "instructions"
+   ]
+  },
+  {
+   "path": "comprehensionEnd",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "teachingSentence",
+   "sections": [
+    "summary"
+   ]
+  }
+ ],
+ "wason_selection": [
+  {
+   "path": "problems.letter.progress",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "problems.drink.progress",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "problems.letter.name",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "problems.drink.name",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "problems.letter.resultHeading",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "problems.drink.resultHeading",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "problems.letter.reasons",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "problems.drink.reasons",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "hint",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "noneSelected",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "selectedWord",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "save",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "skip",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "familiarity.heading",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "familiarity.save",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "familiarity.skip",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "saved",
+   "sections": [
+    "runner"
+   ]
+  },
+  {
+   "path": "result.title",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.chose",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.notChose",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.matches",
+   "sections": [
+    "summary"
+   ],
+   "args": [
+    [
+     true
+    ],
+    [
+     false
+    ]
+   ]
+  },
+  {
+   "path": "result.skipped",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.pageLeft",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.carryOver",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "result.familiarity",
+   "sections": [
+    "summary"
+   ],
+   "args": [
+    [
+     ""
+    ]
+   ]
+  },
+  {
+   "path": "result.familiarityAnswers",
+   "sections": [
+    "summary"
+   ]
+  },
+  {
+   "path": "panel",
+   "sections": [
+    "summary"
+   ]
+  }
+ ]
+}

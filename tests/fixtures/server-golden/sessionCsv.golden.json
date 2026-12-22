@@ -1,0 +1,116 @@
+{
+  "comment": "Outputs of the exportCsv branch of src/app/api/instructor/session/route.ts on the unchanged seed 0f862e0 for sessionCsv.input.json: response body (UTF-8 BOM included) and the filename without its date, per body.locale value. en, de and a missing locale are frozen. Since step 2 (module E) the route reads the explicit locale through matchLocale, so the non-canonical values DE and de-AT (which no client sends; the dashboard sends useLocale()) now give the German flavour: their expected output is the de body (see tests/sessionCsv.golden.test.ts). v0.25.0 (owner decisions 1 and 2): the en, de, missing and number bodies were regenerated with the new columns (task, task_version, app_version, in_class_result, ui_locale, material_language, setting_*), app_version given as 1.0.0-golden; the old columns kept their values byte for byte, which the regeneration checked cell by cell. The DE, de-AT and fr bodies stay the seed's and are no longer compared. v0.25.0 review: setting_practiceTrials of the stroop scenario is 0, as its runner reads a stored config without practiceTrials (src/lib/tasks/storedSessionConfig.ts); nothing else changed.",
+  "scenarios": {
+    "affective_priming_assignment_reveal_repeats": {
+      "en": {
+        "status": 200,
+        "filename": "attachment; filename=\"classperiment_affective_priming_GOLDA1_<date>.csv\"",
+        "body": "﻿task,task_version,app_version,participant,submittedAtIso,assigned_keyMapping,assigned_legacyFactor,device_class,after_reveal,in_class_result,ui_locale,material_language,meanRtCongruent,primingEffect,accuracy,meanRtIncongruent,note,label,extraOnlyHere,versionLike,negativeString,flag,empty,repeat,quality_suspectRate,quality_timeoutRate,quality_completedTrials,quality_focusLostRate,quality_isLowPrecision\r\naffective_priming,1.0,1.0.0-golden,P001,,,,tablet,false,true,,,-0.5,1e-7,0,,,,,,,,,,0,0,10,0,false\r\naffective_priming,1.0,1.0.0-golden,P002,2026-11-08T10:01:00.000Z,positiveLeft,,laptop,false,true,,,498,-32.125,1,530.125,'-cmd|' /C calc'!A0,plain,3.5,,,,,,0.015625,0,64,0.1,true\r\naffective_priming,1.0,1.0.0-golden,P002,2026-11-08T10:09:00.000Z,positiveLeft,,laptop,false,false,,,470.75,-34.25,0.96875,505,,,,,,,,true,0,0,64,0,false\r\naffective_priming,1.0,1.0.0-golden,P003,2026-11-08T10:02:00.000Z,positiveRight,b,phone,false,true,,,512.25,-28.25,0.9375,540.5,\"'=HYPERLINK(\"\"x\"\")\",\"a;b \"\"quoted\"\"\nnext\",,2.0,-2.4,true,,,0,0.03125,64,0,false\r\naffective_priming,1.0,1.0.0-golden,P004,2026-11-08T10:05:00.000Z,,,unknown,true,false,,,600.0001,20.9999,0.5,580,,,,,,,,,0,0,64,0,false\r\n"
+      },
+      "de": {
+        "status": 200,
+        "filename": "attachment; filename=\"classperiment_affective_priming_GOLDA1_<date>.csv\"",
+        "body": "﻿task;task_version;app_version;participant;submittedAtIso;assigned_keyMapping;assigned_legacyFactor;device_class;after_reveal;in_class_result;ui_locale;material_language;meanRtCongruent;primingEffect;accuracy;meanRtIncongruent;note;label;extraOnlyHere;versionLike;negativeString;flag;empty;repeat;quality_suspectRate;quality_timeoutRate;quality_completedTrials;quality_focusLostRate;quality_isLowPrecision\r\naffective_priming;1.0;1.0.0-golden;P001;;;;tablet;false;true;;;\"-0,5\";1e-7;0;;;;;;;;;;0;0;10;0;false\r\naffective_priming;1.0;1.0.0-golden;P002;2026-11-08T10:01:00.000Z;positiveLeft;;laptop;false;true;;;498;\"-32,125\";1;\"530,125\";'-cmd|' /C calc'!A0;plain;\"3,5\";;;;;;\"0,015625\";0;64;\"0,1\";true\r\naffective_priming;1.0;1.0.0-golden;P002;2026-11-08T10:09:00.000Z;positiveLeft;;laptop;false;false;;;\"470,75\";\"-34,25\";\"0,96875\";505;;;;;;;;true;0;0;64;0;false\r\naffective_priming;1.0;1.0.0-golden;P003;2026-11-08T10:02:00.000Z;positiveRight;b;phone;false;true;;;\"512,25\";\"-28,25\";\"0,9375\";\"540,5\";\"'=HYPERLINK(\"\"x\"\")\";\"a;b \"\"quoted\"\"\nnext\";;\"2,0\";\"-2,4\";true;;;0;\"0,03125\";64;0;false\r\naffective_priming;1.0;1.0.0-golden;P004;2026-11-08T10:05:00.000Z;;;unknown;true;false;;;\"600,0001\";\"20,9999\";\"0,5\";580;;;;;;;;;0;0;64;0;false\r\n"
+      },
+      "missing": {
+        "status": 200,
+        "filename": "attachment; filename=\"classperiment_affective_priming_GOLDA1_<date>.csv\"",
+        "body": "﻿task,task_version,app_version,participant,submittedAtIso,assigned_keyMapping,assigned_legacyFactor,device_class,after_reveal,in_class_result,ui_locale,material_language,meanRtCongruent,primingEffect,accuracy,meanRtIncongruent,note,label,extraOnlyHere,versionLike,negativeString,flag,empty,repeat,quality_suspectRate,quality_timeoutRate,quality_completedTrials,quality_focusLostRate,quality_isLowPrecision\r\naffective_priming,1.0,1.0.0-golden,P001,,,,tablet,false,true,,,-0.5,1e-7,0,,,,,,,,,,0,0,10,0,false\r\naffective_priming,1.0,1.0.0-golden,P002,2026-11-08T10:01:00.000Z,positiveLeft,,laptop,false,true,,,498,-32.125,1,530.125,'-cmd|' /C calc'!A0,plain,3.5,,,,,,0.015625,0,64,0.1,true\r\naffective_priming,1.0,1.0.0-golden,P002,2026-11-08T10:09:00.000Z,positiveLeft,,laptop,false,false,,,470.75,-34.25,0.96875,505,,,,,,,,true,0,0,64,0,false\r\naffective_priming,1.0,1.0.0-golden,P003,2026-11-08T10:02:00.000Z,positiveRight,b,phone,false,true,,,512.25,-28.25,0.9375,540.5,\"'=HYPERLINK(\"\"x\"\")\",\"a;b \"\"quoted\"\"\nnext\",,2.0,-2.4,true,,,0,0.03125,64,0,false\r\naffective_priming,1.0,1.0.0-golden,P004,2026-11-08T10:05:00.000Z,,,unknown,true,false,,,600.0001,20.9999,0.5,580,,,,,,,,,0,0,64,0,false\r\n"
+      },
+      "DE": {
+        "status": 200,
+        "filename": "attachment; filename=\"classperiment_affective_priming_GOLDA1_<date>.csv\"",
+        "body": "﻿participant,submittedAtIso,assigned_keyMapping,assigned_legacyFactor,device_class,after_reveal,meanRtCongruent,primingEffect,accuracy,meanRtIncongruent,note,label,extraOnlyHere,versionLike,negativeString,flag,empty,repeat,quality_suspectRate,quality_timeoutRate,quality_completedTrials,quality_focusLostRate,quality_isLowPrecision\r\nP001,,,,tablet,false,-0.5,1e-7,0,,,,,,,,,,0,0,10,0,false\r\nP002,2026-11-08T10:01:00.000Z,positiveLeft,,laptop,false,498,-32.125,1,530.125,'-cmd|' /C calc'!A0,plain,3.5,,,,,,0.015625,0,64,0.1,true\r\nP002,2026-11-08T10:09:00.000Z,positiveLeft,,laptop,false,470.75,-34.25,0.96875,505,,,,,,,,true,0,0,64,0,false\r\nP003,2026-11-08T10:02:00.000Z,positiveRight,b,phone,false,512.25,-28.25,0.9375,540.5,\"'=HYPERLINK(\"\"x\"\")\",\"a;b \"\"quoted\"\"\nnext\",,2.0,-2.4,true,,,0,0.03125,64,0,false\r\nP004,2026-11-08T10:05:00.000Z,,,unknown,true,600.0001,20.9999,0.5,580,,,,,,,,,0,0,64,0,false\r\n"
+      },
+      "de-AT": {
+        "status": 200,
+        "filename": "attachment; filename=\"classperiment_affective_priming_GOLDA1_<date>.csv\"",
+        "body": "﻿participant,submittedAtIso,assigned_keyMapping,assigned_legacyFactor,device_class,after_reveal,meanRtCongruent,primingEffect,accuracy,meanRtIncongruent,note,label,extraOnlyHere,versionLike,negativeString,flag,empty,repeat,quality_suspectRate,quality_timeoutRate,quality_completedTrials,quality_focusLostRate,quality_isLowPrecision\r\nP001,,,,tablet,false,-0.5,1e-7,0,,,,,,,,,,0,0,10,0,false\r\nP002,2026-11-08T10:01:00.000Z,positiveLeft,,laptop,false,498,-32.125,1,530.125,'-cmd|' /C calc'!A0,plain,3.5,,,,,,0.015625,0,64,0.1,true\r\nP002,2026-11-08T10:09:00.000Z,positiveLeft,,laptop,false,470.75,-34.25,0.96875,505,,,,,,,,true,0,0,64,0,false\r\nP003,2026-11-08T10:02:00.000Z,positiveRight,b,phone,false,512.25,-28.25,0.9375,540.5,\"'=HYPERLINK(\"\"x\"\")\",\"a;b \"\"quoted\"\"\nnext\",,2.0,-2.4,true,,,0,0.03125,64,0,false\r\nP004,2026-11-08T10:05:00.000Z,,,unknown,true,600.0001,20.9999,0.5,580,,,,,,,,,0,0,64,0,false\r\n"
+      },
+      "fr": {
+        "status": 200,
+        "filename": "attachment; filename=\"classperiment_affective_priming_GOLDA1_<date>.csv\"",
+        "body": "﻿participant,submittedAtIso,assigned_keyMapping,assigned_legacyFactor,device_class,after_reveal,meanRtCongruent,primingEffect,accuracy,meanRtIncongruent,note,label,extraOnlyHere,versionLike,negativeString,flag,empty,repeat,quality_suspectRate,quality_timeoutRate,quality_completedTrials,quality_focusLostRate,quality_isLowPrecision\r\nP001,,,,tablet,false,-0.5,1e-7,0,,,,,,,,,,0,0,10,0,false\r\nP002,2026-11-08T10:01:00.000Z,positiveLeft,,laptop,false,498,-32.125,1,530.125,'-cmd|' /C calc'!A0,plain,3.5,,,,,,0.015625,0,64,0.1,true\r\nP002,2026-11-08T10:09:00.000Z,positiveLeft,,laptop,false,470.75,-34.25,0.96875,505,,,,,,,,true,0,0,64,0,false\r\nP003,2026-11-08T10:02:00.000Z,positiveRight,b,phone,false,512.25,-28.25,0.9375,540.5,\"'=HYPERLINK(\"\"x\"\")\",\"a;b \"\"quoted\"\"\nnext\",,2.0,-2.4,true,,,0,0.03125,64,0,false\r\nP004,2026-11-08T10:05:00.000Z,,,unknown,true,600.0001,20.9999,0.5,580,,,,,,,,,0,0,64,0,false\r\n"
+      },
+      "number": {
+        "status": 200,
+        "filename": "attachment; filename=\"classperiment_affective_priming_GOLDA1_<date>.csv\"",
+        "body": "﻿task,task_version,app_version,participant,submittedAtIso,assigned_keyMapping,assigned_legacyFactor,device_class,after_reveal,in_class_result,ui_locale,material_language,meanRtCongruent,primingEffect,accuracy,meanRtIncongruent,note,label,extraOnlyHere,versionLike,negativeString,flag,empty,repeat,quality_suspectRate,quality_timeoutRate,quality_completedTrials,quality_focusLostRate,quality_isLowPrecision\r\naffective_priming,1.0,1.0.0-golden,P001,,,,tablet,false,true,,,-0.5,1e-7,0,,,,,,,,,,0,0,10,0,false\r\naffective_priming,1.0,1.0.0-golden,P002,2026-11-08T10:01:00.000Z,positiveLeft,,laptop,false,true,,,498,-32.125,1,530.125,'-cmd|' /C calc'!A0,plain,3.5,,,,,,0.015625,0,64,0.1,true\r\naffective_priming,1.0,1.0.0-golden,P002,2026-11-08T10:09:00.000Z,positiveLeft,,laptop,false,false,,,470.75,-34.25,0.96875,505,,,,,,,,true,0,0,64,0,false\r\naffective_priming,1.0,1.0.0-golden,P003,2026-11-08T10:02:00.000Z,positiveRight,b,phone,false,true,,,512.25,-28.25,0.9375,540.5,\"'=HYPERLINK(\"\"x\"\")\",\"a;b \"\"quoted\"\"\nnext\",,2.0,-2.4,true,,,0,0.03125,64,0,false\r\naffective_priming,1.0,1.0.0-golden,P004,2026-11-08T10:05:00.000Z,,,unknown,true,false,,,600.0001,20.9999,0.5,580,,,,,,,,,0,0,64,0,false\r\n"
+      }
+    },
+    "stroop_short_rehearsal_simulated": {
+      "en": {
+        "status": 200,
+        "filename": "attachment; filename=\"classperiment_TESTDATA_stroop_short_GOLDB2_<date>.csv\"",
+        "body": "﻿task,task_version,app_version,participant,submittedAtIso,simulated,device_class,in_class_result,ui_locale,material_language,congruentRt,incongruentRt,stroopEffect,accuracy,quality_suspectRate,quality_timeoutRate,quality_completedTrials,quality_focusLostRate,quality_isLowPrecision,setting_trialsCount,setting_timeoutMs,setting_practiceTrials\r\nstroop_short,1.0,1.0.0-golden,P001,2026-11-08T11:00:00.000Z,false,laptop,true,,,610.5,702.25,91.75,0.95,0,0,40,0,false,24,2000,0\r\nstroop_short,1.0,1.0.0-golden,P002,2026-11-08T11:00:01.000Z,true,phone,true,,,655,640.5,-14.5,1,0.025,0,40,0,false,24,2000,0\r\nstroop_short,1.0,1.0.0-golden,P003,2026-11-08T11:00:02.000Z,true,unknown,true,,,700.125,800,99.875,0.875,0,0.05,40,0.2,true,24,2000,0\r\n"
+      },
+      "de": {
+        "status": 200,
+        "filename": "attachment; filename=\"classperiment_TESTDATA_stroop_short_GOLDB2_<date>.csv\"",
+        "body": "﻿task;task_version;app_version;participant;submittedAtIso;simulated;device_class;in_class_result;ui_locale;material_language;congruentRt;incongruentRt;stroopEffect;accuracy;quality_suspectRate;quality_timeoutRate;quality_completedTrials;quality_focusLostRate;quality_isLowPrecision;setting_trialsCount;setting_timeoutMs;setting_practiceTrials\r\nstroop_short;1.0;1.0.0-golden;P001;2026-11-08T11:00:00.000Z;false;laptop;true;;;\"610,5\";\"702,25\";\"91,75\";\"0,95\";0;0;40;0;false;24;2000;0\r\nstroop_short;1.0;1.0.0-golden;P002;2026-11-08T11:00:01.000Z;true;phone;true;;;655;\"640,5\";\"-14,5\";1;\"0,025\";0;40;0;false;24;2000;0\r\nstroop_short;1.0;1.0.0-golden;P003;2026-11-08T11:00:02.000Z;true;unknown;true;;;\"700,125\";800;\"99,875\";\"0,875\";0;\"0,05\";40;\"0,2\";true;24;2000;0\r\n"
+      },
+      "missing": {
+        "status": 200,
+        "filename": "attachment; filename=\"classperiment_TESTDATA_stroop_short_GOLDB2_<date>.csv\"",
+        "body": "﻿task,task_version,app_version,participant,submittedAtIso,simulated,device_class,in_class_result,ui_locale,material_language,congruentRt,incongruentRt,stroopEffect,accuracy,quality_suspectRate,quality_timeoutRate,quality_completedTrials,quality_focusLostRate,quality_isLowPrecision,setting_trialsCount,setting_timeoutMs,setting_practiceTrials\r\nstroop_short,1.0,1.0.0-golden,P001,2026-11-08T11:00:00.000Z,false,laptop,true,,,610.5,702.25,91.75,0.95,0,0,40,0,false,24,2000,0\r\nstroop_short,1.0,1.0.0-golden,P002,2026-11-08T11:00:01.000Z,true,phone,true,,,655,640.5,-14.5,1,0.025,0,40,0,false,24,2000,0\r\nstroop_short,1.0,1.0.0-golden,P003,2026-11-08T11:00:02.000Z,true,unknown,true,,,700.125,800,99.875,0.875,0,0.05,40,0.2,true,24,2000,0\r\n"
+      },
+      "DE": {
+        "status": 200,
+        "filename": "attachment; filename=\"classperiment_TESTDATA_stroop_short_GOLDB2_<date>.csv\"",
+        "body": "﻿participant,submittedAtIso,simulated,device_class,congruentRt,incongruentRt,stroopEffect,accuracy,quality_suspectRate,quality_timeoutRate,quality_completedTrials,quality_focusLostRate,quality_isLowPrecision\r\nP001,2026-11-08T11:00:00.000Z,false,laptop,610.5,702.25,91.75,0.95,0,0,40,0,false\r\nP002,2026-11-08T11:00:01.000Z,true,phone,655,640.5,-14.5,1,0.025,0,40,0,false\r\nP003,2026-11-08T11:00:02.000Z,true,unknown,700.125,800,99.875,0.875,0,0.05,40,0.2,true\r\n"
+      },
+      "de-AT": {
+        "status": 200,
+        "filename": "attachment; filename=\"classperiment_TESTDATA_stroop_short_GOLDB2_<date>.csv\"",
+        "body": "﻿participant,submittedAtIso,simulated,device_class,congruentRt,incongruentRt,stroopEffect,accuracy,quality_suspectRate,quality_timeoutRate,quality_completedTrials,quality_focusLostRate,quality_isLowPrecision\r\nP001,2026-11-08T11:00:00.000Z,false,laptop,610.5,702.25,91.75,0.95,0,0,40,0,false\r\nP002,2026-11-08T11:00:01.000Z,true,phone,655,640.5,-14.5,1,0.025,0,40,0,false\r\nP003,2026-11-08T11:00:02.000Z,true,unknown,700.125,800,99.875,0.875,0,0.05,40,0.2,true\r\n"
+      },
+      "fr": {
+        "status": 200,
+        "filename": "attachment; filename=\"classperiment_TESTDATA_stroop_short_GOLDB2_<date>.csv\"",
+        "body": "﻿participant,submittedAtIso,simulated,device_class,congruentRt,incongruentRt,stroopEffect,accuracy,quality_suspectRate,quality_timeoutRate,quality_completedTrials,quality_focusLostRate,quality_isLowPrecision\r\nP001,2026-11-08T11:00:00.000Z,false,laptop,610.5,702.25,91.75,0.95,0,0,40,0,false\r\nP002,2026-11-08T11:00:01.000Z,true,phone,655,640.5,-14.5,1,0.025,0,40,0,false\r\nP003,2026-11-08T11:00:02.000Z,true,unknown,700.125,800,99.875,0.875,0,0.05,40,0.2,true\r\n"
+      },
+      "number": {
+        "status": 200,
+        "filename": "attachment; filename=\"classperiment_TESTDATA_stroop_short_GOLDB2_<date>.csv\"",
+        "body": "﻿task,task_version,app_version,participant,submittedAtIso,simulated,device_class,in_class_result,ui_locale,material_language,congruentRt,incongruentRt,stroopEffect,accuracy,quality_suspectRate,quality_timeoutRate,quality_completedTrials,quality_focusLostRate,quality_isLowPrecision,setting_trialsCount,setting_timeoutMs,setting_practiceTrials\r\nstroop_short,1.0,1.0.0-golden,P001,2026-11-08T11:00:00.000Z,false,laptop,true,,,610.5,702.25,91.75,0.95,0,0,40,0,false,24,2000,0\r\nstroop_short,1.0,1.0.0-golden,P002,2026-11-08T11:00:01.000Z,true,phone,true,,,655,640.5,-14.5,1,0.025,0,40,0,false,24,2000,0\r\nstroop_short,1.0,1.0.0-golden,P003,2026-11-08T11:00:02.000Z,true,unknown,true,,,700.125,800,99.875,0.875,0,0.05,40,0.2,true,24,2000,0\r\n"
+      }
+    },
+    "digit_span_assignment_no_rows_assigned": {
+      "en": {
+        "status": 200,
+        "filename": "attachment; filename=\"classperiment_digit_span_GOLDC3_<date>.csv\"",
+        "body": "﻿task,task_version,app_version,participant,submittedAtIso,assigned_directionOrder,device_class,in_class_result,ui_locale,material_language,forwardSpan,backwardSpan,totalCorrect,quality_suspectRate,quality_timeoutRate,quality_completedTrials,quality_focusLostRate,quality_isLowPrecision,setting_sequencesPerLength,setting_forwardBlock,setting_backwardBlock,setting_forwardMaxLength,setting_backwardMaxLength,setting_responseTimeoutMs,setting_directionOrder\r\ndigit_span,2.0,1.0.0-golden,P001,2026-11-08T12:00:00.000Z,,phone,true,,,6,4.5,14,0,0,14,0,false,2,1,1,9,8,15000,0\r\n"
+      },
+      "de": {
+        "status": 200,
+        "filename": "attachment; filename=\"classperiment_digit_span_GOLDC3_<date>.csv\"",
+        "body": "﻿task;task_version;app_version;participant;submittedAtIso;assigned_directionOrder;device_class;in_class_result;ui_locale;material_language;forwardSpan;backwardSpan;totalCorrect;quality_suspectRate;quality_timeoutRate;quality_completedTrials;quality_focusLostRate;quality_isLowPrecision;setting_sequencesPerLength;setting_forwardBlock;setting_backwardBlock;setting_forwardMaxLength;setting_backwardMaxLength;setting_responseTimeoutMs;setting_directionOrder\r\ndigit_span;2.0;1.0.0-golden;P001;2026-11-08T12:00:00.000Z;;phone;true;;;6;\"4,5\";14;0;0;14;0;false;2;1;1;9;8;15000;0\r\n"
+      },
+      "missing": {
+        "status": 200,
+        "filename": "attachment; filename=\"classperiment_digit_span_GOLDC3_<date>.csv\"",
+        "body": "﻿task,task_version,app_version,participant,submittedAtIso,assigned_directionOrder,device_class,in_class_result,ui_locale,material_language,forwardSpan,backwardSpan,totalCorrect,quality_suspectRate,quality_timeoutRate,quality_completedTrials,quality_focusLostRate,quality_isLowPrecision,setting_sequencesPerLength,setting_forwardBlock,setting_backwardBlock,setting_forwardMaxLength,setting_backwardMaxLength,setting_responseTimeoutMs,setting_directionOrder\r\ndigit_span,2.0,1.0.0-golden,P001,2026-11-08T12:00:00.000Z,,phone,true,,,6,4.5,14,0,0,14,0,false,2,1,1,9,8,15000,0\r\n"
+      },
+      "DE": {
+        "status": 200,
+        "filename": "attachment; filename=\"classperiment_digit_span_GOLDC3_<date>.csv\"",
+        "body": "﻿participant,submittedAtIso,assigned_directionOrder,device_class,forwardSpan,backwardSpan,totalCorrect,quality_suspectRate,quality_timeoutRate,quality_completedTrials,quality_focusLostRate,quality_isLowPrecision\r\nP001,2026-11-08T12:00:00.000Z,,phone,6,4.5,14,0,0,14,0,false\r\n"
+      },
+      "de-AT": {
+        "status": 200,
+        "filename": "attachment; filename=\"classperiment_digit_span_GOLDC3_<date>.csv\"",
+        "body": "﻿participant,submittedAtIso,assigned_directionOrder,device_class,forwardSpan,backwardSpan,totalCorrect,quality_suspectRate,quality_timeoutRate,quality_completedTrials,quality_focusLostRate,quality_isLowPrecision\r\nP001,2026-11-08T12:00:00.000Z,,phone,6,4.5,14,0,0,14,0,false\r\n"
+      },
+      "fr": {
+        "status": 200,
+        "filename": "attachment; filename=\"classperiment_digit_span_GOLDC3_<date>.csv\"",
+        "body": "﻿participant,submittedAtIso,assigned_directionOrder,device_class,forwardSpan,backwardSpan,totalCorrect,quality_suspectRate,quality_timeoutRate,quality_completedTrials,quality_focusLostRate,quality_isLowPrecision\r\nP001,2026-11-08T12:00:00.000Z,,phone,6,4.5,14,0,0,14,0,false\r\n"
+      },
+      "number": {
+        "status": 200,
+        "filename": "attachment; filename=\"classperiment_digit_span_GOLDC3_<date>.csv\"",
+        "body": "﻿task,task_version,app_version,participant,submittedAtIso,assigned_directionOrder,device_class,in_class_result,ui_locale,material_language,forwardSpan,backwardSpan,totalCorrect,quality_suspectRate,quality_timeoutRate,quality_completedTrials,quality_focusLostRate,quality_isLowPrecision,setting_sequencesPerLength,setting_forwardBlock,setting_backwardBlock,setting_forwardMaxLength,setting_backwardMaxLength,setting_responseTimeoutMs,setting_directionOrder\r\ndigit_span,2.0,1.0.0-golden,P001,2026-11-08T12:00:00.000Z,,phone,true,,,6,4.5,14,0,0,14,0,false,2,1,1,9,8,15000,0\r\n"
+      }
+    }
+  }
+}

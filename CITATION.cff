@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use Classperiment in teaching or research, please cite it as below."
+title: "Classperiment: live classroom experiments for cognitive psychology teaching"
+type: software
+version: "1.0.0"
+date-released: "2026-12-22"
+authors:
+  - family-names: Sauter
+    given-names: Marian
+    affiliation: Ulm University
+repository-code: "https://github.com/mariansauter/classperiment"
+url: "https://classperiment.com"
+license: Apache-2.0
+keywords:
+  - cognitive psychology
+  - teaching
+  - classroom experiments
+  - reaction time

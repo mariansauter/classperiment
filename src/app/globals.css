@@ -1,0 +1,527 @@
+@import "flag-icons/css/flag-icons.min.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* v0.6 palette: brand blue primary (the logo's #2563EB; white text on it
+     stays AA at ~5.2:1) + teal "live/success" accent. muted-foreground
+     darkened from 46.9% for small-text contrast (a11y). */
+  :root {
+    --background: 222 30% 98.4%;
+    --foreground: 226 60% 8%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 226 60% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 226 60% 8%;
+
+    --primary: 221 83% 53%;
+    --primary-foreground: 220 40% 98%;
+    /* v0.30.1 (accessibility scan of 2026-11-27, WCAG 1.4.3): the brand blue
+       as TEXT. The fill stays --primary; text-primary uses this darker ink
+       (#1D4ED8, tailwind.config.ts), because small blue text on a blue tint
+       or on the page gradient reached only 4.0 to 4.5:1 with the fill
+       colour (3.98:1 on a /10 tint over the gradient's darkest colour). --primary-hover is the same value for a button under the
+       pointer: white text on bg-primary/90 was 4.35:1.
+       tests/colorContrast.test.ts computes the pairs. */
+    --primary-ink: 224 76% 48%;
+    --primary-hover: 224 76% 48%;
+
+    --secondary: 222 28% 93.5%;
+    --secondary-foreground: 226 45% 14%;
+
+    --muted: 222 26% 95%;
+    --muted-foreground: 222 18% 38%;
+
+    --accent: 222 26% 95%;
+    --accent-foreground: 226 45% 14%;
+
+    /* v0.24.0 (a11y, WCAG 1.4.3): darkened from 30% (4.15:1 on white) so
+       success text reaches 4.5:1 on white, --background and its own /15
+       tint; destructive from 51% (4.11:1 on its /10 tint) for the same
+       reason. tests/colorContrast.test.ts computes the pairs. */
+    --success: 172 83% 24%;
+    --success-foreground: 168 76% 97%;
+
+    --destructive: 0 72% 46%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* a11y (BITV / WCAG 1.4.11): --input marks form-control + outline-button
+       boundaries and must reach 3:1 non-text contrast — 58% lightness is
+       3.43:1 on #fff and 3.30:1 on --background. --border is decorative
+       (cards, dividers), so it stays lighter at 72% (2.14:1, up from the
+       old 87% ≈ 1.39:1) to keep the visual design calm. */
+    --border: 222 22% 72%;
+    --input: 222 22% 58%;
+    --ring: 221 83% 53%;
+
+    --radius: 1rem;
+  }
+
+  /* Task stimuli are not interface text. The stage that holds a running task
+     (task page and try page) keeps the two tokens at their values of before
+     v0.24.0, so the stop cue of the stop-signal task, the Correct and Wrong
+     feedback of card sorting and of the practice blocks and every other
+     stimulus drawn with these tokens look exactly as they did. Changing a
+     stimulus colour is a decision about the task, not about contrast.
+     v0.30.1: the same for text drawn with text-primary inside a running
+     task: it keeps the fill colour it had. */
+  .task-stimulus-colors {
+    --success: 172 83% 30%;
+    --destructive: 0 72% 51%;
+    --primary-ink: 221 83% 53%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    background-image:
+      radial-gradient(1100px 420px at 85% -8%, hsl(172 60% 92% / 0.55), transparent 65%),
+      radial-gradient(900px 380px at 8% -6%, hsl(221 80% 94% / 0.7), transparent 60%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.9), #f3f5fc);
+    background-attachment: fixed;
+  }
+
+  /* display face for hero headings: Space Grotesk (the mock's heading sans),
+     self-hosted via next/font — falls back to the body sans */
+  h1 {
+    font-family: var(--font-display), var(--font-sans), var(--font-script-display, system-ui), sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* v0.22.0 (Batch 7, module D): system fonts per writing system. <html>
+   carries data-script only for a script that is not Latin (src/app/layout.tsx),
+   and the stacks read var(--font-script-sans, system-ui) after the app's font;
+   the variables are declared only here, so en and de keep today's stacks.
+   The values mirror src/fonts/scripts.ts (tests/fontCoverage.test.ts). */
+[data-script="cyrl"] {
+  --font-script-sans: "Segoe UI", Roboto, "Noto Sans", system-ui;
+  --font-script-display: "Segoe UI", Roboto, "Noto Sans", system-ui;
+}
+[data-script="hans"] {
+  --font-script-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", system-ui;
+  --font-script-display: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", system-ui;
+}
+[data-script="deva"] {
+  --font-script-sans: "Nirmala UI", "Kohinoor Devanagari", "Noto Sans Devanagari", Mangal, system-ui;
+  --font-script-display: "Nirmala UI", "Kohinoor Devanagari", "Noto Sans Devanagari", Mangal, system-ui;
+}
+[data-script="beng"] {
+  --font-script-sans: "Nirmala UI", "Kohinoor Bangla", "Noto Sans Bengali", Vrinda, system-ui;
+  --font-script-display: "Nirmala UI", "Kohinoor Bangla", "Noto Sans Bengali", Vrinda, system-ui;
+}
+
+/* Devanagari and Bengali marks above and below the line need room */
+[data-script="deva"] .leading-none,
+[data-script="beng"] .leading-none {
+  line-height: 1.25;
+}
+[data-script="deva"] .leading-tight,
+[data-script="beng"] .leading-tight {
+  line-height: 1.4;
+}
+[data-script="deva"] .summary-tile-value,
+[data-script="beng"] .summary-tile-value {
+  line-height: 1.35;
+}
+
+/* --- Smooth Transitions (Framer Alternative) ---
+   No fill-mode: a retained end-frame transform would make .page-transition
+   the containing block for position:fixed children (clipped overlays). */
+.page-transition {
+  animation: fadeInSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeInSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Subtle Card Reactivity */
+.card-reactive {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-reactive:hover {
+  transform: none;
+  box-shadow: 0 10px 24px -18px rgba(15, 23, 42, 0.12);
+}
+
+/* --- UI Micro-interactions --- */
+.btn-press:active {
+  transform: scale(0.97);
+}
+
+/* --- Finish Celebration (result page) ---
+   One-shot overlay inside the result card: absolutely positioned and
+   pointer-events: none so layout never shifts. As with .page-transition,
+   no fill-mode — every element rests at opacity 0, so no retained end-frame
+   transform can re-anchor position:fixed descendants. */
+.celebration-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.celebration-check {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.25rem;
+  display: flex;
+  height: 3rem;
+  width: 3rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--success)));
+  color: hsl(var(--primary-foreground));
+  box-shadow: 0 14px 30px -16px hsl(var(--primary) / 0.6);
+  opacity: 0;
+  animation: celebrationPop 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.celebration-particle {
+  position: absolute;
+  bottom: 10%;
+  border-radius: 9999px;
+  opacity: 0;
+  animation: celebrationFloat var(--celebration-duration, 1.6s) ease-out var(--celebration-delay, 0s);
+}
+
+.celebration-particle-primary {
+  background-color: hsl(var(--primary) / 0.75);
+}
+
+.celebration-particle-success {
+  background-color: hsl(var(--success) / 0.75);
+}
+
+@keyframes celebrationPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+
+  16% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+
+  30% {
+    transform: scale(1);
+  }
+
+  72% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes celebrationFloat {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.5);
+  }
+
+  14% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--celebration-drift, 0px), -9rem, 0) scale(1);
+  }
+}
+
+/* --- Reduced Motion Foundation ---
+   Targeted list instead of a universal 0.01ms kill: task stimuli depend on
+   timed CSS transitions (Posner cue duration-75, task-switching stimulus
+   background duration-200) and a global override would silently change
+   stimulus presentation for reduced-motion students, skewing their data.
+   animate-pulse rests at full opacity, so disabling it keeps the response
+   prompts (PVT wait circle, "GO!", visual-search hint) plainly visible.
+   animate-spin (loading spinner) is left running — frozen it reads as a
+   hang, and it is small enough not to be vestibular-hostile. */
+@media (prefers-reduced-motion: reduce) {
+  .page-transition,
+  .celebration-check,
+  .celebration-particle,
+  .animate-pulse {
+    animation: none;
+  }
+
+  .btn-press:active {
+    transform: none;
+  }
+
+  .card-reactive {
+    transition: none;
+  }
+}
+
+/* --- Projector Mode --- */
+.projector-mode {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: hsl(var(--background));
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  overflow: hidden;
+
+  /* Typography Scales for Auditorium Distances */
+  --proj-text-base: 2cqw;
+  --proj-text-lg: 3.5cqw;
+  --proj-text-xl: 5cqw;
+  --proj-text-2xl: 8cqw;
+}
+
+/* Disable reactivity in projector mode for stability */
+.projector-mode .card-reactive:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.projector-mode .projector-hide {
+  display: none !important;
+}
+
+.projector-mode .projector-text-base {
+  font-size: var(--proj-text-base);
+  line-height: 1.2;
+}
+
+.projector-mode .projector-text-lg {
+  font-size: var(--proj-text-lg);
+  line-height: 1.1;
+}
+
+.projector-mode .projector-text-xl {
+  font-size: var(--proj-text-xl);
+  line-height: 1;
+}
+
+.projector-mode .projector-text-2xl {
+  font-size: var(--proj-text-2xl);
+  line-height: 1;
+}
+
+/* Flanker arrow row. Five monospace arrows with wide tracking are 3.5 times
+   the font size wide; at the former fixed 8rem that is 448px, more than the
+   stage between the touch rails on most phones in landscape. Mixed rows
+   ("<<><<") then wrapped onto two lines while uniform rows ran under the
+   rails, so the two conditions looked different. The row now scales with its
+   size container (24cqw = 84% of the stage) and never wraps. The vw size is
+   the fallback for browsers without container units. */
+.flanker-arrows {
+  white-space: nowrap;
+  line-height: 1;
+  font-size: min(8rem, 13vw);
+}
+
+@supports (font-size: 1cqw) {
+  .flanker-arrows {
+    font-size: min(8rem, 24cqw);
+  }
+}
+
+/* Stimulus words of stroop_short, left_right and hearts_and_flowers in a
+   language whose words are longer than the German and English ones (v0.23:
+   VERMELHO, IZQUIERDA, CORAZÓN). The runner adds this class and the four
+   properties only for such a language (wordFit in
+   src/lib/tasks/codeCopyWords.ts), so en and de keep their
+   Tailwind sizes. The word keeps its class size where the stage has room and
+   shrinks with the stage where it has not: --word-room is the share of the
+   stage (cqw; the runner makes the stage a size container) the longest word
+   of the language may take, divided by its letters. The fallback is for
+   browsers without container units. */
+.stimulus-word-fit {
+  white-space: nowrap;
+  font-size: min(var(--word-size), calc(var(--word-room-fallback) / var(--word-letters)));
+}
+
+@supports (font-size: 1cqw) {
+  .stimulus-word-fit {
+    font-size: min(var(--word-size), calc(var(--word-room) / var(--word-letters)));
+  }
+}
+
+/* Posner letter match pair. Two fixed 1em cells, so wide and narrow letters
+   keep the same distance between their centres; baseline alignment shows lower
+   case at x-height, as in print. Never uppercased: "Aa" must stay "Aa". In the
+   runner the pair scales with its size container like the Flanker row (the
+   2.6em pair is 62% of the stage at 24cqw); elsewhere set --posner-pair-size
+   (instructions and Preview boxes have no size container, and these plain
+   rules come after the Tailwind utilities, so a text-* class would lose). */
+.posner-pair {
+  display: grid;
+  grid-template-columns: 1em 1em;
+  column-gap: 0.6em;
+  justify-content: center;
+  justify-items: center;
+  align-items: baseline;
+  line-height: 1;
+  white-space: nowrap;
+  text-transform: none;
+  font-size: var(--posner-pair-size, min(7rem, 15vw));
+}
+
+@supports (font-size: 1cqw) {
+  .posner-pair {
+    font-size: var(--posner-pair-size, min(7rem, 24cqw));
+  }
+}
+
+/* Result tiles (SummaryGrid / SummaryTile, src/components/tasks/SummaryTiles.tsx).
+   The old per-task grids switched columns on the viewport (grid-cols-2
+   lg:grid-cols-4), but the result card is a 680px column inside nested
+   paddings: tiles were 123px wide and 24 of 33 tasks overflowed (QA round 3).
+   The grid now sizes its columns from its own width: tiles of at least 9rem
+   (four in the desktop result column, so the usual four tiles stay one row),
+   and never fewer than two columns (on narrow phones the minimum drops to
+   50% - 0.5rem, so two tracks always fit beside the 0.75rem gap). Each tile is a size container: a single value scales with the tile
+   (cqw) and never wraps; the unit wraps under it only as a last resort. The
+   rem sizes are the fallback for browsers without container units. */
+.summary-grid {
+  container-type: inline-size;
+  container-name: summary-grid;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, calc(50% - 0.5rem)), 1fr));
+}
+
+.summary-tile {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+/* Multi-line values (a `block whitespace-normal` span in the value slot, e.g.
+   the signal-detection hit / false-alarm lines) wrap, and a word wider than
+   the tile (German "Falschalarmquote:" on a 320px phone) is hyphenated or
+   broken instead of crossing the tile border. "anywhere" (not "break-word")
+   also lowers the span's min-content width, so the flex item can shrink to
+   the tile. Plain values are white-space: nowrap and are not affected. */
+.summary-tile-value {
+  line-height: 1.1;
+  font-size: 1.5rem;
+  overflow-wrap: anywhere;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+
+.summary-tile-emphasis .summary-tile-value {
+  font-size: 1.875rem;
+}
+
+@supports (font-size: 1cqw) {
+  .summary-tile-value {
+    font-size: min(2.25rem, 20cqw);
+  }
+
+  .summary-tile-emphasis .summary-tile-value {
+    font-size: min(2.75rem, 24cqw);
+  }
+}
+
+.summary-tile-unit {
+  font-size: max(0.75rem, 0.45em);
+  font-weight: 700;
+}
+
+/* A row of small values in one tile (attentional blink: T2 accuracy at lags
+   2, 4 and 8). The gap shrinks with the tile, so three "100%" stay on one
+   row on a 320px phone; the row wraps only as a last resort. */
+.summary-tile-columns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 1rem;
+  row-gap: 0.5rem;
+}
+
+@supports (width: 1cqw) {
+  .summary-tile-columns {
+    column-gap: min(2rem, 5cqw);
+  }
+}
+
+/* Task focus mode: while a task is running (body[data-task-focus], set by
+   task-page.tsx), hide the global chrome on short landscape-phone viewports
+   so only the task is visible and the runner area keeps a constant height
+   (prevents the stimulus from jumping between trial phases). Portrait and
+   desktop viewports are unaffected; chrome returns when the task ends. */
+@media (max-height: 480px) {
+  body[data-task-focus="true"] .app-header,
+  body[data-task-focus="true"] .app-footer {
+    display: none;
+  }
+
+  body[data-task-focus="true"] main {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+}
+
+/* The create page (instructor-page.tsx, v0.18.14) is a three-column
+   workspace: category rail, task list, preview or setup. From 1100 px it may
+   use up to 1440 px instead of the 1180-px reading width of the other pages;
+   the header follows so the logo stays in line with the page. */
+@media (min-width: 1100px) {
+  body:has([data-workspace="wide"]) .app-header > div,
+  body:has([data-workspace="wide"]) main {
+    max-width: 1440px;
+  }
+}
+
+/* Create page below lg (v0.28.0): the start bar stands at the foot of the window
+   while a task is open. A field that takes the focus is scrolled clear of it
+   (WCAG 2.2, 2.4.11 Focus Not Obscured). The bar's height depends on the width
+   and the language, so the page measures it (v0.28.1); 6.5rem is the bar with
+   two rows and no hint. */
+@media (max-width: 1023.98px) {
+  html:has([data-workspace][data-task-open]) {
+    scroll-padding-bottom: calc(var(--start-bar-height, 6.5rem) + 2rem);
+  }
+}
+
+/* Page headings on narrow phones (v0.23): a single long word in a 36 px heading
+   ("Datenschutzerklärung", "Unterrichtssitzung") was wider than a 320 to 360 px
+   screen and pushed the whole page sideways. On such a screen a heading may
+   hyphenate a long word, and a word that still does not fit breaks. Where the
+   browser knows the limit, words under 14 letters stay whole; wider screens are
+   not affected. `break-word` (not `anywhere`) keeps the heading's intrinsic
+   width, so a heading inside a flex row is laid out as before. */
+@media (max-width: 420px) {
+  h1 {
+    overflow-wrap: break-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 14 5 5;
+  }
+}

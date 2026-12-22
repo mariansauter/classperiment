@@ -1,0 +1,57 @@
+{
+  "comment": "Outputs of today's rankings CSV (toRankingCsv with the route's rule germanLocale = ?locale === \"de\") for the rows below; the route adds the BOM through csvResponse.",
+  "rows": [
+    {
+      "taskName": "stroop_short",
+      "taskVersion": "1.0",
+      "country": "DE",
+      "institution": "Universität Ulm",
+      "sessionLabel": "WS 26/27; \"Methoden\"",
+      "participantCount": 42,
+      "headlineMetric": 91.75,
+      "headlineLabel": "Stroop effect (ms)",
+      "publishedAt": "2026-11-01T09:30:00.000Z"
+    },
+    {
+      "taskName": "digit_span",
+      "taskVersion": "2.0",
+      "country": "GB",
+      "institution": "University of Oxford",
+      "sessionLabel": null,
+      "participantCount": 30,
+      "headlineMetric": -2.5,
+      "headlineLabel": null,
+      "publishedAt": "2026-10-21T14:00:00.000Z"
+    },
+    {
+      "taskName": "anchoring",
+      "taskVersion": "1.1",
+      "country": "AT",
+      "institution": "=cmd|' /C calc'!A0",
+      "sessionLabel": "-lead",
+      "participantCount": 18,
+      "headlineMetric": null,
+      "headlineLabel": "Anchoring index",
+      "publishedAt": "2026-09-30T08:00:00.000Z"
+    },
+    {
+      "taskName": "simon_task",
+      "taskVersion": "1.0",
+      "country": "CH",
+      "institution": "ETH, Zürich",
+      "sessionLabel": "line\nbreak",
+      "participantCount": 12,
+      "headlineMetric": 0.000125,
+      "headlineLabel": "Simon effect",
+      "publishedAt": "2026-09-01T00:00:00.000Z"
+    }
+  ],
+  "outputs": {
+    "en": "rank,task,taskVersion,country,institution,sessionLabel,participants,headlineMetric,headlineLabel,publishedAt\r\n1,stroop_short,1.0,DE,Universität Ulm,\"WS 26/27; \"\"Methoden\"\"\",42,91.75,Stroop effect (ms),2026-11-01T09:30:00.000Z\r\n2,digit_span,2.0,GB,University of Oxford,,30,-2.5,,2026-10-21T14:00:00.000Z\r\n3,anchoring,1.1,AT,'=cmd|' /C calc'!A0,'-lead,18,,Anchoring index,2026-09-30T08:00:00.000Z\r\n4,simon_task,1.0,CH,\"ETH, Zürich\",\"line\nbreak\",12,0.000125,Simon effect,2026-09-01T00:00:00.000Z\r\n",
+    "de": "rank;task;taskVersion;country;institution;sessionLabel;participants;headlineMetric;headlineLabel;publishedAt\r\n1;stroop_short;1.0;DE;Universität Ulm;\"WS 26/27; \"\"Methoden\"\"\";42;\"91,75\";Stroop effect (ms);2026-11-01T09:30:00.000Z\r\n2;digit_span;2.0;GB;University of Oxford;;30;\"-2,5\";;2026-10-21T14:00:00.000Z\r\n3;anchoring;1.1;AT;'=cmd|' /C calc'!A0;'-lead;18;;Anchoring index;2026-09-30T08:00:00.000Z\r\n4;simon_task;1.0;CH;\"ETH, Zürich\";\"line\nbreak\";12;\"0,000125\";Simon effect;2026-09-01T00:00:00.000Z\r\n",
+    "missing": "rank,task,taskVersion,country,institution,sessionLabel,participants,headlineMetric,headlineLabel,publishedAt\r\n1,stroop_short,1.0,DE,Universität Ulm,\"WS 26/27; \"\"Methoden\"\"\",42,91.75,Stroop effect (ms),2026-11-01T09:30:00.000Z\r\n2,digit_span,2.0,GB,University of Oxford,,30,-2.5,,2026-10-21T14:00:00.000Z\r\n3,anchoring,1.1,AT,'=cmd|' /C calc'!A0,'-lead,18,,Anchoring index,2026-09-30T08:00:00.000Z\r\n4,simon_task,1.0,CH,\"ETH, Zürich\",\"line\nbreak\",12,0.000125,Simon effect,2026-09-01T00:00:00.000Z\r\n",
+    "DE": "rank,task,taskVersion,country,institution,sessionLabel,participants,headlineMetric,headlineLabel,publishedAt\r\n1,stroop_short,1.0,DE,Universität Ulm,\"WS 26/27; \"\"Methoden\"\"\",42,91.75,Stroop effect (ms),2026-11-01T09:30:00.000Z\r\n2,digit_span,2.0,GB,University of Oxford,,30,-2.5,,2026-10-21T14:00:00.000Z\r\n3,anchoring,1.1,AT,'=cmd|' /C calc'!A0,'-lead,18,,Anchoring index,2026-09-30T08:00:00.000Z\r\n4,simon_task,1.0,CH,\"ETH, Zürich\",\"line\nbreak\",12,0.000125,Simon effect,2026-09-01T00:00:00.000Z\r\n",
+    "de-AT": "rank,task,taskVersion,country,institution,sessionLabel,participants,headlineMetric,headlineLabel,publishedAt\r\n1,stroop_short,1.0,DE,Universität Ulm,\"WS 26/27; \"\"Methoden\"\"\",42,91.75,Stroop effect (ms),2026-11-01T09:30:00.000Z\r\n2,digit_span,2.0,GB,University of Oxford,,30,-2.5,,2026-10-21T14:00:00.000Z\r\n3,anchoring,1.1,AT,'=cmd|' /C calc'!A0,'-lead,18,,Anchoring index,2026-09-30T08:00:00.000Z\r\n4,simon_task,1.0,CH,\"ETH, Zürich\",\"line\nbreak\",12,0.000125,Simon effect,2026-09-01T00:00:00.000Z\r\n",
+    "fr": "rank,task,taskVersion,country,institution,sessionLabel,participants,headlineMetric,headlineLabel,publishedAt\r\n1,stroop_short,1.0,DE,Universität Ulm,\"WS 26/27; \"\"Methoden\"\"\",42,91.75,Stroop effect (ms),2026-11-01T09:30:00.000Z\r\n2,digit_span,2.0,GB,University of Oxford,,30,-2.5,,2026-10-21T14:00:00.000Z\r\n3,anchoring,1.1,AT,'=cmd|' /C calc'!A0,'-lead,18,,Anchoring index,2026-09-30T08:00:00.000Z\r\n4,simon_task,1.0,CH,\"ETH, Zürich\",\"line\nbreak\",12,0.000125,Simon effect,2026-09-01T00:00:00.000Z\r\n"
+  }
+}

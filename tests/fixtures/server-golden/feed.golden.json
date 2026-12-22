@@ -1,0 +1,47 @@
+{
+  "comment": "Outputs of today's buildNewsFeed for the fixed entries below (no builtRange, so the wishlist does not enter), en and de.",
+  "entries": [
+    {
+      "id": "2026-11-02-golden-two",
+      "date": "2026-11-02",
+      "version": "v0.21.9",
+      "title": {
+        "en": "Two & <more>",
+        "de": "Zwei & „mehr“"
+      },
+      "summary": {
+        "en": "Second summary with 'quotes' and \"double\".",
+        "de": "Zweite Zusammenfassung mit „Anführungszeichen“."
+      },
+      "items": [
+        {
+          "en": "First item",
+          "de": "Erster Punkt"
+        },
+        {
+          "en": "Second item: 50 %",
+          "de": "Zweiter Punkt: 50\u00a0%"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-01-golden-one",
+      "date": "2026-11-01",
+      "version": "v0.21.8",
+      "title": {
+        "en": "One",
+        "de": "Eins"
+      },
+      "summary": {
+        "en": "First summary.",
+        "de": "Erste Zusammenfassung."
+      }
+    }
+  ],
+  "outputs": {
+    "en": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<feed xmlns=\"http://www.w3.org/2005/Atom\" xml:lang=\"en\">\n  <title>Classperiment news</title>\n  <subtitle>What is new in Classperiment, newest first.</subtitle>\n  <link rel=\"alternate\" type=\"text/html\" href=\"https://classperiment.com/en/news\"/>\n  <link rel=\"self\" type=\"application/atom+xml\" href=\"https://classperiment.com/en/news/feed.xml\"/>\n  <id>https://classperiment.com/en/news</id>\n  <updated>2026-11-02T12:00:00Z</updated>\n  <entry>\n    <title>Two &amp; &lt;more&gt;</title>\n    <link rel=\"alternate\" type=\"text/html\" href=\"https://classperiment.com/en/news#2026-11-02-golden-two\"/>\n    <id>tag:classperiment.com,2026-11-02:2026-11-02-golden-two</id>\n    <updated>2026-11-02T12:00:00Z</updated>\n    <summary type=\"text\">Second summary with &apos;quotes&apos; and &quot;double&quot;.\n– First item\n– Second item: 50 %</summary>\n  </entry>\n  <entry>\n    <title>One</title>\n    <link rel=\"alternate\" type=\"text/html\" href=\"https://classperiment.com/en/news#2026-11-01-golden-one\"/>\n    <id>tag:classperiment.com,2026-11-01:2026-11-01-golden-one</id>\n    <updated>2026-11-01T12:00:00Z</updated>\n    <summary type=\"text\">First summary.</summary>\n  </entry>\n</feed>\n",
+    "de": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<feed xmlns=\"http://www.w3.org/2005/Atom\" xml:lang=\"de\">\n  <title>Classperiment Neuigkeiten</title>\n  <subtitle>Was ist neu in Classperiment, neueste zuerst.</subtitle>\n  <link rel=\"alternate\" type=\"text/html\" href=\"https://classperiment.com/de/news\"/>\n  <link rel=\"self\" type=\"application/atom+xml\" href=\"https://classperiment.com/de/news/feed.xml\"/>\n  <id>https://classperiment.com/de/news</id>\n  <updated>2026-11-02T12:00:00Z</updated>\n  <entry>\n    <title>Zwei &amp; „mehr“</title>\n    <link rel=\"alternate\" type=\"text/html\" href=\"https://classperiment.com/de/news#2026-11-02-golden-two\"/>\n    <id>tag:classperiment.com,2026-11-02:2026-11-02-golden-two</id>\n    <updated>2026-11-02T12:00:00Z</updated>\n    <summary type=\"text\">Zweite Zusammenfassung mit „Anführungszeichen“.\n– Erster Punkt\n– Zweiter Punkt: 50\u00a0%</summary>\n  </entry>\n  <entry>\n    <title>Eins</title>\n    <link rel=\"alternate\" type=\"text/html\" href=\"https://classperiment.com/de/news#2026-11-01-golden-one\"/>\n    <id>tag:classperiment.com,2026-11-01:2026-11-01-golden-one</id>\n    <updated>2026-11-01T12:00:00Z</updated>\n    <summary type=\"text\">Erste Zusammenfassung.</summary>\n  </entry>\n</feed>\n",
+    "emptyEn": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<feed xmlns=\"http://www.w3.org/2005/Atom\" xml:lang=\"en\">\n  <title>Classperiment news</title>\n  <subtitle>What is new in Classperiment, newest first.</subtitle>\n  <link rel=\"alternate\" type=\"text/html\" href=\"https://classperiment.com/en/news\"/>\n  <link rel=\"self\" type=\"application/atom+xml\" href=\"https://classperiment.com/en/news/feed.xml\"/>\n  <id>https://classperiment.com/en/news</id>\n  <updated>2026-01-01T00:00:00Z</updated>\n</feed>\n",
+    "emptyDe": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<feed xmlns=\"http://www.w3.org/2005/Atom\" xml:lang=\"de\">\n  <title>Classperiment Neuigkeiten</title>\n  <subtitle>Was ist neu in Classperiment, neueste zuerst.</subtitle>\n  <link rel=\"alternate\" type=\"text/html\" href=\"https://classperiment.com/de/news\"/>\n  <link rel=\"self\" type=\"application/atom+xml\" href=\"https://classperiment.com/de/news/feed.xml\"/>\n  <id>https://classperiment.com/de/news</id>\n  <updated>2026-01-01T00:00:00Z</updated>\n</feed>\n"
+  }
+}

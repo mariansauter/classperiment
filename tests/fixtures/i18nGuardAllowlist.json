@@ -1,0 +1,337 @@
+[
+    {
+        "pattern": "locale-equals-de",
+        "file": "scripts/i18n/runtimeCopyReport.ts",
+        "reason": "German is the reference locale of the runtime copy (REFERENCE_RUNTIME_COPY_LOCALE): every other locale is compared against it"
+    },
+    {
+        "pattern": "locale-equals-de",
+        "file": "src/lib/featureRequests.ts",
+        "reason": "wishlist overlays (module C): English and German are the entries' own fields, an overlay applies only to a further locale"
+    },
+    {
+        "pattern": "locale-equals-en",
+        "file": "src/lib/featureRequests.ts",
+        "reason": "wishlist overlays (module C): English and German are the entries' own fields, an overlay applies only to a further locale"
+    },
+    {
+        "pattern": "de-en-as-const",
+        "file": "src/lib/tasks/emotionalWordMemoryLogic.ts",
+        "reason": "presenter rows and summary checks per material language present in the class: the material of this task exists in German and English only (data, module B2)"
+    },
+    {
+        "pattern": "de-en-as-const",
+        "file": "src/lib/tasks/emotionalWordMemoryPresenter.ts",
+        "reason": "presenter rows and summary checks per material language present in the class: the material of this task exists in German and English only (data, module B2)"
+    },
+    {
+        "pattern": "de-en-as-const",
+        "file": "src/lib/tasks/pairedAssociateInterferenceLogic.ts",
+        "reason": "presenter rows and summary checks per material language present in the class: the material of this task exists in German and English only (data, module B2)"
+    },
+    {
+        "pattern": "de-en-as-const",
+        "file": "src/lib/tasks/retrievalInducedForgettingLogic.ts",
+        "reason": "presenter rows and summary checks per material language present in the class: the material of this task exists in German and English only (data, module B2)"
+    },
+    {
+        "pattern": "de-en-as-const",
+        "file": "src/lib/tasks/retrievalInducedForgettingPresenter.ts",
+        "reason": "presenter rows and summary checks per material language present in the class: the material of this task exists in German and English only (data, module B2)"
+    },
+    {
+        "pattern": "en-de-enumeration",
+        "file": "src/components/content/LegalFallbackNotice.tsx",
+        "reason": "the two binding legal versions (decision 10): legal texts exist in German and English only, and the notice links to both"
+    },
+    {
+        "pattern": "en-de-enumeration",
+        "file": "src/lib/tasks/emotionalWordMemoryLogic.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "en-de-enumeration",
+        "file": "src/lib/tasks/emotionalWordMemoryPresenter.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "en-de-enumeration",
+        "file": "src/lib/tasks/material/languages.ts",
+        "reason": "the generated material index (scripts/i18n/generateMaterialIndex.cjs): the languages each task's material exists in"
+    },
+    {
+        "pattern": "en-de-enumeration",
+        "file": "src/lib/tasks/pairedAssociateInterferenceLogic.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "en-de-enumeration",
+        "file": "src/lib/tasks/retrievalInducedForgettingLogic.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "en-de-enumeration",
+        "file": "src/lib/tasks/retrievalInducedForgettingPresenter.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/allaisChoicesMaterials.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/anchoringLogic.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/anchoringMaterials.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/approachAvoidanceZoomMaterials.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/changeBlindnessArt.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/change_blindness.tsx",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/contingencyLearningLogic.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/countingBouncesMaterials.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/easeOfRetrievalMaterials.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/easeOfRetrievalPresenter.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/emotionalAttentionalBlinkMaterials.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/emotionalAttentionalBlinkPresenter.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/emotionalDotProbeMaterials.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/emotionalDotProbePresenter.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/emotionalStroopMaterials.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/emotionalWordMemoryMaterials.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/endowmentHypotheticalMaterials.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/endowmentHypotheticalPresenter.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/falseConsensusMaterials.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/falseConsensusPresenter.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/fontSizeJolMaterials.ts",
+        "reason": "the material languages of a task with German, English, French, Spanish, Italian and Brazilian Portuguese material (a data value: the language of the words, recorded with the run's material version), not the interface locale; every interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/framingLogic.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/framingMaterials.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/habituationSensitisationLogic.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/habituation_sensitisation.tsx",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/mouselabSearchMaterials.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/mouselabSearchPresenter.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/oddball.tsx",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/pairedAssociateInterferenceMaterials.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/prior_entry.tsx",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/psychological_refractory_period.tsx",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/repeatedPairChoicesMaterials.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/representativenessLogic.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/representativenessMaterials.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/response_priming.tsx",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/retrievalInducedForgettingMaterials.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/riskyLotteriesMaterials.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/semanticPrimingMaterials.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/serialPositionLogic.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/snarc.tsx",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/truthEffectMaterials.ts",
+        "reason": "the material languages of a task with German, English, French, Spanish, Italian and Brazilian Portuguese material (a data value: the language of the words, recorded with the run's material version), not the interface locale; every interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/valenceContingencyMaterials.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "de-en-union",
+        "file": "src/lib/tasks/wasonSelectionMaterials.ts",
+        "reason": "the material language of a task whose material exists in German and English (a data value: the language of the words, stored in the summary and pooled by the presenter), not the interface locale; a further interface locale reaches it through the material registry (src/lib/tasks/material)"
+    },
+    {
+        "pattern": "raw-intl",
+        "file": "src/app/[locale]/rankings/compare/page.tsx",
+        "reason": "one of the raw-locale Intl calls kept on purpose for now (a follow-up after v0.22): /en shows US-style dates and numbers today, the registry's number tag (en-GB) would change the /en output"
+    },
+    {
+        "pattern": "raw-intl",
+        "file": "src/app/[locale]/rankings/page.tsx",
+        "reason": "one of the raw-locale Intl calls kept on purpose for now (a follow-up after v0.22): /en shows US-style dates and numbers today, the registry's number tag (en-GB) would change the /en output"
+    },
+    {
+        "pattern": "raw-intl",
+        "file": "src/app/_screens/instructor/session/session-page.tsx",
+        "reason": "one of the raw-locale Intl calls kept on purpose for now (a follow-up after v0.22): /en shows US-style dates and numbers today, the registry's number tag (en-GB) would change the /en output"
+    },
+    {
+        "pattern": "raw-intl",
+        "file": "src/app/_screens/result-page.tsx",
+        "reason": "one of the raw-locale Intl calls kept on purpose for now (a follow-up after v0.22): /en shows US-style dates and numbers today, the registry's number tag (en-GB) would change the /en output"
+    },
+    {
+        "pattern": "raw-intl",
+        "file": "src/app/admin/stats/page.tsx",
+        "reason": "the owner's admin statistics page is English only and not localised; fixed en-US numbers and dates"
+    },
+    {
+        "pattern": "raw-intl",
+        "file": "src/lib/server/dailyDigest.ts",
+        "reason": "the nightly Telegram digest for the owner: English text with a fixed time zone and date style, not a page"
+    },
+    {
+        "pattern": "raw-intl",
+        "file": "src/lib/tasks/card_sorting.tsx",
+        "reason": "one of the raw-locale Intl calls kept on purpose for now (a follow-up after v0.22): /en shows US-style dates and numbers today, the registry's number tag (en-GB) would change the /en output"
+    },
+    {
+        "pattern": "raw-intl",
+        "file": "src/lib/tasks/emotionalWordMemoryPresenter.ts",
+        "reason": "the English source label of a presenter row; pages show the localised label through its labelKey message"
+    },
+    {
+        "pattern": "raw-intl",
+        "file": "src/lib/tasks/pairedAssociateInterferencePresenter.ts",
+        "reason": "the English source label of a presenter row; pages show the localised label through its labelKey message"
+    }
+]

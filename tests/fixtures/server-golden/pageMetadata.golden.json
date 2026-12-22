@@ -1,0 +1,333 @@
+{
+  "comment": "Rendered <title>, <meta name=\"description\">, alternate links and OpenGraph/Twitter tags of every [locale] page in en and de on the unchanged seed 0f862e0 (production build, curl; HTML entities decoded). Titles, descriptions and og/twitter tags are frozen, except the start page's title and description (/en, /de), replaced in v0.27 by the owner's decision of 2026-11-15. `seedLinks` are the seed's <link rel=alternate> tags; the expected canonical/hreflang/x-default set since module E step 5 (deviation (a), DECISIONS-B7 §11) is pinned in tests/pageMetadata.golden.test.ts and tests/seo.test.ts.",
+  "pages": {
+    "/en": {
+      "status": 200,
+      "title": "Psychology experiments live in the lecture hall | Classperiment",
+      "description": "With Classperiment, students run classic psychology experiments live in the lecture hall on their own phone, tablet or laptop. Free for teaching.",
+      "seedLinks": [],
+      "og": []
+    },
+    "/en/try": {
+      "status": 200,
+      "title": "Task Catalog | Classperiment",
+      "description": "All classroom paradigms, playable right in your browser — no session code, no sign-up. Pick a task, read the instructions, and run it.",
+      "seedLinks": [],
+      "og": []
+    },
+    "/en/try/stroop_short": {
+      "status": 200,
+      "title": "Classic Stroop (2 Color) | Classperiment",
+      "description": "Live in-class experiments for psychology and methods teaching.",
+      "seedLinks": [],
+      "og": []
+    },
+    "/en/rankings": {
+      "status": 200,
+      "title": "Rankings and Preferences | Classperiment",
+      "description": "Public comparison of anonymous class aggregates across institutions and countries.",
+      "seedLinks": [],
+      "og": []
+    },
+    "/en/rankings/compare": {
+      "status": 200,
+      "title": "Class Comparison | Classperiment",
+      "description": "Two published class aggregates side by side.",
+      "seedLinks": [],
+      "og": []
+    },
+    "/en/privacy": {
+      "status": 200,
+      "title": "Privacy Policy | Classperiment",
+      "description": "Privacy policy for Classperiment.",
+      "seedLinks": [],
+      "og": []
+    },
+    "/en/impressum": {
+      "status": 200,
+      "title": "Legal Notice | Classperiment",
+      "description": "Legal notice for Classperiment.",
+      "seedLinks": [],
+      "og": []
+    },
+    "/en/accessibility": {
+      "status": 200,
+      "title": "Accessibility Statement | Classperiment",
+      "description": "Accessibility statement for Classperiment.",
+      "seedLinks": [],
+      "og": []
+    },
+    "/en/support": {
+      "status": 200,
+      "title": "Support the project | Classperiment",
+      "description": "Classperiment should stay free for lecturers and students; voluntary support helps to carry the running costs.",
+      "seedLinks": [],
+      "og": []
+    },
+    "/en/news": {
+      "status": 200,
+      "title": "News | Classperiment",
+      "description": "What each Classperiment release brought: new experiments, settings and dashboard features, and the semester update by mail.",
+      "seedLinks": [
+        "<link rel=\"alternate\" hrefLang=\"de\" href=\"https://classperiment.com/de/news\"/>",
+        "<link rel=\"alternate\" hrefLang=\"en\" href=\"https://classperiment.com/en/news\"/>",
+        "<link rel=\"alternate\" type=\"application/atom+xml\" href=\"https://classperiment.com/en/news/feed.xml\"/>"
+      ],
+      "og": []
+    },
+    "/en/requests": {
+      "status": 200,
+      "title": "Feature requests: paradigms colleagues wish for | Classperiment",
+      "description": "Which experiments are missing in Classperiment? The wishes of instructors by area, and which of them have been built.",
+      "seedLinks": [
+        "<link rel=\"alternate\" hrefLang=\"de\" href=\"/de/requests\"/>",
+        "<link rel=\"alternate\" hrefLang=\"en\" href=\"/en/requests\"/>"
+      ],
+      "og": []
+    },
+    "/en/teach": {
+      "status": 200,
+      "title": "For instructors: experiments in the lecture hall | Classperiment",
+      "description": "Students experience classic experiments in the lecture hall on their own device and discuss their own class result. Two short videos show how Classperiment works.",
+      "seedLinks": [
+        "<link rel=\"alternate\" hrefLang=\"de\" href=\"https://classperiment.com/de/teach\"/>",
+        "<link rel=\"alternate\" hrefLang=\"en\" href=\"https://classperiment.com/en/teach\"/>"
+      ],
+      "og": [
+        "<meta property=\"og:title\" content=\"For instructors: experiments in the lecture hall\"/>",
+        "<meta property=\"og:description\" content=\"Students experience classic experiments in the lecture hall on their own device and discuss their own class result. Two short videos show how Classperiment works.\"/>",
+        "<meta property=\"og:image\" content=\"https://classperiment.com/media/classperiment-promo-en.jpg\"/>",
+        "<meta property=\"og:type\" content=\"website\"/>",
+        "<meta name=\"twitter:card\" content=\"summary_large_image\"/>",
+        "<meta name=\"twitter:title\" content=\"For instructors: experiments in the lecture hall\"/>",
+        "<meta name=\"twitter:description\" content=\"Students experience classic experiments in the lecture hall on their own device and discuss their own class result. Two short videos show how Classperiment works.\"/>",
+        "<meta name=\"twitter:image\" content=\"https://classperiment.com/media/classperiment-promo-en.jpg\"/>"
+      ]
+    },
+    "/en/tutorials": {
+      "status": 200,
+      "title": "Tutorials: Classperiment in short videos | Classperiment",
+      "description": "Short videos for instructors, each answering one question: choosing a task, rehearsing, the projector, discussing results, saving data and privacy.",
+      "seedLinks": [
+        "<link rel=\"alternate\" hrefLang=\"de\" href=\"https://classperiment.com/de/tutorials\"/>",
+        "<link rel=\"alternate\" hrefLang=\"en\" href=\"https://classperiment.com/en/tutorials\"/>"
+      ],
+      "og": [
+        "<meta property=\"og:title\" content=\"Tutorials: Classperiment in short videos\"/>",
+        "<meta property=\"og:description\" content=\"Short videos for instructors, each answering one question: choosing a task, rehearsing, the projector, discussing results, saving data and privacy.\"/>",
+        "<meta property=\"og:image\" content=\"https://classperiment.com/media/classperiment-tutorial-en.jpg\"/>",
+        "<meta property=\"og:type\" content=\"website\"/>",
+        "<meta name=\"twitter:card\" content=\"summary_large_image\"/>",
+        "<meta name=\"twitter:title\" content=\"Tutorials: Classperiment in short videos\"/>",
+        "<meta name=\"twitter:description\" content=\"Short videos for instructors, each answering one question: choosing a task, rehearsing, the projector, discussing results, saving data and privacy.\"/>",
+        "<meta name=\"twitter:image\" content=\"https://classperiment.com/media/classperiment-tutorial-en.jpg\"/>"
+      ]
+    },
+    "/en/consent": {
+      "status": 200,
+      "title": "Consent | Classperiment",
+      "description": "Live in-class experiments for psychology and methods teaching.",
+      "seedLinks": [],
+      "og": []
+    },
+    "/en/instructions": {
+      "status": 200,
+      "title": "Instructions | Classperiment",
+      "description": "Live in-class experiments for psychology and methods teaching.",
+      "seedLinks": [],
+      "og": []
+    },
+    "/en/instructor": {
+      "status": 200,
+      "title": "Build a classroom session | Classperiment",
+      "description": "Live in-class experiments for psychology and methods teaching.",
+      "seedLinks": [],
+      "og": []
+    },
+    "/en/result": {
+      "status": 200,
+      "title": "Result | Classperiment",
+      "description": "Live in-class experiments for psychology and methods teaching.",
+      "seedLinks": [],
+      "og": []
+    },
+    "/en/task": {
+      "status": 200,
+      "title": "Task in Progress | Classperiment",
+      "description": "Live in-class experiments for psychology and methods teaching.",
+      "seedLinks": [],
+      "og": []
+    },
+    "/en/instructor/session/ABCD12": {
+      "status": 200,
+      "title": "Live Session ABCD12 | Classperiment",
+      "description": "Live in-class experiments for psychology and methods teaching.",
+      "seedLinks": [],
+      "og": []
+    },
+    "/de": {
+      "status": 200,
+      "title": "Psychologische Experimente live im Hörsaal | Classperiment",
+      "description": "Mit Classperiment führen Studierende klassische Experimente der Psychologie live im Hörsaal auf dem eigenen Handy, Tablet oder Laptop durch. Kostenlos für die Lehre.",
+      "seedLinks": [],
+      "og": []
+    },
+    "/de/try": {
+      "status": 200,
+      "title": "Aufgabenkatalog | Classperiment",
+      "description": "Alle Paradigmen aus dem Unterricht, direkt im Browser spielbar – ohne Sitzungscode, ohne Anmeldung. Wähle eine Aufgabe, lies die Anleitung und leg los.",
+      "seedLinks": [],
+      "og": []
+    },
+    "/de/try/stroop_short": {
+      "status": 200,
+      "title": "Klassischer Stroop (2 Farben) | Classperiment",
+      "description": "Live-Experimente für Psychologie- und Methodiklehre im Unterricht.",
+      "seedLinks": [],
+      "og": []
+    },
+    "/de/rankings": {
+      "status": 200,
+      "title": "Rankings und Präferenzen | Classperiment",
+      "description": "Öffentlicher Vergleich anonymer Klassenaggregate über Institutionen und Länder.",
+      "seedLinks": [],
+      "og": []
+    },
+    "/de/rankings/compare": {
+      "status": 200,
+      "title": "Klassenvergleich | Classperiment",
+      "description": "Zwei veröffentlichte Klassenaggregate im direkten Vergleich.",
+      "seedLinks": [],
+      "og": []
+    },
+    "/de/privacy": {
+      "status": 200,
+      "title": "Datenschutzerklärung | Classperiment",
+      "description": "Datenschutzerklärung für Classperiment.",
+      "seedLinks": [],
+      "og": []
+    },
+    "/de/impressum": {
+      "status": 200,
+      "title": "Impressum | Classperiment",
+      "description": "Impressum für Classperiment.",
+      "seedLinks": [],
+      "og": []
+    },
+    "/de/accessibility": {
+      "status": 200,
+      "title": "Erklärung zur Barrierefreiheit | Classperiment",
+      "description": "Erklärung zur Barrierefreiheit für Classperiment.",
+      "seedLinks": [],
+      "og": []
+    },
+    "/de/support": {
+      "status": 200,
+      "title": "Projekt unterstützen | Classperiment",
+      "description": "Classperiment soll für Lehrende und Studierende kostenlos bleiben; freiwillige Unterstützung hilft, den Betrieb zu tragen.",
+      "seedLinks": [],
+      "og": []
+    },
+    "/de/news": {
+      "status": 200,
+      "title": "Neuigkeiten | Classperiment",
+      "description": "Was mit jedem Release in Classperiment dazukam: neue Experimente, Einstellungen und Dashboard-Funktionen, und das Semester-Update per Mail.",
+      "seedLinks": [
+        "<link rel=\"alternate\" hrefLang=\"de\" href=\"https://classperiment.com/de/news\"/>",
+        "<link rel=\"alternate\" hrefLang=\"en\" href=\"https://classperiment.com/en/news\"/>",
+        "<link rel=\"alternate\" type=\"application/atom+xml\" href=\"https://classperiment.com/de/news/feed.xml\"/>"
+      ],
+      "og": []
+    },
+    "/de/requests": {
+      "status": 200,
+      "title": "Wunschliste: Paradigmen, die Lehrende sich wünschen | Classperiment",
+      "description": "Welche Experimente fehlen in Classperiment? Die Wünsche von Lehrenden nach Bereichen, und welche davon umgesetzt sind.",
+      "seedLinks": [
+        "<link rel=\"alternate\" hrefLang=\"de\" href=\"/de/requests\"/>",
+        "<link rel=\"alternate\" hrefLang=\"en\" href=\"/en/requests\"/>"
+      ],
+      "og": []
+    },
+    "/de/teach": {
+      "status": 200,
+      "title": "Für Lehrende: Experimente im Hörsaal erleben | Classperiment",
+      "description": "Studierende erleben klassische Experimente im Hörsaal auf dem eigenen Gerät und diskutieren ihr eigenes Klassenergebnis. Zwei kurze Videos zeigen, wie Classperiment funktioniert.",
+      "seedLinks": [
+        "<link rel=\"alternate\" hrefLang=\"de\" href=\"https://classperiment.com/de/teach\"/>",
+        "<link rel=\"alternate\" hrefLang=\"en\" href=\"https://classperiment.com/en/teach\"/>"
+      ],
+      "og": [
+        "<meta property=\"og:title\" content=\"Für Lehrende: Experimente im Hörsaal erleben\"/>",
+        "<meta property=\"og:description\" content=\"Studierende erleben klassische Experimente im Hörsaal auf dem eigenen Gerät und diskutieren ihr eigenes Klassenergebnis. Zwei kurze Videos zeigen, wie Classperiment funktioniert.\"/>",
+        "<meta property=\"og:image\" content=\"https://classperiment.com/media/classperiment-promo-de.jpg\"/>",
+        "<meta property=\"og:type\" content=\"website\"/>",
+        "<meta name=\"twitter:card\" content=\"summary_large_image\"/>",
+        "<meta name=\"twitter:title\" content=\"Für Lehrende: Experimente im Hörsaal erleben\"/>",
+        "<meta name=\"twitter:description\" content=\"Studierende erleben klassische Experimente im Hörsaal auf dem eigenen Gerät und diskutieren ihr eigenes Klassenergebnis. Zwei kurze Videos zeigen, wie Classperiment funktioniert.\"/>",
+        "<meta name=\"twitter:image\" content=\"https://classperiment.com/media/classperiment-promo-de.jpg\"/>"
+      ]
+    },
+    "/de/tutorials": {
+      "status": 200,
+      "title": "Tutorials: Classperiment in kurzen Videos | Classperiment",
+      "description": "Kurze Videos für Lehrende, jedes beantwortet eine Frage: Aufgabe wählen, Generalprobe, Beamer, Ergebnisse besprechen, Daten sichern und Datenschutz.",
+      "seedLinks": [
+        "<link rel=\"alternate\" hrefLang=\"de\" href=\"https://classperiment.com/de/tutorials\"/>",
+        "<link rel=\"alternate\" hrefLang=\"en\" href=\"https://classperiment.com/en/tutorials\"/>"
+      ],
+      "og": [
+        "<meta property=\"og:title\" content=\"Tutorials: Classperiment in kurzen Videos\"/>",
+        "<meta property=\"og:description\" content=\"Kurze Videos für Lehrende, jedes beantwortet eine Frage: Aufgabe wählen, Generalprobe, Beamer, Ergebnisse besprechen, Daten sichern und Datenschutz.\"/>",
+        "<meta property=\"og:image\" content=\"https://classperiment.com/media/classperiment-tutorial-de.jpg\"/>",
+        "<meta property=\"og:type\" content=\"website\"/>",
+        "<meta name=\"twitter:card\" content=\"summary_large_image\"/>",
+        "<meta name=\"twitter:title\" content=\"Tutorials: Classperiment in kurzen Videos\"/>",
+        "<meta name=\"twitter:description\" content=\"Kurze Videos für Lehrende, jedes beantwortet eine Frage: Aufgabe wählen, Generalprobe, Beamer, Ergebnisse besprechen, Daten sichern und Datenschutz.\"/>",
+        "<meta name=\"twitter:image\" content=\"https://classperiment.com/media/classperiment-tutorial-de.jpg\"/>"
+      ]
+    },
+    "/de/consent": {
+      "status": 200,
+      "title": "Einwilligung | Classperiment",
+      "description": "Live-Experimente für Psychologie- und Methodiklehre im Unterricht.",
+      "seedLinks": [],
+      "og": []
+    },
+    "/de/instructions": {
+      "status": 200,
+      "title": "Instruktionen | Classperiment",
+      "description": "Live-Experimente für Psychologie- und Methodiklehre im Unterricht.",
+      "seedLinks": [],
+      "og": []
+    },
+    "/de/instructor": {
+      "status": 200,
+      "title": "Unterrichtssitzung erstellen | Classperiment",
+      "description": "Live-Experimente für Psychologie- und Methodiklehre im Unterricht.",
+      "seedLinks": [],
+      "og": []
+    },
+    "/de/result": {
+      "status": 200,
+      "title": "Ergebnis | Classperiment",
+      "description": "Live-Experimente für Psychologie- und Methodiklehre im Unterricht.",
+      "seedLinks": [],
+      "og": []
+    },
+    "/de/task": {
+      "status": 200,
+      "title": "Aufgabe läuft | Classperiment",
+      "description": "Live-Experimente für Psychologie- und Methodiklehre im Unterricht.",
+      "seedLinks": [],
+      "og": []
+    },
+    "/de/instructor/session/ABCD12": {
+      "status": 200,
+      "title": "Live-Sitzung ABCD12 | Classperiment",
+      "description": "Live-Experimente für Psychologie- und Methodiklehre im Unterricht.",
+      "seedLinks": [],
+      "og": []
+    }
+  }
+}

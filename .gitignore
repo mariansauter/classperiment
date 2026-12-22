@@ -1,0 +1,34 @@
+node_modules
+
+# build output and caches
+.next/
+.smoke-dist/
+.test-dist/
+tsconfig.tsbuildinfo
+
+# generated artifacts
+outputs/
+
+# runtime session-state snapshots (live rehydration data, never commit)
+.data/
+
+# videos, posters and captions for /teach: produced by internal/video/export_web.py,
+# served by nginx from /srv/classperiment-media on the server (local copy for dev only)
+public/media/
+
+# local debugging transcripts
+build_output.txt
+dev-*.log
+dev-*.txt
+route-check.txt
+
+# project report (LaTeX, kept locally, not part of the public repository)
+report/
+node_modules_broken/
+
+# local assistant tooling settings
+.claude/
+
+# environment files can hold secrets: ignore all of them except the template
+.env*
+!.env.example

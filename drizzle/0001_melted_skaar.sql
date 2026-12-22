@@ -1,0 +1,1 @@
+ALTER TABLE "published_sessions" ADD COLUMN "presenter" jsonb;

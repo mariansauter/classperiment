@@ -1,0 +1,61 @@
+Classperiment (formerly Cognimize Classroom)
+Copyright 2026 Marian Sauter, Ulm University
+
+Developed in the project "UGo! Global Teaching Labs" (UULM Global Teaching
+Lab), funded by Stiftung Innovation in der Hochschullehre.
+
+This product bundles subsetted webfonts licensed under the SIL Open Font
+License 1.1 (see src/fonts/LICENSES.md): Space Grotesk, Public Sans, and
+IBM Plex Mono.
+
+The Ko-fi and PayPal names and marks on the support page are trademarks of
+their owners and are not covered by this repository's licence.
+
+Optional IP-to-country resolution for anonymous, aggregate usage statistics
+uses the DB-IP Country Lite database (https://db-ip.com), licensed under
+Creative Commons Attribution 4.0. The database file is not distributed with
+this repository; operators download it separately.
+
+The 24 photographs of the Affect Misattribution Procedure ("Judging symbols",
+public/tasks/affect_misattribution/v1/, listed with their OASIS ids in
+src/lib/tasks/affectMisattributionMaterials.ts) come from the Open Affective
+Standardized Image Set (OASIS): Kurdi, B., Lozano, S., & Banaji, M. R. (2017).
+Introducing the Open Affective Standardized Image Set (OASIS). Behavior
+Research Methods, 49, 457-470. https://doi.org/10.3758/s13428-016-0715-3
+The image files were downloaded on 2026-10-14 from the authors' OSF project
+(https://osf.io/6pnd7/) and re-encoded as JPEG without other changes. The
+article states that the image search was restricted to images labelled as
+available for reuse with modification, so that the images "could be edited
+and redistributed without any restrictions and free of charge", and that
+OASIS allows free use of the images in online and offline research. The
+original source of every photograph used here is Pixabay, as the OASIS norms
+record it. The symbols and the mask of the task are Classperiment's own
+material (scripts/amp/).
+
+The word material of the semantic priming task
+(src/lib/tasks/semanticPrimingMaterials.ts) is a selection from the matched
+stimuli of the Semantic Priming Across Many Languages project (SPAML,
+https://github.com/SemanticPriming/SPAML, 03_Materials/matched_stimuli),
+which are licensed as follows:
+
+MIT License
+
+Copyright (c) 2019 Dr. Erin M. Buchanan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
