@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use Classperiment in teaching or research, please cite it as below."
 title: "Classperiment: live classroom experiments for cognitive psychology teaching"
 type: software
-version: "1.0.1"
+version: "1.0.3"
 date-released: "2026-12-23"
 authors:
   - family-names: Sauter

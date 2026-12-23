@@ -4,6 +4,26 @@ All notable changes to the platform since the first deployed release (v0.2.1), n
 
 ---
 
+## v1.0.3 — 2026-12-23
+
+### v1.0.3 in short: dependencies updated for security advisories (lock file only)
+- **Runtime.** `semver` 7.8.5 to 7.8.6 (it comes with `sharp`, which Next.js uses) and 6.3.1 to 6.3.2 (lint and build tools), for GHSA-rfgr-cjwv-66j6 (a slow regular expression when a version range is parsed); `postcss-selector-parser` 6.1.5 to 6.1.6 (it comes with Tailwind CSS and runs at build time), for GHSA-67xj-gfww-g738 (slow parsing of a crafted selector). The new `postcss-selector-parser` no longer needs `cssesc`, which leaves the tree. Both are of moderate severity and neither reads input from visitors in this app. They were the two advisories `npm audit --omit=dev` listed; it lists none now.
+- **Development tools.** `cross-spawn` 7.0.6 to 7.1.2 (it comes with ESLint; the advisory rated critical). `minimatch` 10.2.6 to 11.0.22 (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4): no fixed 10.x exists, so the packages that bring it move with it, `typescript-eslint` and its ten `@typescript-eslint` packages from 8.72.1 to 8.77.0, inside the range `eslint-config-next` asks for. With them `ignore` 7.0.14 to 7.0.18, `brace-expansion` 5.0.12 to 5.1.6 and the new `@isaacs/nonrecursive-glob-match` 1.1.10. Lint still ends without an error.
+- **Still open.** `npm audit` lists 4 findings of moderate severity that all go back to `esbuild` (GHSA-67mh-4wv8-2f99), which `drizzle-kit` brings through `@esbuild-kit`. The offered fix is `drizzle-kit` 0.18.1, a step back across breaking changes of the migration tool. It is a development tool and not part of the running app.
+- **Unchanged.** `package.json` apart from the version number; no source file, text, task, CSV column, legal text or migration.
+- **Release.** Rolled out on 2026-12-23 together with v1.0.2; the news entry of that day carries v1.0.3.
+
+---
+
+## v1.0.2 — 2026-12-23
+
+### v1.0.2 in short: the monthly costs are a lower bound ("at least 45 euros")
+- **What changed.** The support page's paragraph and the dashboard card said "about 45 euros a month". The share of the AI tool is not settled yet, so both now say "at least 45 euros a month" (German "mindestens"), in the six languages. The owner's wording of 2026-12-23.
+- **Release.** Built on the day v1.0.1 was rolled out; by the owner's word it got no rollout of its own and went out with v1.0.3.
+- **Unchanged.** Everything else of v1.0.1. No task, CSV column, legal text or migration.
+
+---
+
 ## v1.0.1 — 2026-12-23
 
 ### v1.0.1 in short: who pays for the platform since the funding ended, said where lecturers see it

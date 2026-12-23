@@ -4811,7 +4811,7 @@
       "supportCard": {
         "title": "A sessão deu certo?",
         "count": "{count} estudantes participaram desta sessão.",
-        "body": "O servidor e a ferramenta de desenvolvimento custam cerca de € 45 por mês. O financiamento do projeto terminou no fim de 2026; desde então, pago isso do meu bolso. Uma contribuição voluntária ajuda a cobrir esses custos.",
+        "body": "O servidor e a ferramenta de desenvolvimento custam pelo menos € 45 por mês. O financiamento do projeto terminou no fim de 2026; desde então, pago isso do meu bolso. Uma contribuição voluntária ajuda a cobrir esses custos.",
         "dismiss": "Agora não",
         "downloaded": "Dados baixados. O Classperiment é gratuito; se quiser, você pode apoiar a manutenção com uma contribuição voluntária."
       },

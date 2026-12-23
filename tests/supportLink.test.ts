@@ -15,7 +15,7 @@ import { BASE_LOCALES } from "./helpers/messages"
 // and cards, the contact address in a constant, one client component (the
 // copy button), no analytics event on the page.
 // v1.0.1: the funding ended with 2026 and the operator pays the running
-// costs privately, so the page names them (about 45 euros a month) in the
+// costs privately, so the page names them (at least 45 euros a month, v1.0.2) in the
 // first person with his name under it, and three more places lead to the
 // page: the header menu, the note above the Create page and the support
 // card on the dashboard of an ended session (tests/supportCard.test.ts).
@@ -105,9 +105,10 @@ test("support page: the running costs in the first person, the owner's paragraph
     assert.doesNotMatch(screen, /Marian|Sauter/, "the name comes from the constant")
     const en = PAGE_MODULES.support.en.content.what
     const de = PAGE_MODULES.support.de.content.what
-    // the owner's paragraph of 2026-12-23 (German approved, English its counterpart); the closing sentence is v1.0.0's
-    assert.equal(de.intro, "Betrieb und Pflege kosten mich rund 45 € im Monat, also 540 € im Jahr. Etwa 20 € davon sind Server und Domain. Etwa 25 € kostet das KI-Werkzeug, mit dem ich Fehler behebe, die knapp 90 Aufgaben auf neuen Browsern und Handys prüfe und gewünschte Experimente baue. Die Förderung ist Ende 2026 ausgelaufen, seitdem zahle ich das privat. Wenn 9 Lehrende 5 € im Monat beitragen, ist es gedeckt.")
-    assert.equal(en.intro, "Running and maintaining Classperiment costs me about €45 a month, or €540 a year. About €20 of that is the server and the domain. About €25 is the AI tool I use to fix bugs, check the almost 90 tasks on new browsers and phones, and build the experiments people ask for. The funding ended in 2026, and I have paid for this privately since then. If 9 lecturers contribute €5 a month, it is covered.")
+    // the owner's paragraph of 2026-12-23 (German approved, English its counterpart); the closing sentence is v1.0.0's.
+    // v1.0.2: "at least 45 euros" ("mindestens"), since the share of the AI tool is not settled yet
+    assert.equal(de.intro, "Betrieb und Pflege kosten mich mindestens 45 € im Monat, also 540 € im Jahr. Etwa 20 € davon sind Server und Domain. Etwa 25 € kostet das KI-Werkzeug, mit dem ich Fehler behebe, die knapp 90 Aufgaben auf neuen Browsern und Handys prüfe und gewünschte Experimente baue. Die Förderung ist Ende 2026 ausgelaufen, seitdem zahle ich das privat. Wenn 9 Lehrende 5 € im Monat beitragen, ist es gedeckt.")
+    assert.equal(en.intro, "Running and maintaining Classperiment costs me at least €45 a month, or €540 a year. About €20 of that is the server and the domain. About €25 is the AI tool I use to fix bugs, check the almost 90 tasks on new browsers and phones, and build the experiments people ask for. The funding ended in 2026, and I have paid for this privately since then. If 9 lecturers contribute €5 a month, it is covered.")
     assert.equal(de.closing, "Ein freiwilliger Beitrag hilft, diese Kosten zu tragen.")
     assert.equal(en.closing, "A voluntary contribution helps to carry those costs.")
     // every language names the same amounts, in the same order: per month, per year, server and domain, the AI
@@ -116,6 +117,7 @@ test("support page: the running costs in the first person, the owner's paragraph
         const { intro } = entry.content.what
         assert.deepEqual(intro.match(/\d+/g), ["45", "540", "20", "25", "90", "2026", "9", "5"], `${code}: the numbers of the paragraph`)
         assert.doesNotMatch(intro, /\d €|€ \d/, `${code}: a no-break space between the number and the euro sign`)
+        assert.match(intro, /(mindestens|at least|au moins|al menos|almeno|pelo menos) (45\u00a0€|€45|€\u00a045)/, `${code}: the month's amount is a lower bound`)
         const [month, year, server, tool, , , people, each] = (intro.match(/\d+/g) ?? []).map(Number)
         assert.equal(server + tool, month, `${code}: the two parts add up to the month`)
         assert.equal(month * 12, year, `${code}: twelve months`)

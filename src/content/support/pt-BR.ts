@@ -21,7 +21,7 @@ export const content: SupportContent = {
     },
     what: {
         title: "Para que serve o apoio",
-        intro: "Manter o Classperiment no ar me custa cerca de € 45 por mês, ou € 540 por ano. Cerca de € 20 vão para o servidor e o domínio. Cerca de € 25 vão para a ferramenta de IA com que corrijo erros, reviso as quase 90 tarefas em navegadores e celulares novos e construo os experimentos pedidos. O financiamento do projeto terminou no fim de 2026; desde então, pago isso do meu bolso. Se 9 docentes contribuírem com € 5 por mês, está coberto.",
+        intro: "Manter o Classperiment no ar me custa pelo menos € 45 por mês, ou € 540 por ano. Cerca de € 20 vão para o servidor e o domínio. Cerca de € 25 vão para a ferramenta de IA com que corrijo erros, reviso as quase 90 tarefas em navegadores e celulares novos e construo os experimentos pedidos. O financiamento do projeto terminou no fim de 2026; desde então, pago isso do meu bolso. Se 9 docentes contribuírem com € 5 por mês, está coberto.",
         items: [
             "O servidor e o domínio",
             "Os backups",

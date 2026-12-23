@@ -21,7 +21,7 @@ export const content: SupportContent = {
     },
     what: {
         title: "What support pays for",
-        intro: "Running and maintaining Classperiment costs me about €45 a month, or €540 a year. About €20 of that is the server and the domain. About €25 is the AI tool I use to fix bugs, check the almost 90 tasks on new browsers and phones, and build the experiments people ask for. The funding ended in 2026, and I have paid for this privately since then. If 9 lecturers contribute €5 a month, it is covered.",
+        intro: "Running and maintaining Classperiment costs me at least €45 a month, or €540 a year. About €20 of that is the server and the domain. About €25 is the AI tool I use to fix bugs, check the almost 90 tasks on new browsers and phones, and build the experiments people ask for. The funding ended in 2026, and I have paid for this privately since then. If 9 lecturers contribute €5 a month, it is covered.",
         items: [
             "The server and the domain",
             "Backups",

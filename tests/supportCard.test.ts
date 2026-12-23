@@ -154,6 +154,8 @@ test("support card: five texts in each of the six languages, one placeholder, 45
         assert.deepEqual(texts.count.match(/\{\w+\}/g), ["{count}"], `${locale}: the count sentence`)
         for (const key of ["title", "body", "dismiss", "downloaded"] as const) assert.doesNotMatch(texts[key], /[{}]/, `${locale}: ${key} has no placeholder`)
         assert.deepEqual(texts.body.match(/\d+/g), ["45", "2026"], `${locale}: the amount and the year the funding ended`)
+        // v1.0.2: a lower bound, not "about"
+        assert.match(texts.body, /(mindestens|at least|au moins|al menos|almeno|pelo menos) (45\u00a0€|€45|€\u00a045)/, `${locale}: at least 45 euros`)
         assert.doesNotMatch(texts.body, /\d €|€ \d/, `${locale}: a no-break space between the number and the euro sign`)
         for (const key of KEYS) assert.doesNotMatch(texts[key], NO_DONATION_WORDING, `${locale}: ${key}`)
         const note = lookup(messages, "pages.instructor.whatsNew.body")

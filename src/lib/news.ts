@@ -117,7 +117,7 @@ export const NEWS_ENTRIES: readonly NewsEntry[] = [
     {
         id: "2026-12-23-classperiment-1-0",
         date: "2026-12-23",
-        version: "v1.0.1",
+        version: "v1.0.3",
         title: {
             en: "Classperiment 1.0 is here",
             de: "Classperiment 1.0 ist da"

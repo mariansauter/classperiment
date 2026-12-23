@@ -4811,7 +4811,7 @@
       "supportCard": {
         "title": "La sessione è andata bene?",
         "count": "A questa sessione hanno partecipato {count} studenti.",
-        "body": "Il server e lo strumento di sviluppo costano circa 45 € al mese. Il finanziamento del progetto è terminato alla fine del 2026; da allora pago queste spese di tasca mia. Un contributo volontario aiuta a coprirle.",
+        "body": "Il server e lo strumento di sviluppo costano almeno 45 € al mese. Il finanziamento del progetto è terminato alla fine del 2026; da allora pago queste spese di tasca mia. Un contributo volontario aiuta a coprirle.",
         "dismiss": "Non ora",
         "downloaded": "Dati scaricati. Classperiment è gratuito; se vuoi, puoi sostenerne il funzionamento con un contributo volontario."
       },

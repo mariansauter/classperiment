@@ -21,7 +21,7 @@ export const content: SupportContent = {
     },
     what: {
         title: "A cosa serve il sostegno",
-        intro: "Far funzionare e mantenere Classperiment mi costa circa 45 € al mese, cioè 540 € all’anno. Circa 20 € sono il server e il dominio. Circa 25 € costa lo strumento di IA con cui correggo gli errori, controllo i quasi 90 compiti su browser e telefoni nuovi e costruisco gli esperimenti richiesti. Il finanziamento del progetto è terminato alla fine del 2026; da allora pago queste spese di tasca mia. Se 9 docenti contribuiscono con 5 € al mese, la spesa è coperta.",
+        intro: "Far funzionare e mantenere Classperiment mi costa almeno 45 € al mese, cioè 540 € all’anno. Circa 20 € sono il server e il dominio. Circa 25 € costa lo strumento di IA con cui correggo gli errori, controllo i quasi 90 compiti su browser e telefoni nuovi e costruisco gli esperimenti richiesti. Il finanziamento del progetto è terminato alla fine del 2026; da allora pago queste spese di tasca mia. Se 9 docenti contribuiscono con 5 € al mese, la spesa è coperta.",
         items: [
             "Il server e il dominio",
             "I backup",
