@@ -21,7 +21,7 @@ export const content: SupportContent = {
     },
     what: {
         title: "Wofür die Unterstützung gebraucht wird",
-        intro: "Der Betrieb kostet Geld und Zeit:",
+        intro: "Betrieb und Pflege kosten mich rund 45 € im Monat, also 540 € im Jahr. Etwa 20 € davon sind Server und Domain. Etwa 25 € kostet das KI-Werkzeug, mit dem ich Fehler behebe, die knapp 90 Aufgaben auf neuen Browsern und Handys prüfe und gewünschte Experimente baue. Die Förderung ist Ende 2026 ausgelaufen, seitdem zahle ich das privat. Wenn 9 Lehrende 5 € im Monat beitragen, ist es gedeckt.",
         items: [
             "Server und Domain",
             "Sicherungen",

@@ -21,7 +21,7 @@ export const content: SupportContent = {
     },
     what: {
         title: "À quoi sert votre soutien",
-        intro: "Faire fonctionner le service demande de l’argent et du temps :",
+        intro: "Faire fonctionner et entretenir Classperiment me coûte environ 45 € par mois, soit 540 € par an. Le serveur et le nom de domaine représentent environ 20 €. Environ 25 € vont à l’outil d’IA avec lequel je corrige les bugs, vérifie près de 90 tâches sur les nouveaux navigateurs et téléphones et construis les expériences demandées. Le financement du projet s’est arrêté fin 2026 ; depuis, je paie ces frais de ma poche. Si 9 collègues versent 5 € par mois, c’est couvert.",
         items: [
             "Le serveur et le nom de domaine",
             "Les sauvegardes",

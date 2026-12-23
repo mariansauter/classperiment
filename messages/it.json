@@ -1222,9 +1222,9 @@
         "subtitle": "Scegli un compito, regola i parametri e genera un codice di accesso per l’aula."
       },
       "whatsNew": {
-        "badge": "Novità",
-        "title": "Novità in Classperiment",
-        "body": "Quattordici nuovi compiti in rodaggio: ora il catalogo conta 89 esperimenti.",
+        "badge": "1.0",
+        "title": "Classperiment 1.0 è arrivato",
+        "body": "La beta aperta si è conclusa e il codice sorgente è pubblico. Il finanziamento del progetto è terminato alla fine del 2026; da gennaio pago server e gestione di tasca mia. Se Classperiment ti aiuta nella didattica, puoi sostenere il progetto.",
         "dismiss": "Ho capito",
         "allNews": "Tutte le novità"
       },
@@ -4807,6 +4807,13 @@
         "bodyEnded": "Grazie per aver condotto una sessione. Nuovi esperimenti e impostazioni arrivano a distanza di poche settimane: la pagina delle novità li elenca per versione, e l’aggiornamento semestrale li invia per email due volte l’anno.",
         "link": "Apri la pagina delle novità",
         "dismiss": "Nascondi"
+      },
+      "supportCard": {
+        "title": "La sessione è andata bene?",
+        "count": "A questa sessione hanno partecipato {count} studenti.",
+        "body": "Il server e lo strumento di sviluppo costano circa 45 € al mese. Il finanziamento del progetto è terminato alla fine del 2026; da allora pago queste spese di tasca mia. Un contributo volontario aiuta a coprirle.",
+        "dismiss": "Non ora",
+        "downloaded": "Dati scaricati. Classperiment è gratuito; se vuoi, puoi sostenerne il funzionamento con un contributo volontario."
       },
       "sessionDeadline": {
         "created": "Questa sessione verrà eliminata {deadline} se non sarà stata avviata prima.",

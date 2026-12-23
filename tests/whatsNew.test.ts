@@ -4,7 +4,8 @@ import path from "node:path"
 import test from "node:test"
 import { listTaskCatalogEntries } from "../src/lib/tasks/catalog"
 import { TASK_LIBRARY_CATEGORIES } from "../src/lib/tasks/taskLibrary"
-import { shouldShowWhatsNew, WHATS_NEW_CATEGORIES, WHATS_NEW_ID, WHATS_NEW_STORAGE_KEY } from "../src/lib/whatsNew"
+import { SUPPORT_PAGE_PATH, SUPPORT_SIGNATURE } from "../src/lib/supportLink"
+import { shouldShowWhatsNew, WHATS_NEW_CATEGORIES, WHATS_NEW_ID, WHATS_NEW_SIGNED, WHATS_NEW_STORAGE_KEY, WHATS_NEW_SUPPORT_LINK, WHATS_NEW_TITLE_VISIBLE } from "../src/lib/whatsNew"
 import { BASE_LOCALES } from "./helpers/messages"
 
 // v0.18.15: the what's-new note above the Create page's heading. It shows
@@ -13,6 +14,11 @@ import { BASE_LOCALES } from "./helpers/messages"
 // v0.28.0 (owner decision 7 of the Create page redesign): the note is one
 // line, a sentence without placeholders; the 2026-11 note keeps its id, so a
 // browser that closed it does not see it again.
+// v1.0.1: the 2026-12 note (1.0 is out, the source is public, the funding
+// ended in 2026 and the operator pays the running costs privately) uses the
+// sentences the owner approved on 2026-12-23 word for word: a title that is
+// shown, three sentences in the first person, the operator's name after
+// them and a link to the support page.
 
 type Messages = Record<string, unknown>
 
@@ -152,7 +158,7 @@ test("the 2026-10 note's facts: 40 new tasks in six categories, all Experimental
 })
 
 for (const locale of LOCALES) {
-    test(`the note's texts in ${locale}: four keys, one sentence that says the status word`, () => {
+    test(`the note's texts in ${locale}: four keys, a short text without placeholders`, () => {
         const messages = readMessages(locale)
         for (const key of NOTE_KEYS) {
             message(messages, `pages.instructor.whatsNew.${key}`)
@@ -161,12 +167,16 @@ for (const locale of LOCALES) {
         const placeholders = Array.from(body.matchAll(/\{(\w+)\}/g), (match) => match[1]).sort()
         assert.deepEqual(placeholders, BODY_PLACEHOLDERS)
 
-        // one line: a single sentence, short enough for the row above the heading
-        assert.ok(body.length <= 110, `${locale}: ${body.length} characters`)
-        assert.equal(body.match(/[.!?](\s|$)/g)?.length, 1, `${locale}: one sentence`)
-        // the status word of the tasks' mark, in the sentence's own case
-        const status = message(messages, "common.experimental.badge")
-        assert.ok(body.toLocaleLowerCase(locale).includes(status.toLocaleLowerCase(locale)), `${locale}: the note says "${status}"`)
+        // short enough for the row above the heading: one sentence in a line (the notes up to
+        // 2026-11), three sentences that wrap on a laptop (the 2026-12 note)
+        const sentences = WHATS_NEW_ID === "2026-12" ? 3 : 1
+        assert.ok(body.length <= (sentences === 3 ? 280 : 110), `${locale}: ${body.length} characters`)
+        assert.equal(body.match(/[.!?](\s|$)/g)?.length, sentences, `${locale}: ${sentences} sentence(s)`)
+        if (WHATS_NEW_ID !== "2026-12") {
+            // the status word of the tasks' mark, in the sentence's own case
+            const status = message(messages, "common.experimental.badge")
+            assert.ok(body.toLocaleLowerCase(locale).includes(status.toLocaleLowerCase(locale)), `${locale}: the note says "${status}"`)
+        }
         // no position: the list is on the left from 1024 px and above the task on phones
         assert.doesNotMatch(body, /\b(left|right|links|rechts)\b/i)
     })
@@ -175,19 +185,21 @@ for (const locale of LOCALES) {
 test("the note's wording in both languages", () => {
     const en = readMessages("en")
     const de = readMessages("de")
-    // the owner's title (it shares its first words with the Experimental
-    // status text "New in Classperiment · …" on purpose: the badge is
-    // aria-hidden, so a screen reader hears the title once)
-    assert.equal(message(en, "pages.instructor.whatsNew.title"), "New in Classperiment")
-    assert.equal(message(de, "pages.instructor.whatsNew.title"), "Neu in Classperiment")
+    // the owner's title of the 2026-12 note; it is shown (the titles before, "New in Classperiment",
+    // were the section's name for screen readers only)
+    assert.equal(message(en, "pages.instructor.whatsNew.title"), "Classperiment 1.0 is here")
+    assert.equal(message(de, "pages.instructor.whatsNew.title"), "Classperiment 1.0 ist da")
+    assert.equal(WHATS_NEW_TITLE_VISIBLE, true)
     assert.equal(message(en, "pages.instructor.whatsNew.dismiss"), "Got it")
     assert.equal(message(de, "pages.instructor.whatsNew.dismiss"), "Verstanden")
     // the German create page says "du" (Wähle, Öffne): no "Sie"/"Ihre" here
     assert.doesNotMatch(message(de, "pages.instructor.whatsNew.body"), /\b(Sie|Ihre[nmrs]?)\b/)
     assert.match(message(de, "pages.instructor.hero.subtitle"), /^Wähle /)
-    // owner decision 7 (2026-11-16): the one-line sentence
-    assert.equal(message(de, "pages.instructor.whatsNew.body"), "Vierzehn neue Aufgaben in Erprobung, der Katalog umfasst jetzt 89 Experimente.")
-    assert.equal(message(en, "pages.instructor.whatsNew.body"), "Fourteen new tasks in testing; the catalogue now holds 89 experiments.")
+    // the 2026-12 note (v1.0.1): the German sentences as the owner approved them on 2026-12-23, word for word
+    assert.equal(message(de, "pages.instructor.whatsNew.body"), "Die offene Beta ist abgeschlossen und der Quellcode ist öffentlich. Die Förderung ist Ende 2026 ausgelaufen, seit Januar zahle ich Server und Betrieb privat. Wenn Classperiment deine Lehre voranbringt, kannst du das Projekt unterstützen.")
+    assert.equal(message(en, "pages.instructor.whatsNew.body"), "The open beta is complete and the source code is public. The funding ended in 2026, and since January I have paid for the server and running costs privately. If Classperiment helps your teaching, you can support the project.")
+    assert.equal(message(de, "pages.instructor.whatsNew.badge"), "1.0")
+    assert.equal(message(en, "pages.instructor.whatsNew.badge"), "1.0")
 })
 
 test("the Create page renders the note above its heading as a labelled section with a real button", () => {
@@ -215,8 +227,33 @@ test("the Create page renders the note above its heading as a labelled section w
     assert.match(note, /<span aria-hidden="true"[^>]*>\s*\{t\("whatsNew\.badge"\)\}/)
     assert.match(note, /<section\s+aria-labelledby="whats-new-title"\s+data-whats-new=""\s+data-route-focus=""/)
     // the title is the section's name for screen readers only; closing is a real button named by the dismiss text
-    assert.match(note, /<span id="whats-new-title" className="sr-only">/)
+    assert.match(note, /<span id="whats-new-title" className=\{WHATS_NEW_TITLE_VISIBLE \? "font-semibold text-foreground" : "sr-only"\}>/)
     assert.match(note, /<button\s+type="button"\s+aria-label=\{t\("whatsNew\.dismiss"\)\}/)
+})
+
+// the 2026-12 note speaks in the operator's first person and asks for nothing itself: his name stands
+// after the text and a link leads to the support page, in the page's language, before the link to all news
+test("the 2026-12 note: version 1, the operator's name after the text, the link to the support page before all news", { skip: WHATS_NEW_ID !== "2026-12" }, () => {
+    const version = (JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "package.json"), "utf8")) as { version: string }).version
+    assert.match(version, /^1\./, "the note says 1.0 is out")
+    assert.equal(WHATS_NEW_SIGNED, true)
+    assert.equal(WHATS_NEW_SUPPORT_LINK, true)
+    assert.equal(SUPPORT_SIGNATURE, "Marian Sauter")
+    assert.equal(SUPPORT_PAGE_PATH, "support")
+    const source = fs.readFileSync(path.resolve(process.cwd(), "src", "app", "_screens", "instructor-page.tsx"), "utf8")
+    const noteStart = source.indexOf("function WhatsNewNote(")
+    const note = source.slice(noteStart, source.indexOf("\nfunction ", noteStart + 1))
+    assert.match(note, /\{WHATS_NEW_SIGNED && <span[^>]*data-whats-new-signature=""[^>]*>\{SUPPORT_SIGNATURE\}<\/span>\}/)
+    const supportAt = note.indexOf("href={`/${locale}/${SUPPORT_PAGE_PATH}`}")
+    const newsAt = note.indexOf("href={newsPagePath(locale)}")
+    assert.ok(supportAt > 0 && newsAt > supportAt, "support link, then all news")
+    assert.match(note, /\{WHATS_NEW_SUPPORT_LINK && \(/)
+    assert.match(note, /\{translate\("common\.footerSupportLink"\)\}/)
+    // no analytics event and no new tab: the Create page holds nothing that a visit to the support page loses
+    assert.doesNotMatch(note, /track\(|data-umami|target="_blank"/)
+    for (const [locale, first] of [["en", / I have paid /], ["de", / zahle ich /]] as const) {
+        assert.match(message(readMessages(locale), "pages.instructor.whatsNew.body"), first, `${locale}: first person`)
+    }
 })
 
 test("after an in-app navigation the focus starts on a data-route-focus element above the h1", () => {

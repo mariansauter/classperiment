@@ -21,7 +21,7 @@ export const content: SupportContent = {
     },
     what: {
         title: "Para qué sirve el apoyo",
-        intro: "Mantener el servicio cuesta dinero y tiempo:",
+        intro: "Mantener Classperiment en marcha me cuesta unos 45 € al mes, es decir, 540 € al año. De ellos, unos 20 € son el servidor y el dominio. Unos 25 € cuesta la herramienta de IA con la que corrijo errores, reviso las casi 90 tareas en navegadores y móviles nuevos y construyo los experimentos que me piden. La financiación del proyecto terminó a finales de 2026; desde entonces lo pago de mi bolsillo. Si 9 docentes aportan 5 € al mes, queda cubierto.",
         items: [
             "El servidor y el dominio",
             "Las copias de seguridad",

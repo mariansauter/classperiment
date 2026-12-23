@@ -1222,9 +1222,9 @@
         "subtitle": "Wähle eine Aufgabe, passe die Parameter an und starte einen Live-Code für den Raum."
       },
       "whatsNew": {
-        "badge": "Neu",
-        "title": "Neu in Classperiment",
-        "body": "Vierzehn neue Aufgaben in Erprobung, der Katalog umfasst jetzt 89 Experimente.",
+        "badge": "1.0",
+        "title": "Classperiment 1.0 ist da",
+        "body": "Die offene Beta ist abgeschlossen und der Quellcode ist öffentlich. Die Förderung ist Ende 2026 ausgelaufen, seit Januar zahle ich Server und Betrieb privat. Wenn Classperiment deine Lehre voranbringt, kannst du das Projekt unterstützen.",
         "dismiss": "Verstanden",
         "allNews": "Alle Neuigkeiten"
       },
@@ -4815,6 +4815,13 @@
         "bodyEnded": "Danke für die Sitzung. Alle paar Wochen kommen neue Experimente und Einstellungen dazu: Die Neuigkeiten-Seite listet sie nach Release, und das Semester-Update schickt sie zweimal im Jahr per Mail.",
         "link": "Neuigkeiten öffnen",
         "dismiss": "Ausblenden"
+      },
+      "supportCard": {
+        "title": "Hat die Sitzung geklappt?",
+        "count": "An dieser Sitzung haben {count} Studierende teilgenommen.",
+        "body": "Server und Entwicklungswerkzeug kosten rund 45 € im Monat. Die Förderung ist Ende 2026 ausgelaufen, seitdem zahle ich das privat. Ein freiwilliger Beitrag hilft, diese Kosten zu tragen.",
+        "dismiss": "Nicht jetzt",
+        "downloaded": "Daten heruntergeladen. Classperiment ist kostenlos, den Betrieb kannst du freiwillig unterstützen."
       },
       "sessionDeadline": {
         "created": "Wenn du diese Sitzung nicht startest, wird sie am {deadline} gelöscht.",

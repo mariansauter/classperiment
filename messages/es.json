@@ -1222,9 +1222,9 @@
         "subtitle": "Elegir una tarea, ajustar los parámetros y generar un código para que la clase se una en directo."
       },
       "whatsNew": {
-        "badge": "Novedad",
-        "title": "Novedades en Classperiment",
-        "body": "Catorce tareas nuevas en pruebas; el catálogo reúne ahora 89 experimentos.",
+        "badge": "1.0",
+        "title": "Classperiment 1.0 ya está aquí",
+        "body": "La beta abierta ha terminado y el código fuente es público. La financiación del proyecto terminó a finales de 2026; desde enero pago el servidor y el funcionamiento de mi bolsillo. Si Classperiment le ayuda en su docencia, puede apoyar el proyecto.",
         "dismiss": "Entendido",
         "allNews": "Todas las novedades"
       },
@@ -4815,6 +4815,13 @@
         "bodyEnded": "Gracias por la sesión. Cada pocas semanas se añaden experimentos y opciones de configuración nuevos: la página de novedades los recoge por versión, y la actualización del semestre los envía por correo dos veces al año.",
         "link": "Abrir la página de novedades",
         "dismiss": "Ocultar"
+      },
+      "supportCard": {
+        "title": "¿Ha ido bien la sesión?",
+        "count": "En esta sesión han participado {count} estudiantes.",
+        "body": "El servidor y la herramienta de desarrollo cuestan unos 45 € al mes. La financiación del proyecto terminó a finales de 2026; desde entonces lo pago de mi bolsillo. Una contribución voluntaria ayuda a cubrir esos gastos.",
+        "dismiss": "Ahora no",
+        "downloaded": "Datos descargados. Classperiment es gratuito; si quiere, puede apoyar su mantenimiento con una contribución voluntaria."
       },
       "sessionDeadline": {
         "created": "Esta sesión se eliminará el {deadline} si no se ha iniciado para entonces.",

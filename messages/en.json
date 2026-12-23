@@ -1222,9 +1222,9 @@
         "subtitle": "Choose a task, tune the parameters, and launch a live join code for the room."
       },
       "whatsNew": {
-        "badge": "New",
-        "title": "New in Classperiment",
-        "body": "Fourteen new tasks in testing; the catalogue now holds 89 experiments.",
+        "badge": "1.0",
+        "title": "Classperiment 1.0 is here",
+        "body": "The open beta is complete and the source code is public. The funding ended in 2026, and since January I have paid for the server and running costs privately. If Classperiment helps your teaching, you can support the project.",
         "dismiss": "Got it",
         "allNews": "All news"
       },
@@ -4815,6 +4815,13 @@
         "bodyEnded": "Thanks for running a session. New experiments and settings arrive every few weeks: the news page lists them by release, and the semester update mails them twice a year.",
         "link": "Open the news page",
         "dismiss": "Hide"
+      },
+      "supportCard": {
+        "title": "Did the session work out?",
+        "count": "{count} students took part in this session.",
+        "body": "The server and the development tool cost about €45 a month. The funding ended in 2026, and I have paid for this privately since then. A voluntary contribution helps cover these costs.",
+        "dismiss": "Not now",
+        "downloaded": "Data downloaded. Classperiment is free; you can support its running costs voluntarily."
       },
       "sessionDeadline": {
         "created": "If you do not start this session, it will be deleted on {deadline}.",

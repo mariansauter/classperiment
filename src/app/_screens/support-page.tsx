@@ -8,7 +8,7 @@ import { getPageContent } from "@/content"
 import { splitEmphasis } from "@/content/support/emphasis"
 import type { AppLocale } from "@/lib/i18nRouting"
 import { absoluteUrl, localizedPath } from "@/lib/seo"
-import { PAYPAL_URL, SUPPORT_CONTACT_EMAIL, SUPPORT_URL } from "@/lib/supportLink"
+import { PAYPAL_URL, SUPPORT_CONTACT_EMAIL, SUPPORT_SIGNATURE, SUPPORT_URL } from "@/lib/supportLink"
 
 // /support: the one page that asks for voluntary support. The footer links
 // here; the outgoing links (Ko-fi, PayPal once its address is set) live only
@@ -167,6 +167,8 @@ export default function SupportPage({ locale }: { locale: AppLocale }) {
                             {content.what.title}
                         </h2>
                         <p className={`leading-[1.65] text-foreground/70 ${PROSE_SIZE}`}>{content.what.intro}</p>
+                        {/* v1.0.1: the paragraph is in the first person; the name says whose */}
+                        <p className="text-sm text-foreground/60" data-support-signature="">{SUPPORT_SIGNATURE}</p>
                     </div>
                     <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-3.5">
                         {content.what.items.map((item, index) => (

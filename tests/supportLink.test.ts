@@ -4,7 +4,7 @@ import path from "node:path"
 import test from "node:test"
 import { PAGE_MODULES } from "../src/content"
 import { splitEmphasis } from "../src/content/support/emphasis"
-import { PAYPAL_URL, SUPPORT_CONTACT_EMAIL, SUPPORT_PAGE_PATH, SUPPORT_URL } from "../src/lib/supportLink"
+import { PAYPAL_URL, SUPPORT_CONTACT_EMAIL, SUPPORT_PAGE_PATH, SUPPORT_SIGNATURE, SUPPORT_URL } from "../src/lib/supportLink"
 import { BASE_LOCALES } from "./helpers/messages"
 
 // v0.19.6 added a footer link straight to the Ko-fi page; v0.19.7 puts a
@@ -14,6 +14,11 @@ import { BASE_LOCALES } from "./helpers/messages"
 // v0.27 redesign: the support card first, the texts split into rows
 // and cards, the contact address in a constant, one client component (the
 // copy button), no analytics event on the page.
+// v1.0.1: the funding ended with 2026 and the operator pays the running
+// costs privately, so the page names them (about 45 euros a month) in the
+// first person with his name under it, and three more places lead to the
+// page: the header menu, the note above the Create page and the support
+// card on the dashboard of an ended session (tests/supportCard.test.ts).
 
 const LOCALES = BASE_LOCALES
 
@@ -69,7 +74,7 @@ test("support page: route and screen exist, the Ko-fi button uses the constant, 
     assert.equal(message(readMessages("de"), "meta.pages.support.title"), "Projekt unterstützen")
     assert.equal(message(readMessages("en"), "meta.pages.support.title"), "Support the project")
     const screen = read("src/app/_screens/support-page.tsx")
-    assert.match(screen, /import \{ PAYPAL_URL, SUPPORT_CONTACT_EMAIL, SUPPORT_URL \} from "@\/lib\/supportLink"/)
+    assert.match(screen, /import \{ PAYPAL_URL, SUPPORT_CONTACT_EMAIL, SUPPORT_SIGNATURE, SUPPORT_URL \} from "@\/lib\/supportLink"/)
     const kofi = screen.match(/<a\s+href=\{SUPPORT_URL\}[\s\S]*?<\/a>/)
     assert.ok(kofi, "Ko-fi anchor with href={SUPPORT_URL}")
     assert.match(kofi[0], /target="_blank"/)
@@ -87,6 +92,41 @@ test("support page: route and screen exist, the Ko-fi button uses the constant, 
     assert.doesNotMatch(screen, /ko-fi\.com|paypal\.(com|me)/)
     assert.doesNotMatch(screen, /[\w.+-]+@[\w-]+\.[\w.-]+/, "the contact address comes from SUPPORT_CONTACT_EMAIL")
     assert.match(screen, /href=\{`mailto:\$\{SUPPORT_CONTACT_EMAIL\}`\}/)
+})
+
+test("support page: the running costs in the first person, the owner's paragraph word for word, with his name under it", () => {
+    assert.equal(SUPPORT_SIGNATURE, "Marian Sauter")
+    const screen = read("src/app/_screens/support-page.tsx")
+    const introAt = screen.indexOf("{content.what.intro}")
+    const signatures = screen.match(/<p[^>]*data-support-signature=""[^>]*>\{SUPPORT_SIGNATURE\}<\/p>/g)
+    assert.equal(signatures?.length, 1)
+    const signatureAt = screen.indexOf(signatures[0])
+    assert.ok(introAt > 0 && signatureAt > introAt && signatureAt < screen.indexOf("{content.what.items.map"), "the name follows the paragraph, before the rows")
+    assert.doesNotMatch(screen, /Marian|Sauter/, "the name comes from the constant")
+    const en = PAGE_MODULES.support.en.content.what
+    const de = PAGE_MODULES.support.de.content.what
+    // the owner's paragraph of 2026-12-23 (German approved, English its counterpart); the closing sentence is v1.0.0's
+    assert.equal(de.intro, "Betrieb und Pflege kosten mich rund 45 € im Monat, also 540 € im Jahr. Etwa 20 € davon sind Server und Domain. Etwa 25 € kostet das KI-Werkzeug, mit dem ich Fehler behebe, die knapp 90 Aufgaben auf neuen Browsern und Handys prüfe und gewünschte Experimente baue. Die Förderung ist Ende 2026 ausgelaufen, seitdem zahle ich das privat. Wenn 9 Lehrende 5 € im Monat beitragen, ist es gedeckt.")
+    assert.equal(en.intro, "Running and maintaining Classperiment costs me about €45 a month, or €540 a year. About €20 of that is the server and the domain. About €25 is the AI tool I use to fix bugs, check the almost 90 tasks on new browsers and phones, and build the experiments people ask for. The funding ended in 2026, and I have paid for this privately since then. If 9 lecturers contribute €5 a month, it is covered.")
+    assert.equal(de.closing, "Ein freiwilliger Beitrag hilft, diese Kosten zu tragen.")
+    assert.equal(en.closing, "A voluntary contribution helps to carry those costs.")
+    // every language names the same amounts, in the same order: per month, per year, server and domain, the AI
+    // tool, the number of tasks, the year the funding ended, how many contributions of how much cover the month
+    for (const [code, entry] of Object.entries(PAGE_MODULES.support)) {
+        const { intro } = entry.content.what
+        assert.deepEqual(intro.match(/\d+/g), ["45", "540", "20", "25", "90", "2026", "9", "5"], `${code}: the numbers of the paragraph`)
+        assert.doesNotMatch(intro, /\d €|€ \d/, `${code}: a no-break space between the number and the euro sign`)
+        const [month, year, server, tool, , , people, each] = (intro.match(/\d+/g) ?? []).map(Number)
+        assert.equal(server + tool, month, `${code}: the two parts add up to the month`)
+        assert.equal(month * 12, year, `${code}: twelve months`)
+        assert.equal(people * each, month, `${code}: the contributions cover the month`)
+    }
+})
+
+test("support link: the header menu has the entry, last of its links, with the footer link's words", () => {
+    const menu = read("src/components/brand/HeaderMenu.tsx")
+    assert.match(menu, /\{ href: "\/rankings", label: t\("footerRankingsLink"\), icon: Trophy \},\s*(\/\/[^\n]*\s*)?\{ href: "\/support", label: t\("footerSupportLink"\), icon: Heart \}\s*\]/)
+    assert.doesNotMatch(menu, /SUPPORT_URL|PAYPAL_URL|ko-fi\.com|paypal/i)
 })
 
 test("support page: the contact address is a constant, not a text of any language", () => {

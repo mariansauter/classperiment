@@ -115,6 +115,49 @@ export function formatNewsDate(date: string, locale: AppLocale): string {
 
 export const NEWS_ENTRIES: readonly NewsEntry[] = [
     {
+        id: "2026-12-23-classperiment-1-0",
+        date: "2026-12-23",
+        version: "v1.0.1",
+        title: {
+            en: "Classperiment 1.0 is here",
+            de: "Classperiment 1.0 ist da"
+        },
+        summary: {
+            en: "Since 22 December Classperiment carries the version number 1.0, and the open beta is complete. The number changes nothing in the app itself: it is the same 89 tasks in six languages as the day before. What is new is that the source code is public on GitHub. If you want to know how a task shows its stimuli or computes a value, you can look it up there. The newest tasks stay \"In testing\" until they have proven themselves in class, and the four further languages keep their notice that the translation is not verified yet. Thank you to everyone who tried Classperiment during the beta and gave me feedback. Much of what is in the app today goes back to your comments. A lot has also happened since the last entry in November; the most important points are below.",
+            de: "Seit dem 22. Dezember trägt Classperiment die Versionsnummer 1.0, die offene Beta ist abgeschlossen. An der App selbst ändert die Nummer nichts: Es sind dieselben 89 Aufgaben in sechs Sprachen wie am Tag davor. Neu ist, dass der Quellcode öffentlich auf GitHub liegt. Wer wissen will, wie eine Aufgabe ihre Reize zeigt oder einen Wert berechnet, kann dort nachsehen. Die neuesten Aufgaben bleiben „In Erprobung“, bis sie sich in Lehrveranstaltungen bewährt haben, und die vier weiteren Sprachen behalten ihren Hinweis, dass die Übersetzung noch nicht geprüft ist. Danke an alle, die Classperiment in der Beta ausprobiert und mir Rückmeldung gegeben haben. Vieles, was heute in der App steckt, geht auf eure Hinweise zurück. Seit der letzten Meldung im November hat sich außerdem einiges getan, das Wichtigste steht unten."
+        },
+        items: [
+            {
+                en: "The funding ended in 2026, and I have paid for the server and running costs privately since then. The page \"Support the project\" says what that costs. It is now in the menu as well, and the dashboard points to it after a session has ended. \"Not now\" keeps it quiet for 90 days.",
+                de: "Die Förderung ist Ende 2026 ausgelaufen, seitdem zahle ich Server und Betrieb privat. Was das kostet, steht auf der Seite „Projekt unterstützen“. Sie ist jetzt auch im Menü zu finden, und das Dashboard weist nach einer beendeten Sitzung darauf hin. Mit „Nicht jetzt“ ist für 90 Tage Ruhe."
+            },
+            {
+                en: "The header now reads \"Join · Tasks · Create session\". In interviews with seven lecturers, almost everyone clicked \"Try\" when they wanted to set up a session.",
+                de: "Die Kopfzeile heißt jetzt „Beitreten · Aufgaben · Sitzung erstellen“. In Gesprächen mit sieben Lehrenden hatten fast alle auf „Ausprobieren“ geklickt, als sie eine Sitzung anlegen wollten."
+            },
+            {
+                en: "In projector mode you start the task right next to the large QR code. \"Back to the dashboard\" takes you back.",
+                de: "Im Projektormodus startest du die Aufgabe direkt neben dem großen QR-Code. Zurück geht es über „Zurück zum Dashboard“."
+            },
+            {
+                en: "When you create a session, \"Publish the class result anonymously\" is pre-selected. If it stays ticked, the result appears in the rankings as \"Anonymous class\" once ten students have an evaluable result. You can switch it off when creating the session or in the dashboard.",
+                de: "Beim Erstellen einer Sitzung ist „Klassenergebnis anonym veröffentlichen“ vorausgewählt. Bleibt das Häkchen gesetzt, erscheint das Ergebnis ab zehn auswertbaren Studierenden als „Anonyme Klasse“ in den Rankings. Abschalten kannst du das beim Erstellen oder im Dashboard."
+            },
+            {
+                en: "Students can end the sharing of their result on the result page.",
+                de: "Studierende können das Teilen ihres Ergebnisses auf der Ergebnisseite wieder beenden."
+            },
+            {
+                en: "New in testing is \"Collect the Targets\", a foraging task in which students tap target shapes as fast as they can. \"Remembering Words\" has left the status \"In testing\".",
+                de: "Neu in Erprobung ist „Ziele einsammeln“, eine Foraging-Aufgabe, bei der Studierende Zielformen so schnell wie möglich antippen. „Wörter merken“ hat den Status „In Erprobung“ verlassen."
+            },
+            {
+                en: "Some wishes from teaching are built: visual search shows the response time over the number of items, \"Global vs Local\" compares congruent and incongruent trials in a figure of its own, and the Müller-Lyer figure has arrowheads.",
+                de: "Einige Wünsche aus der Lehre sind eingebaut: Die visuelle Suche zeigt die Reaktionszeit über die Zahl der Elemente, „Global vs. Lokal“ vergleicht kongruente und inkongruente Durchgänge in einer eigenen Abbildung, und die Müller-Lyer-Figur hat Pfeilspitzen."
+            }
+        ]
+    },
+    {
         id: "2026-11-18-three-pages-and-posner-arrow",
         date: "2026-11-18",
         version: "v0.29.0",

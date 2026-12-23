@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react"
 import { useTranslations } from "next-intl"
-import { Clapperboard, GraduationCap, Lightbulb, Menu, MessageSquare, Newspaper, Trophy, X } from "lucide-react"
+import { Clapperboard, GraduationCap, Heart, Lightbulb, Menu, MessageSquare, Newspaper, Trophy, X } from "lucide-react"
 
 import { FeedbackDialog } from "@/components/feedback/FeedbackDialog"
 import { isFeedbackHiddenRoute } from "@/components/feedback/FooterFeedbackTrigger"
@@ -55,7 +55,9 @@ export function HeaderMenu() {
         { href: "/tutorials", label: t("footerTutorialsLink"), icon: Clapperboard },
         { href: "/requests", label: t("footerRequestsLink"), icon: Lightbulb },
         { href: "/news", label: t("footerNewsLink"), icon: Newspaper },
-        { href: "/rankings", label: t("footerRankingsLink"), icon: Trophy }
+        { href: "/rankings", label: t("footerRankingsLink"), icon: Trophy },
+        // v1.0.1: the support page, with the footer link's words
+        { href: "/support", label: t("footerSupportLink"), icon: Heart }
     ]
     // like the footer: no feedback form on a screen where a measurement runs
     const showFeedback = !isFeedbackHiddenRoute(pathname)

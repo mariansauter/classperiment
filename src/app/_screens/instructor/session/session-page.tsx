@@ -76,6 +76,7 @@ import { cn } from "@/lib/utils"
 import { TutorialInlineLink } from "@/components/teach/TutorialInlineLink"
 
 import { NewsCard } from "@/components/news/NewsCard"
+import { SupportCard } from "@/components/support/SupportCard"
 import { ProjectorView } from "./projector-view"
 
 type LiveStatus = "created" | "running" | "ended" | "locked"
@@ -1038,6 +1039,8 @@ export default function InstructorSessionPage() {
     const [coilInput, setCoilInput] = useState("")
     const [confirmAction, setConfirmAction] = useState<"purge" | "reset" | "end" | "simulate" | "reveal" | "forget" | null>(null)
     const [showProjector, setShowProjector] = useState(false)
+    // v1.0.1: the class file was downloaded in this visit (the support line follows it)
+    const [classFileDownloaded, setClassFileDownloaded] = useState(false)
     // results combined or by device (v0.15.0): combined when the dashboard
     // opens; the view returns to combined with a note when a device group
     // no longer reaches the minimum
@@ -1731,6 +1734,7 @@ export default function InstructorSessionPage() {
                 URL.revokeObjectURL(url)
                 // the event counts the class CSV, as before; the trial file sends none
                 if (kind === "exportCsv") track(ANALYTICS_EVENTS.sessionCsv, taskData(liveData?.meta.taskName))
+                if (kind === "exportCsv") setClassFileDownloaded(true)
                 return
             }
 
@@ -2770,6 +2774,13 @@ export default function InstructorSessionPage() {
                             </Button>
                         </div>
                     </div>
+                )}
+
+                {/* v1.0.1: the support card (src/lib/supportCard.ts), under the export row of an ended
+                    session that has results: never while students work, never under the projector
+                    overlay, on a read-only dashboard or in a rehearsal; no analytics event */}
+                {meta.status === "ended" && !showProjector && !isReadOnly && !meta.isTest && participantCount > 0 && (
+                    <SupportCard locale={locale} sessionCode={sessionCode} participantCount={participantCount} downloaded={classFileDownloaded} />
                 )}
 
                 {/* v0.21.1: the news card, only before the start and after the end, never while

@@ -2172,6 +2172,21 @@ mail to the contact address on the page, subject "Semester-Update"; a reply
 ends it. Nothing is stored in Classperiment. An Atom feed of the same entries is
 at `/en/news/feed.xml` (`/de/news/feed.xml`).
 
+## Supporting the project
+
+Classperiment is free, and no feature depends on support. The project funding
+ended in 2026; since then the operator has paid the running costs
+privately. `https://classperiment.com/support` says what they are and how to
+contribute voluntarily; the footer and the header menu link there.
+
+After a session has ended, the dashboard may say so too, under the export row:
+a card from the second ended session in a browser (**Not now** keeps it away
+there for 90 days), and in the first one a single line after you have
+downloaded the class file. Neither is shown while students work, in projector
+mode, on a read-only dashboard or in a rehearsal, so a class never sees it.
+For this the browser remembers at most two session codes and the time of the
+last **Not now**; nothing is sent to the server.
+
 ---
 
 ## Running an online sample (for example Prolific)

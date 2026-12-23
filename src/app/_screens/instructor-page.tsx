@@ -52,7 +52,8 @@ import { CREATED_MAX_AGE_HOURS } from "@/lib/sessionLifetimes"
 import { getTaskIcon } from "@/lib/tasks/taskIcons"
 import { cn } from "@/lib/utils"
 import { newsPagePath } from "@/lib/news"
-import { shouldShowWhatsNew, WHATS_NEW_ID, WHATS_NEW_STORAGE_KEY } from "@/lib/whatsNew"
+import { SUPPORT_PAGE_PATH, SUPPORT_SIGNATURE } from "@/lib/supportLink"
+import { shouldShowWhatsNew, WHATS_NEW_ID, WHATS_NEW_SIGNED, WHATS_NEW_STORAGE_KEY, WHATS_NEW_SUPPORT_LINK, WHATS_NEW_TITLE_VISIBLE } from "@/lib/whatsNew"
 import { TaskIconGlyph } from "@/components/ui/task-icon-glyph"
 import { TutorialInlineLink } from "@/components/teach/TutorialInlineLink"
 import { MaterialCredits } from "@/components/tasks/MaterialCredits"
@@ -172,7 +173,9 @@ function dismissWhatsNew() {
 
 // One line above the heading, not an alert (v0.28.0, owner decision 7): the
 // badge, one sentence, the link to all news and a close button. It wraps on
-// a phone. The title is the section's label for screen readers and no
+// a phone. The 2026-12 note (v1.0.1) has a title that is shown, three
+// sentences, the operator's name and a link to the support page, so it wraps
+// on a laptop as well. The title is the section's label for screen readers and no
 // heading: the page's outline starts with the heading below. The badge is
 // decoration (aria-hidden); the title says the same.
 // data-route-focus: after an in-app navigation the focus starts on the note
@@ -196,9 +199,17 @@ function WhatsNewNote({ className, onDismissed }: { className?: string; onDismis
                 {t("whatsNew.badge")}
             </span>
             <p className="min-w-0 flex-[1_1_260px]">
-                <span id="whats-new-title" className="sr-only">{formatLabelColon(translate, t("whatsNew.title"))} </span>
+                {/* v1.0.1: the 2026-12 note shows its title, in bold before the text */}
+                <span id="whats-new-title" className={WHATS_NEW_TITLE_VISIBLE ? "font-semibold text-foreground" : "sr-only"}>{WHATS_NEW_TITLE_VISIBLE ? t("whatsNew.title") : formatLabelColon(translate, t("whatsNew.title"))} </span>
                 {t("whatsNew.body")}
+                {/* v1.0.1: a note in the first person names who speaks */}
+                {WHATS_NEW_SIGNED && <span className="ml-1.5 whitespace-nowrap text-xs text-muted-foreground" data-whats-new-signature="">{SUPPORT_SIGNATURE}</span>}
             </p>
+            {WHATS_NEW_SUPPORT_LINK && (
+                <a href={`/${locale}/${SUPPORT_PAGE_PATH}`} className="inline-flex min-h-11 shrink-0 items-center rounded-sm font-semibold text-primary underline underline-offset-[3px] transition-colors hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:min-h-0">
+                    {translate("common.footerSupportLink")}
+                </a>
+            )}
             {/* v0.21.1: the full list, newest first, and the semester update */}
             <a href={newsPagePath(locale)} className="inline-flex min-h-11 shrink-0 items-center rounded-sm font-semibold text-primary underline underline-offset-[3px] transition-colors hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:min-h-0">
                 {t("whatsNew.allNews")}

@@ -4,6 +4,21 @@ All notable changes to the platform since the first deployed release (v0.2.1), n
 
 ---
 
+## v1.0.1 — 2026-12-23
+
+### v1.0.1 in short: who pays for the platform since the funding ended, said where lecturers see it
+- **Why.** The project funding ended in 2026. Since then the operator pays the running costs privately: about 45 euros a month, of which about 20 are the server and the domain and about 25 the AI tool used to fix bugs, check tasks and build new experiments. Until now a single quiet link in the footer led to the support page. The owner's decisions and texts of 2026-12-23 are built here; the German sentences are his, word for word. The platform stays free and no feature depends on support.
+- **Support page.** The section "What support pays for" opens with a paragraph in the operator's first person, with his name under it: the amounts (45 euros a month, 540 a year, the two parts), that the funding ended in 2026, and that 9 lecturers contributing 5 euros a month would cover it. The four rows, the closing sentence, the two buttons and every other text are unchanged.
+- **Dashboard, after a session has ended.** Under the export row a card asks "Did the session work out?", says how many students took part (from five results on), names the monthly costs and links to the support page in a new tab. It appears from the second ended session a browser has seen; "Not now" keeps it away in that browser for 90 days. In the first ended session there is only one line, after the class file was downloaded. Neither appears while students work, in projector mode, on a read-only dashboard, in a rehearsal or for a session without results. For this the browser keeps one entry (`classperiment.supportCard`: at most two session codes and the time of the last "Not now"); nothing is sent to the server and no analytics event is tied to card, line or link.
+- **Note above the Create page.** The note is new (id `2026-12`, so every browser shows it once): "Classperiment 1.0 is here", then that the open beta is complete and the source code public, that the funding ended in 2026 and the operator has paid for the server and running costs privately since January, and that the project can be supported; with the operator's name and a link to the support page before the link to all news. Its title is shown and it has three sentences, so it wraps on a laptop; the notes before were one line with a title for screen readers only.
+- **Header menu.** A sixth entry, "Support the project", with the footer link's words, last before the feedback form.
+- **News page.** An entry for 1.0, the first since v0.29.0: what 1.0 is, that the source code is public, a thank-you to everyone who gave feedback during the beta, and what lecturers see that is new since November (the header words, the projector start, the anonymous class result, ending the sharing, the foraging task, three wishes from teaching). English and German; the four further languages show the English entry, as for every entry without a translation.
+- **Languages.** German as approved, English its counterpart; French, Spanish, Italian and Brazilian Portuguese as machine drafts under the existing notice. No language calls the support a donation or mentions tax.
+- **Unchanged.** No task, stimulus, timing, scoring or task version, no CSV column, no legal text, no migration. The support page's two buttons still send no analytics event.
+- **For whoever runs their own copy.** The amounts, the first-person sentences and the name describe the operator of classperiment.com: replace them (see the README).
+
+---
+
 ## v1.0.0 — 2026-12-22
 
 ### v1.0.0 in short: the first public release
