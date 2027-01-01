@@ -1,9 +1,13 @@
 import assert from "node:assert/strict"
+import fs from "node:fs"
+import path from "node:path"
 import test from "node:test"
 
+import { taskCodebook } from "../src/lib/codebook/codebookData"
+import { LIVE_LOCALES, enabledLocales } from "../src/lib/locale"
 import { buildClonedSession } from "../src/lib/session/sessionClone"
 import { leftRightWords, stroopWords } from "../src/lib/tasks/codeCopyWords"
-import { indexedMaterialLanguage, materialSpecOf } from "../src/lib/tasks/material/resolve"
+import { indexedMaterialLanguage, materialLangTag, materialLanguagesOf, materialSpecOf } from "../src/lib/tasks/material/resolve"
 import {
     DEVICE_MATERIAL_LANGUAGE,
     countRunMaterialLanguages,
@@ -11,6 +15,8 @@ import {
     hasSessionMaterialLanguage,
     materialLanguageLine,
     materialLocaleFor,
+    offeredMaterialLanguagesOf,
+    readOfferedMaterialLanguage,
     readSessionMaterialLanguage,
     runMaterialLanguage,
     sessionMaterialLanguagesOf
@@ -38,8 +44,8 @@ const SESSION_TASKS = [
     "semantic_priming", "serial_position", "stroop_short", "truth_effect", "valence_contingency", "wason_selection"
 ].sort()
 
-// the page locales a student may have (the six routed ones, regional forms, a tag outside the registry)
-const PAGE_LOCALES = ["en", "de", "fr", "es", "it", "pt-BR", "en-US", "de-AT", "fr-CA", "pt", "nl", "zz"]
+// the page locales a student may have (the six routed ones, the Greek preview, regional forms, a tag outside the registry)
+const PAGE_LOCALES = ["en", "de", "fr", "es", "it", "pt-BR", "el", "en-US", "de-AT", "fr-CA", "pt", "nl", "zz", "pl", "tr", "zh-CN", "ja", "ar", "fa", "he"]
 
 test("the setting exists exactly for the tasks with language-dependent material, with their languages", () => {
     const withSetting = Object.keys(taskDefinitions).filter(hasSessionMaterialLanguage).sort()
@@ -73,11 +79,19 @@ test("a stored or requested value counts only if it is one of the task's languag
 })
 
 test("the create page starts with the lecturer's page language if the task has material in it, else the task's fallback for that page", () => {
-    // truth_effect: de en fr es it pt, fallback de
+    // truth_effect: de en fr es it pt el pl tr zh ja ar fa he, fallback de
     assert.equal(defaultSessionMaterialLanguage("truth_effect", "de"), "de")
     assert.equal(defaultSessionMaterialLanguage("truth_effect", "en"), "en")
     assert.equal(defaultSessionMaterialLanguage("truth_effect", "it"), "it")
     assert.equal(defaultSessionMaterialLanguage("truth_effect", "pt-BR"), "pt")
+    assert.equal(defaultSessionMaterialLanguage("truth_effect", "el"), "el")
+    assert.equal(defaultSessionMaterialLanguage("truth_effect", "pl"), "pl")
+    assert.equal(defaultSessionMaterialLanguage("truth_effect", "tr"), "tr")
+    assert.equal(defaultSessionMaterialLanguage("truth_effect", "zh-CN"), "zh")
+    assert.equal(defaultSessionMaterialLanguage("truth_effect", "ja"), "ja")
+    assert.equal(defaultSessionMaterialLanguage("truth_effect", "ar"), "ar")
+    assert.equal(defaultSessionMaterialLanguage("truth_effect", "fa"), "fa")
+    assert.equal(defaultSessionMaterialLanguage("truth_effect", "he"), "he")
     assert.equal(defaultSessionMaterialLanguage("truth_effect", "nl"), "de")
     // semantic_priming: de en, fallback en
     assert.equal(defaultSessionMaterialLanguage("semantic_priming", "de"), "de")
@@ -92,6 +106,39 @@ test("the create page starts with the lecturer's page language if the task has m
             assert.ok(sessionMaterialLanguagesOf(task).includes(expected as string), `${task} ${locale}`)
         }
     }
+})
+
+test("the create page offers and the create route accepts only material of languages whose pages this build routes", () => {
+    const tagsOf = (languages: readonly string[]) => languages.map(materialLangTag).sort()
+    // the test run has no preview variable, like production: exactly the live languages
+    assert.deepEqual(tagsOf(offeredMaterialLanguagesOf("truth_effect")), [...LIVE_LOCALES].sort())
+    for (const task of SESSION_TASKS) {
+        const offered = offeredMaterialLanguagesOf(task)
+        assert.deepEqual([...offered], sessionMaterialLanguagesOf(task).filter((language) => (LIVE_LOCALES as readonly string[]).includes(materialLangTag(language))), task)
+        for (const language of sessionMaterialLanguagesOf(task)) {
+            assert.equal(readOfferedMaterialLanguage(task, language), offered.includes(language) ? language : undefined, `${task} ${language}`)
+            // a stored session still reads back
+            assert.equal(readSessionMaterialLanguage(task, language), language, `${task} ${language}`)
+        }
+        // what the page starts with is always in its list
+        for (const locale of LIVE_LOCALES) assert.ok(offered.includes(defaultSessionMaterialLanguage(task, locale) as string), `${task} ${locale}`)
+    }
+    for (const value of [DEVICE_MATERIAL_LANGUAGE, "nl", "zxx", undefined, 1]) assert.equal(readOfferedMaterialLanguage("truth_effect", value), undefined, String(value))
+    // a build with the preview variable: the named language joins
+    for (const language of sessionMaterialLanguagesOf("truth_effect")) {
+        const enabled = enabledLocales(materialLangTag(language))
+        assert.ok(offeredMaterialLanguagesOf("truth_effect", enabled).includes(language), language)
+        assert.equal(readOfferedMaterialLanguage("truth_effect", language, enabled), language)
+        assert.deepEqual(tagsOf(offeredMaterialLanguagesOf("truth_effect", enabled)), [...enabled].sort(), language)
+    }
+    // the public codebook names the same languages; neutral material stays as it is
+    assert.deepEqual([...(taskCodebook("truth_effect")?.materialLanguages ?? [])], [...offeredMaterialLanguagesOf("truth_effect")])
+    assert.deepEqual([...(taskCodebook("flanker")?.materialLanguages ?? [])], [...materialLanguagesOf("flanker")])
+    // the three places that decide
+    const read = (file: string) => fs.readFileSync(path.resolve(process.cwd(), "src", file), "utf8")
+    assert.match(read("app/api/instructor/session/route.ts"), /materialLanguage: readOfferedMaterialLanguage\(activeTaskName, body\.materialLanguage\)/)
+    assert.match(read("components/instructor/MaterialLanguageField.tsx"), /const languages = offeredMaterialLanguagesOf\(taskName\)/)
+    assert.match(read("app/_screens/instructor-page.tsx"), /readOfferedMaterialLanguage\(selectedTask, materialChoice\) \?\? materialDefault/)
 })
 
 test("resolution with a fixed language: every run gets the session's material, whatever its page language", () => {

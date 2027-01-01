@@ -38,6 +38,8 @@ import { useLocale } from "next-intl"
 import { Button } from "@/components/ui/button"
 import { StageFitNotice } from "@/components/tasks/StageFitNotice"
 import { browserScreenWakeLock, createScreenWakeLock } from "@/lib/screenWakeLock"
+import { cleanedFieldHandlers, isComposingKey } from "@/lib/composition"
+import { typedDigits } from "@/lib/locale/halfWidth"
 import { fitStageLayout } from "@/lib/taskRoom"
 import { cn } from "@/lib/utils"
 import { ChoiceCards, type ChoiceCardOption } from "./ChoiceCards"
@@ -620,7 +622,7 @@ const RunnerComp = ({ assignment, runContext, onComplete }: {
 
     const submitCount = () => {
         if (!isArmed() || endTask.stateRef.current.open || phaseRef.current !== "count") return
-        const value = Number.parseInt(countText, 10)
+        const value = Number.parseInt(typedDigits(countText, CB_STRUCTURE.COUNT_DIGITS), 10)
         if (!Number.isFinite(value)) return
         const roundNumber = roundRef.current
         if (roundNumber > CB_STRUCTURE.COUNTED_ROUNDS) return
@@ -638,13 +640,12 @@ const RunnerComp = ({ assignment, runContext, onComplete }: {
         go("report3")
     }
 
-    const onCountChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        // digits only, at most two
-        setCountText(event.target.value.replace(/\D/g, "").slice(0, CB_STRUCTURE.COUNT_DIGITS))
-    }
+    // digits only, at most two
+    const countFieldHandlers = cleanedFieldHandlers((text) => typedDigits(text, CB_STRUCTURE.COUNT_DIGITS), setCountText)
 
     const onCountKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-        if (event.key !== "Enter") return
+        // an input method's Enter only confirms its text
+        if (event.key !== "Enter" || isComposingKey(event.nativeEvent)) return
         event.preventDefault()
         // a fresh Enter after the arm time works like "Next"
         if (keyGuard.keyDown(event.nativeEvent) && countText !== "") submitCount()
@@ -788,7 +789,7 @@ const RunnerComp = ({ assignment, runContext, onComplete }: {
                         aria-labelledby={`${countId}-question`}
                         aria-describedby={`${countId}-hint`}
                         value={countText}
-                        onChange={onCountChange}
+                        {...countFieldHandlers}
                         onKeyDown={onCountKeyDown}
                         className="h-12 w-24 rounded-xl border-2 border-border bg-background text-center text-[20px] font-semibold tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         data-cb-count-input=""

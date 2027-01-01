@@ -587,7 +587,7 @@ columns. Notes:
   `trialsPractice`, `trialsLearn1` to `trialsLearn4` (20 each) and
   `trialsTestH1` / `trialsTestH2` (24 each), separated by `|` in their
   order. A practice or learning question reads `AB:L:R:0:812`: the pair
-  (the higher rank first; `ZM` = Zavi over Meko in the practice), the side
+  (the higher rank first; `ZM` = Zavi over Meko in the practice, Mupe on Japanese pages), the side
   of the higher name (`L` or `R`), the answer (`L`, `R`, `-` no answer
   within 4 s, `x` voided by an interruption), correct (`1`, `0`, `x`
   voided) and the time from the pair's onset in ms (`-` without an answer).
@@ -3734,7 +3734,7 @@ rank pair (B–D is the second and the fourth name of each student's own
 ranking). Students see the names on two identical neutral cards and choose
 the higher one with the card or F (left) and J (right), at most 4 s per
 pair, answers from 200 ms after the onset, a key held from before never
-answers, and no press counts while the other key is still held. Four practice comparisons with Zavi (higher) and Meko, then the
+answers, and no press counts while the other key is still held. Four practice comparisons with Zavi (higher) and Meko (Mupe on Japanese pages), then the
 learning phase: only the five neighbouring pairs (AB, BC, CD, DE, EF) in
 blocks of 20, each pair four times with the higher name twice on each side,
 with feedback ("Correct: Pali ranks higher." / "Pali ranks higher." / "No

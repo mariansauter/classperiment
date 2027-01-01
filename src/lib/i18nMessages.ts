@@ -1,4 +1,4 @@
-import { DEFAULT_LOCALE, applyPseudoMessages, isKnownLocale, localeInfo, type AppLocale } from "./locale"
+import { DEFAULT_LOCALE, applyBidiMessages, applyPseudoMessages, isKnownLocale, localeInfo, type AppLocale } from "./locale"
 
 // Message loading with English underneath: English is the source and is used
 // as loaded; every other locale is its own file merged over English, so a key
@@ -94,6 +94,8 @@ export function createLocaleMessagesMerger(): LocaleMessagesMerger {
         const info = localeInfo(code)
         let merged: Messages = mergeMessages(english, own ?? {})
         if (info.status === "pseudo") merged = applyPseudoMessages(merged, info)
+        // Arabic, Persian, Hebrew: invisible direction marks; every other language as it is
+        merged = applyBidiMessages(merged, info)
         cache.set(code, { en: english, own, merged })
         return merged
     }

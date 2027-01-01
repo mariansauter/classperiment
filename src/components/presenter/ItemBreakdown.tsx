@@ -80,27 +80,27 @@ export function ItemBreakdownTable({ breakdown, variant = "dashboard" }: { break
         <table className={cn("w-full border-collapse tabular-nums", projector ? "mt-[0.8vmin] text-[calc(clamp(0.7rem,1.55vmin,1.1rem)*var(--projector-fit,1))]" : "text-sm")}>
             <caption className="sr-only">{title}</caption>
             <thead>
-                <tr className={cn("border-b text-left align-bottom", projector ? "border-slate-200 text-slate-500" : "border-border/80 text-xs text-muted-foreground")}>
-                    <th scope="col" className={cn("pr-3 font-medium", projector ? "py-[0.4vmin]" : "py-1")}>{translateMaybe(translate, breakdown.rowHeaderKey, breakdown.rowHeader)}</th>
+                <tr className={cn("border-b text-left rtl:text-right align-bottom", projector ? "border-slate-200 text-slate-500" : "border-border/80 text-xs text-muted-foreground")}>
+                    <th scope="col" className={cn("pe-3 font-medium", projector ? "py-[0.4vmin]" : "py-1")}>{translateMaybe(translate, breakdown.rowHeaderKey, breakdown.rowHeader)}</th>
                     {breakdown.columns.map((column) => (
-                        <th key={column.id} scope="col" className={cn("pr-3 text-right font-medium", projector ? "py-[0.4vmin] text-[0.85em] leading-tight" : "py-1")}>{translateMaybe(translate, column.labelKey, column.label)}</th>
+                        <th key={column.id} scope="col" className={cn("pe-3 text-end font-medium", projector ? "py-[0.4vmin] text-[0.85em] leading-tight" : "py-1")}>{translateMaybe(translate, column.labelKey, column.label)}</th>
                     ))}
                     {breakdown.difference && (
-                        <th scope="col" className={cn("text-right font-medium", projector ? "py-[0.4vmin] text-[0.85em] leading-tight" : "py-1")}>{translateMaybe(translate, breakdown.difference.labelKey, breakdown.difference.label)}</th>
+                        <th scope="col" className={cn("text-end font-medium", projector ? "py-[0.4vmin] text-[0.85em] leading-tight" : "py-1")}>{translateMaybe(translate, breakdown.difference.labelKey, breakdown.difference.label)}</th>
                     )}
                 </tr>
             </thead>
             <tbody>
                 {breakdown.rows.map((row) => (
                     <tr key={row.id} className={cn("border-b align-top", projector ? "border-slate-100" : "border-border/50")} data-item-breakdown-row={row.id}>
-                        <th scope="row" className={cn("pr-3 text-left font-semibold", projector ? "py-[0.35vmin] text-slate-700" : "py-1.5 text-foreground/85")}><span lang={row.lang}>{row.label}</span></th>
+                        <th scope="row" className={cn("pe-3 text-left rtl:text-right font-semibold", projector ? "py-[0.35vmin] text-slate-700" : "py-1.5 text-foreground/85")}><span lang={row.lang}>{row.label}</span></th>
                         {row.cells.map((cell, index) => (
-                            <td key={breakdown.columns[index]?.id ?? index} className={cn("whitespace-nowrap pr-3 text-right", projector ? "py-[0.35vmin]" : "py-1.5")} data-item-breakdown-cell={`${row.id}-${breakdown.columns[index]?.id ?? index}`} data-item-breakdown-n={cell?.count ?? 0}>
+                            <td key={breakdown.columns[index]?.id ?? index} className={cn("whitespace-nowrap pe-3 text-end", projector ? "py-[0.35vmin]" : "py-1.5")} data-item-breakdown-cell={`${row.id}-${breakdown.columns[index]?.id ?? index}`} data-item-breakdown-n={cell?.count ?? 0}>
                                 {cellText(cell)}
                             </td>
                         ))}
                         {breakdown.difference && (
-                            <td className={cn("whitespace-nowrap text-right font-semibold", projector ? "py-[0.35vmin]" : "py-1.5")}>{difference(row.cells)}</td>
+                            <td className={cn("whitespace-nowrap text-end font-semibold", projector ? "py-[0.35vmin]" : "py-1.5")}>{difference(row.cells)}</td>
                         )}
                     </tr>
                 ))}

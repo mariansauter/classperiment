@@ -4,6 +4,17 @@ All notable changes to the platform since the first deployed release (v0.2.1), n
 
 ---
 
+## v1.1.0 — 2027-01-01
+
+### v1.1.0 in short: Polish and Japanese are live, with the notice that the translation is not verified yet
+- **Two further languages.** `pl` and `ja` are live rows of the locale registry (`verified: false`): the pages under `/pl` and `/ja`, the language menu, the sitemap and hreflang, and the suggestion for browsers set to one of the two. Translated are the pages, the texts inside all 89 tasks and the material of the ten tasks that carry material per language (for example the statement sets `Astronomia PL 1` and `天文学 JA 1`). The translations were made by machine with a style sheet per language and read several times by machine. No native speaker has read them yet; each page says so and links to English. The legal pages are not translated. The last-resort error page, which holds its own copy of its texts, has them in Polish and Japanese. A class CSV from a Polish dashboard uses semicolons and a decimal comma, one from a Japanese dashboard commas and a decimal point.
+- **Six more languages at the preview state.** Greek, Turkish, Chinese (simplified), Arabic, Persian and Hebrew are translated in the same way and sit in the repository as preview rows. A production build does not route them and does not offer their material. With them came a right-to-left layout, system fonts for the scripts the brand fonts lack, latin-ext font files for Polish and Turkish, handling of input methods in the text fields, session codes typed on a Greek, Hebrew or Arabic keyboard layout, matching of typed words per language in the free-recall tasks, and a language menu that scrolls on small screens.
+- **English and German pages.** The note on the class CSV on the codebook page now begins its second sentence with "In German, French and most other languages" (before: "In every other language"), because Japanese pages use commas; German "Auf Deutsch, Französisch und in den meisten anderen Sprachen". The line on the lecturers' page that names the languages lists Polish and Japanese, and so does the description of the column `ui_locale` in the codebook. Twelve codebook descriptions name the material versions of the new languages. 24 labels exist for runs with the new material; they show only when such runs exist.
+- **Japanese practice name.** On Japanese pages the practice pair of `transitive_inference` is Zavi and Mupe instead of Zavi and Meko, because Meko is close to a coarse word in Japanese. Every other language keeps Meko. The pair id `ZM`, the records, the six names of the ranking and the task version are unchanged.
+- **Unchanged.** Stimuli, timing and scoring of every task in the six languages that were live, every CSV column, the legal texts. No migration.
+- **Release.** Decided by the owner on 2027-01-01: Polish and Japanese go live now; the six other new languages wait, each for a decision of its own.
+
+---
 ## v1.0.3 — 2026-12-23
 
 ### v1.0.3 in short: dependencies updated for security advisories (lock file only)

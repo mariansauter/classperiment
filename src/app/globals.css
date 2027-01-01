@@ -108,9 +108,17 @@
   --font-script-sans: "Segoe UI", Roboto, "Noto Sans", system-ui;
   --font-script-display: "Segoe UI", Roboto, "Noto Sans", system-ui;
 }
+[data-script="grek"] {
+  --font-script-sans: "Segoe UI", Roboto, "Noto Sans", system-ui;
+  --font-script-display: "Segoe UI", Roboto, "Noto Sans", system-ui;
+}
 [data-script="hans"] {
-  --font-script-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", system-ui;
-  --font-script-display: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", system-ui;
+  --font-script-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", system-ui, sans-serif;
+  --font-script-display: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", system-ui, sans-serif;
+}
+[data-script="jpan"] {
+  --font-script-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans CJK JP", "Noto Sans JP", system-ui, sans-serif;
+  --font-script-display: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans CJK JP", "Noto Sans JP", system-ui, sans-serif;
 }
 [data-script="deva"] {
   --font-script-sans: "Nirmala UI", "Kohinoor Devanagari", "Noto Sans Devanagari", Mangal, system-ui;
@@ -119,6 +127,82 @@
 [data-script="beng"] {
   --font-script-sans: "Nirmala UI", "Kohinoor Bangla", "Noto Sans Bengali", Vrinda, system-ui;
   --font-script-display: "Nirmala UI", "Kohinoor Bangla", "Noto Sans Bengali", Vrinda, system-ui;
+}
+[data-script="arab"] {
+  --font-script-sans: "Segoe UI", Tahoma, "Geeza Pro", "SF Arabic", "Noto Sans Arabic", "Noto Naskh Arabic", system-ui, sans-serif;
+  --font-script-display: "Segoe UI", Tahoma, "Geeza Pro", "SF Arabic", "Noto Sans Arabic", "Noto Naskh Arabic", system-ui, sans-serif;
+}
+[data-script="hebr"] {
+  --font-script-sans: "Segoe UI", "Arial Hebrew", "SF Hebrew", "Noto Sans Hebrew", Arial, system-ui, sans-serif;
+  --font-script-display: "Segoe UI", "Arial Hebrew", "SF Hebrew", "Noto Sans Hebrew", Arial, system-ui, sans-serif;
+}
+
+/* The letters of Polish and Turkish that the shipped latin files lack (latin-ext
+   subset of the same families). Families of their own and not a second
+   source of next/font: next/font puts its fallback (local Arial, which has
+   these letters) right behind the family, so a later font would never be
+   asked. A browser fetches a file only for a page that shows a letter of its
+   unicode-range in one of the rules below; nothing is preloaded. The two
+   variable files name no weight, as the faces next/font writes for the latin
+   files, so both take the weight of the text in the same way. */
+@font-face {
+  font-family: "Public Sans Latin Ext";
+  src: url("../fonts/PublicSans-Variable-latin-ext.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Space Grotesk Latin Ext";
+  src: url("../fonts/SpaceGrotesk-Variable-latin-ext.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "IBM Plex Mono Latin Ext";
+  src: url("../fonts/IBMPlexMono-Regular-latin-ext.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "IBM Plex Mono Latin Ext";
+  src: url("../fonts/IBMPlexMono-SemiBold-latin-ext.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 600;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* The app's own fonts under a second name: a rule that puts a font in front of
+   --font-sans cannot read --font-sans itself. */
+html {
+  --font-sans-latin: var(--font-sans);
+  --font-display-latin: var(--font-display);
+  --font-mono-latin: var(--font-mono);
+}
+
+/* A Polish or Turkish page, and material in these languages on any page (the
+   runners set lang on it): whole words in the brand fonts.
+   tests/fontCoverage.test.ts reads the languages from this rule. */
+html:lang(pl) body,
+html:lang(tr) body,
+body [lang="pl"],
+body [lang="tr"] {
+  --font-sans: "Public Sans Latin Ext", var(--font-sans-latin);
+  --font-display: "Space Grotesk Latin Ext", var(--font-display-latin);
+  --font-mono: "IBM Plex Mono Latin Ext", var(--font-mono-latin);
+}
+
+/* A font-family is inherited as a finished list, so an element with lang names
+   it again. No more weight than an element selector: a font class on the
+   element itself wins. */
+body :where([lang="pl"], [lang="tr"]) {
+  font-family: var(--font-sans), var(--font-script-sans, system-ui), -apple-system, "Segoe UI", sans-serif;
+}
+body :where(.font-display [lang="pl"], .font-display [lang="tr"]) {
+  font-family: var(--font-display), var(--font-sans), var(--font-script-display, system-ui), sans-serif;
+}
+body :where(.font-mono [lang="pl"], .font-mono [lang="tr"]) {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
 /* Devanagari and Bengali marks above and below the line need room */
@@ -133,6 +217,257 @@
 [data-script="deva"] .summary-tile-value,
 [data-script="beng"] .summary-tile-value {
   line-height: 1.35;
+}
+
+/* Chinese: characters fill their em box, so lines set at 1.0 to 1.1 touch and
+   negative letter-spacing crowds them; there is nothing to hyphenate (a Latin
+   word inside the text would be split by the wrong rules). */
+[data-script="hans"] .leading-none {
+  line-height: 1.2;
+}
+[data-script="hans"] .leading-tight {
+  line-height: 1.35;
+}
+[data-script="hans"] .summary-tile-value {
+  line-height: 1.25;
+}
+[data-script="hans"] h1,
+[data-script="hans"] h2 {
+  line-height: 1.3;
+  letter-spacing: normal;
+}
+[data-script="hans"] {
+  line-break: normal;
+}
+[data-script="hans"],
+[data-script="hans"] h1,
+[data-script="hans"] .summary-tile-value,
+[data-script="hans"] [class*="hyphens-auto"] {
+  -webkit-hyphens: manual;
+  hyphens: manual;
+}
+
+/* Japanese: characters fill their em box, so lines set at 1.0 to 1.1 touch and
+   negative letter-spacing crowds them; there is nothing to hyphenate (a Latin
+   word inside the text would be split by the wrong rules). Strict line breaking
+   keeps small kana and the long-vowel mark off the start of a line; headings
+   break between phrases where the browser can (elsewhere the value is ignored). */
+[data-script="jpan"] .leading-none {
+  line-height: 1.2;
+}
+[data-script="jpan"] .leading-tight {
+  line-height: 1.35;
+}
+[data-script="jpan"] .summary-tile-value {
+  line-height: 1.25;
+}
+[data-script="jpan"] h1,
+[data-script="jpan"] h2 {
+  line-height: 1.3;
+  letter-spacing: normal;
+  word-break: auto-phrase;
+}
+[data-script="jpan"] {
+  line-break: strict;
+}
+[data-script="jpan"],
+[data-script="jpan"] h1,
+[data-script="jpan"] .summary-tile-value,
+[data-script="jpan"] [class*="hyphens-auto"] {
+  -webkit-hyphens: manual;
+  hyphens: manual;
+}
+
+/* Chinese and Japanese: the wide spacing of upper-case labels only pulls the
+   characters apart. Code fields keep it, and so do the words of a running task
+   and their samples in the instructions (font-black). */
+[data-script="hans"] [class*="uppercase"][class*="tracking-"]:not([class*="font-black"]):not(input):not(.task-stimulus-colors *),
+[data-script="jpan"] [class*="uppercase"][class*="tracking-"]:not([class*="font-black"]):not(input):not(.task-stimulus-colors *) {
+  letter-spacing: normal;
+}
+
+/* No Chinese or Japanese font has an italic; the browser would slant the characters. */
+[data-script="hans"] .italic,
+[data-script="hans"] em,
+[data-script="hans"] i,
+[data-script="hans"] cite,
+[data-script="jpan"] .italic,
+[data-script="jpan"] em,
+[data-script="jpan"] i,
+[data-script="jpan"] cite {
+  font-style: normal;
+}
+
+/* ==== Pages that run from right to left (Arabic, Persian, Hebrew) ====
+   <html dir="rtl"> turns the layout round: the chrome uses logical classes
+   (ms-, pe-, start-, text-end), which are left and right as before on every
+   other page. Left stays left inside .keep-ltr, which stands on the running
+   task, on everything a task module draws (runtimeLocalization.tsx) and on the
+   figures built from boxes; SVG is covered as a whole.
+   No rule of this section matches on a left-to-right page, except the last two
+   (text in a right-to-left language that carries its own lang). */
+
+/* The latin files once more under names of their own: next/font puts its
+   fallback (local Arial, which has Arabic and Hebrew letters) right behind the
+   app's families, so the system fonts of scripts.ts would never be asked. The
+   Latin letters and digits of a task keep the typeface of every other page. */
+@font-face {
+  font-family: "Public Sans Latin";
+  src: url("../fonts/PublicSans-Variable-latin.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk Latin";
+  src: url("../fonts/SpaceGrotesk-Variable-latin.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono Latin";
+  src: url("../fonts/IBMPlexMono-Regular-latin.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+}
+@font-face {
+  font-family: "IBM Plex Mono Latin";
+  src: url("../fonts/IBMPlexMono-SemiBold-latin.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 600;
+}
+html[data-script="arab"],
+html[data-script="hebr"] {
+  --font-sans: "Public Sans Latin";
+  --font-display: "Space Grotesk Latin";
+  --font-mono: "IBM Plex Mono Latin", var(--font-script-sans, system-ui);
+}
+
+/* Arabic letters reach far above and below the line */
+[data-script="arab"] .leading-none {
+  line-height: 1.25;
+}
+[data-script="arab"] .leading-tight {
+  line-height: 1.4;
+}
+[data-script="arab"] .summary-tile-value {
+  line-height: 1.35;
+}
+[data-script="arab"] h1,
+[data-script="arab"] h2 {
+  line-height: 1.4;
+}
+
+/* Arabic letters are joined: any letter-spacing tears a word apart. Codes in
+   the mono font and the stimuli of a task (rows of letters and arrows) keep
+   theirs; small upper-case labels lose it everywhere. */
+[data-script="arab"] :not(input):not(.font-mono):not(.keep-ltr):not(.keep-ltr *),
+[data-script="arab"] [class*="uppercase"][class*="tracking-"]:not([class*="font-black"]):not(input) {
+  letter-spacing: 0;
+}
+
+/* a slanted Arabic letter does not exist: emphasis is bold */
+[data-script="arab"] :is(.italic, em, i) {
+  font-style: initial;
+}
+
+/* Left stays left. */
+html[dir="rtl"] .keep-ltr,
+html[dir="rtl"] svg {
+  direction: ltr;
+}
+
+/* The text inside still runs from right to left: the first letter of each
+   paragraph, button and label decides its direction and its side. Text without
+   a letter (digits, "<<><<", "+") runs from left to right. A label drawn in
+   SVG keeps the meaning of text-anchor, which follows direction. */
+html[dir="rtl"] :is(.keep-ltr, .keep-ltr *, svg text, svg tspan[x]) {
+  unicode-bidi: plaintext;
+}
+
+/* A span or a bold word in a sentence belongs to the sentence; one that is a
+   box of its own (a flex or grid item, a block), a number, a code or a word in
+   another language stands alone. */
+html[dir="rtl"] .keep-ltr :is(span, strong, b, em, i, u, a, small, sub, sup, mark, abbr, tspan:not([x])):not(.block, .inline-block, .flex, .inline-flex, .grid, .inline-grid, .absolute, .font-mono, .tabular-nums, [lang], :is(.flex, .inline-flex, .grid, .inline-grid) > *) {
+  unicode-bidi: normal;
+}
+html[dir="rtl"] .keep-ltr.text-left,
+html[dir="rtl"] .keep-ltr .text-left {
+  text-align: start;
+}
+
+/* lists of sentences: the bullet stands where the line begins */
+html[dir="rtl"] .keep-ltr :is(ul, ol):is(.list-disc, .list-decimal) {
+  direction: rtl;
+  padding-left: 0;
+  padding-right: 1.25rem;
+}
+html[dir="rtl"] .keep-ltr :is(ul, ol):is(.list-disc, .list-decimal).pl-6 {
+  padding-right: 1.5rem;
+}
+/* a line that is all Latin stays at its bullet */
+html[dir="rtl"] .keep-ltr :is(.list-disc, .list-decimal) > li {
+  text-align: right;
+}
+/* only the list turns, not a box inside one of its lines */
+html[dir="rtl"] .keep-ltr :is(.list-disc, .list-decimal) :is(.flex, .inline-flex, .grid, .inline-grid, table) {
+  direction: ltr;
+}
+
+/* A paragraph with Arabic or Hebrew letters that begins with a Latin one ("Go /
+   No-Go: ..."): src/lib/tasks/rtlText.ts finds it, an invisible mark in front
+   turns it. */
+html[dir="rtl"] .keep-ltr [data-rtl-text]::before {
+  content: "\200f";
+}
+
+/* table cells: numbers under their heading, which stands on the right */
+html[dir="rtl"] .keep-ltr :is(td, th):not(.text-center, .text-right) {
+  text-align: right;
+}
+
+/* A row that is read, not looked at: a swatch or a sign and its text, a label
+   and its value. It begins on the right. Response buttons, scales and pictures
+   are no list items or paragraphs and keep their order. */
+html[dir="rtl"] .keep-ltr :is(li, p, dl > div):is(.flex, .inline-flex):not(.flex-col) {
+  flex-direction: row-reverse;
+}
+
+/* fields for words run with the page, fields for numbers, codes and addresses
+   from left to right */
+html[dir="rtl"] .keep-ltr :is(input, textarea):not([type="range"], [type="checkbox"], [type="radio"], [type="number"], [inputmode="numeric"], [inputmode="decimal"], .font-mono, .tabular-nums) {
+  direction: rtl;
+}
+html[dir="rtl"] input:is([type="number"], [type="url"], [type="email"], [type="tel"], [inputmode="numeric"], [inputmode="decimal"], .font-mono, .tabular-nums) {
+  direction: ltr;
+}
+
+/* a number or a code inside a sentence of the chrome */
+html[dir="rtl"] :is(span, code, time):is(.font-mono, .tabular-nums):not(.keep-ltr *) {
+  unicode-bidi: plaintext;
+}
+
+/* a text that names another language as its own (an English wish, a German
+   page, a name in the language menu) */
+html[dir="rtl"] body [lang]:not(:lang(ar), :lang(fa), :lang(he)) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+html[dir="rtl"] body [data-locale-entry] [lang] {
+  text-align: right;
+}
+
+/* "next" and "back" point the other way. scale and not transform: the arrows
+   that move under the pointer use transform, and then move to the left too. */
+html[dir="rtl"] :is(.lucide-arrow-left, .lucide-arrow-right, .lucide-arrow-up-right, .lucide-external-link):not(.keep-ltr *) {
+  scale: -1 1;
+}
+
+/* Arabic, Persian or Hebrew on a page in another language (the material of a
+   session, the name in the language menu) */
+html:not([dir="rtl"]) body :is([lang="ar"], [lang="fa"], [lang="he"]) {
+  unicode-bidi: plaintext;
+}
+body :is([lang="ar"], [lang="fa"]):not(input),
+body :is([lang="ar"], [lang="fa"]) :not(input) {
+  letter-spacing: 0;
 }
 
 /* --- Smooth Transitions (Framer Alternative) ---

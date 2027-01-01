@@ -45,12 +45,12 @@ export function MethodsCard({ methods }: { methods: PresenterMethods }) {
                         <tbody>
                             {methods.rows.map((row) => (
                                 <tr key={row.id} className="border-b border-border/60 align-top" data-presenter-methods-row={row.id}>
-                                    <th scope="row" className="py-1.5 pr-3 text-left font-medium text-foreground/80">{translateMaybe(translate, row.labelKey, row.label, row.labelValues)}</th>
-                                    <td className="py-1.5 text-right font-semibold tabular-nums text-foreground">
+                                    <th scope="row" className="py-1.5 pe-3 text-left rtl:text-right font-medium text-foreground/80">{translateMaybe(translate, row.labelKey, row.label, row.labelValues)}</th>
+                                    <td className="py-1.5 text-end font-semibold tabular-nums text-foreground">
                                         {row.amount !== null
                                             ? <>
                                                 {formatMetricValue(row.amount, row.value, translate, locale)}
-                                                {typeof row.count === "number" && <span className="ml-1 font-normal text-muted-foreground">({t("seriesCount", { count: row.count })})</span>}
+                                                {typeof row.count === "number" && <span className="ms-1 font-normal text-muted-foreground">({t("seriesCount", { count: row.count })})</span>}
                                             </>
                                             : row.count === 0
                                                 // v0.18.13: a row whose base holds nobody (no run ended early, no

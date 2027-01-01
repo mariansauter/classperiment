@@ -11,7 +11,7 @@
 
 import { FSJ_JOL_VALUES, FSJ_SIZES, FSJ_STRUCTURE, FSJ_TIMING } from "./taskMetadata"
 import { FSJ_MATERIAL, type FsjMaterial, type FsjSize } from "./fontSizeJolMaterials"
-import { foldDiacritics, formatEntries, normalizeEntry, scoreFreeRecall, type FreeRecallEntryKind } from "./freeRecallLogic"
+import { foldArabic, foldDiacritics, foldGreek, foldHebrew, foldJapanese, foldPersian, foldPolish, foldTurkish, formatEntries, normalizeEntry, scoreFreeRecall, type FreeRecallEntryKind } from "./freeRecallLogic"
 import { meanOrNull, medianOrNull } from "./taskMath"
 
 export type { FsjSize } from "./fontSizeJolMaterials"
@@ -196,12 +196,65 @@ export function isFsjEndRecord(record: FsjRecord): record is FsjEndRecord {
 // pools (plain a to z) also fold accents, cedillas and tildes in the entries ("nubé" counts as
 // "nube"); the German pool keeps the rule of normalizeEntry alone (ä = ae,
 // ö = oe, ü = ue, ß = ss), unchanged.
+// December 2026: the Greek pool folds the tonos, the dialytika, the final sigma
+// and capitals (foldGreek), so a missing tonos never costs a hit.
+// The Polish pool folds ł as well (foldPolish).
+// The Turkish pool: with or without the Turkish letters, I and İ alike (foldTurkish).
+// The Chinese pool: nothing is folded; only the shown characters count.
+// The Japanese pool: every accepted written form, hiragana and katakana alike
+// (foldJapanese); no accents are folded, が is not か.
+// The Arabic pool: without vowel signs and tatweel, the forms of alef and hamza, ta
+// marbuta and he, alef maqsura and ye alike (foldArabic).
+// The Persian pool: the same towards the Persian letters, with or without a
+// half-space, also from an Arabic keyboard (foldPersian).
+// The Hebrew pool: without vowel points, final letters as the ordinary ones (foldHebrew).
+// Chinese and Japanese words are short, and one edit makes another word: these
+// pools have no typo-tolerant pass.
 export function scoreFsjRecall(normalizedEntries: readonly string[], material: FsjMaterial = FSJ_MATERIAL) {
+    const fold = fsjFoldOf(material)
     return scoreFreeRecall(normalizedEntries, material.words, {
         intrusions: material.practice.map((item) => item.word),
-        fuzzy: { minLength: FSJ_STRUCTURE.FUZZY_MIN_CHARS, lengthOf: "target", candidates: "targets" },
-        ...(material.language === "de" ? {} : { fold: foldDiacritics })
+        fuzzy: usesInputMethod(material.language) ? null : { minLength: FSJ_STRUCTURE.FUZZY_MIN_CHARS, lengthOf: "target", candidates: "targets" },
+        ...(fold ? { fold } : {})
     })
+}
+
+// the fold of a pool's typed words, its targets and its practice words; none for the German pool and the Chinese one
+function fsjFoldOf(material: FsjMaterial): ((value: string) => string) | undefined {
+    switch (material.language) {
+        case "de":
+        case "zh":
+            return undefined
+        case "el":
+            return foldGreek
+        case "pl":
+            return foldPolish
+        case "tr":
+            return foldTurkish
+        case "ja":
+            return foldJapanese(material.accepted ?? {})
+        case "ar":
+            return foldArabic
+        case "fa":
+            return foldPersian
+        case "he":
+            return foldHebrew
+        default:
+            return foldDiacritics
+    }
+}
+
+// Chinese and Japanese are typed with an input method: 、 ， and ・ part two words
+// there, and the Enter that confirms the method's text is no answer (font_size_jol.tsx)
+export function usesInputMethod(language: string): boolean {
+    return language === "zh" || language === "ja"
+}
+
+// Arabic, Persian and Hebrew: the recall field runs from right to left, the Arabic
+// comma parts two words, and invisible marks are taken out of an entry
+// (font_size_jol.tsx). No input method: Enter adds the word, and typos are tolerated.
+export function isRightToLeftPool(language: string): boolean {
+    return language === "ar" || language === "fa" || language === "he"
 }
 
 // the record of the test recall from the typed entries (normalised, with

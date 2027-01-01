@@ -14,7 +14,7 @@ import { AppEyebrow } from "@/components/ui/experience"
 export function StageFitNotice() {
     const t = useTranslations("pages.task.space")
     return (
-        <div role="alert" className="flex w-full max-w-md flex-col items-start gap-2 rounded-2xl border border-border/80 bg-card px-4 py-4 text-left shadow-sm" data-stage-fit-notice="">
+        <div role="alert" className="flex w-full max-w-md flex-col items-start gap-2 rounded-2xl border border-border/80 bg-card px-4 py-4 text-left rtl:text-right shadow-sm" data-stage-fit-notice="">
             <AppEyebrow icon={Smartphone} label={t("badge")} />
             <p className="text-base font-semibold text-foreground">{t("title")}</p>
             <p className="text-sm text-muted-foreground">{t("description")}</p>

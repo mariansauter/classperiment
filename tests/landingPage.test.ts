@@ -26,7 +26,9 @@ import { stroopWords } from "../src/lib/tasks/codeCopyWords"
 
 const ROOT = process.cwd()
 const SRC = path.resolve(ROOT, "src")
-const LOCALES = ["en", "de", "fr", "es", "it", "pt-BR"] as const
+const LOCALES = ["en", "de", "fr", "es", "it", "pt-BR", "pl", "ja"] as const
+// the languages with a promo recording of their own
+const RECORDED = ["en", "de", "fr", "es", "it", "pt-BR"] as const
 type Messages = Record<string, unknown>
 const readMessages = (locale: string): Messages => JSON.parse(fs.readFileSync(path.resolve(ROOT, "messages", `${locale}.json`), "utf8").replace(/^﻿/, "")) as Messages
 const read = (file: string) => fs.readFileSync(path.resolve(ROOT, file), "utf8")
@@ -205,7 +207,9 @@ test("before play the page holds no video, no captions and no chapter file: only
     assert.equal(mediaUrl("promo", "fr-XA", "jpg"), "/media/classperiment-promo-en.jpg")
     assert.equal(mediaUrl("promo", "de", "jpg"), "/media/classperiment-promo-de.jpg")
     assert.equal(mediaUrl("tutorial", "fr", "jpg"), "/media/classperiment-tutorial-en.jpg")
-    for (const locale of LOCALES) assert.equal(promoLocale(locale), locale)
+    for (const locale of RECORDED) assert.equal(promoLocale(locale), locale)
+    // v1.1.0: Polish and Japanese are live without one
+    for (const locale of ["pl", "ja"]) assert.equal(promoLocale(locale), "en", locale)
     // the player's language (captions track, transcript, analytics) is the recording's
     assert.match(read("src/app/_screens/landing-page.tsx"), /lang=\{promoLocale\(locale\)\}\r?\n\s+src=\{mediaUrl\("promo", locale, "mp4"\)\}/)
     assert.match(read("src/app/[locale]/teach/page.tsx"), /lang=\{promoLocale\(locale\)\}\r?\n\s+src=\{mediaUrl\("promo", locale, "mp4"\)\}/)
@@ -269,11 +273,11 @@ test("every language renders the whole page from its own texts; the colour word 
 })
 
 test("the number of experiments reads 'almost 100' on the start page and on /teach, in every language", () => {
-    const almost: Record<string, RegExp> = { en: /^Almost 100 /, de: /^Fast 100 /, fr: /^Près de 100 /, es: /^Casi 100 /, it: /^Quasi 100 /, "pt-BR": /^Quase 100 / }
+    const almost: Record<string, RegExp> = { en: /^Almost 100 /, de: /^Fast 100 /, fr: /^Près de 100 /, es: /^Casi 100 /, it: /^Quasi 100 /, "pt-BR": /^Quase 100 /, pl: /^Prawie 100 /, ja: /、100 種類近くの実験$/ }
     for (const locale of LOCALES) {
         const messages = readMessages(locale) as { pages: { teach: { benefits: { catalog: { title: string } } }; landing: { steps: { run: { text: string } } } } }
         assert.match(messages.pages.teach.benefits.catalog.title, almost[locale], `${locale} /teach`)
-        assert.match(messages.pages.landing.steps.run.text, / 100 /, `${locale} start page`)
+        assert.match(messages.pages.landing.steps.run.text, locale === "ja" ? /、100 種類近くの実験/ : / 100 /, `${locale} start page`)
         assert.doesNotMatch(messages.pages.teach.benefits.catalog.title, /\b88\b/, locale)
     }
 })

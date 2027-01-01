@@ -55,7 +55,7 @@ function MeasureBlock({ measure, variant, showCount, follow = false }: { measure
                     unit such as "Skalenpunkte" never wraps the number) */}
                 {measure.metric
                     ? unit && unit !== "°"
-                        ? <>{formatMetricNumber(measure.metric.mean, measure.value, locale)}<span className="ml-[0.25em] text-[0.5em] font-bold">{unit}</span></>
+                        ? <>{formatMetricNumber(measure.metric.mean, measure.value, locale)}<span className="ms-[0.25em] text-[0.5em] font-bold">{unit}</span></>
                         : formatMetricValue(measure.metric.mean, measure.value, translate, locale)
                     : t("noMetric")}
             </div>
@@ -103,7 +103,7 @@ function StackedFollowMeasure({ measure, column, showCount }: { measure: Present
                 <span className={cn("whitespace-nowrap font-black leading-none tracking-tight text-white/90", column ? "text-[clamp(0.95rem,2.4vmin,2rem)]" : "text-[clamp(1.1rem,3vmin,2.75rem)]")}>
                     {measure.metric
                         ? unit && unit !== "°"
-                            ? <>{formatMetricNumber(measure.metric.mean, measure.value, locale)}<span className="ml-[0.25em] text-[length:max(0.5em,0.75rem)] font-bold">{unit}</span></>
+                            ? <>{formatMetricNumber(measure.metric.mean, measure.value, locale)}<span className="ms-[0.25em] text-[length:max(0.5em,0.75rem)] font-bold">{unit}</span></>
                             : formatMetricValue(measure.metric.mean, measure.value, translate, locale)
                         : t("noMetric")}
                 </span>
@@ -277,7 +277,7 @@ export function PairedMeasuresHeader({ data, variant }: { data: PairedMeasuresDa
         )
     }
     return (
-        <div className={cn("grid gap-4", projector ? "w-full max-w-[min(1100px,90vw)] grid-cols-2 gap-[4vmin]" : "sm:grid-cols-2")} data-paired-measures="">
+        <div className={cn("keep-ltr grid gap-4", projector ? "w-full max-w-[min(1100px,90vw)] grid-cols-2 gap-[4vmin]" : "sm:grid-cols-2")} data-paired-measures="">
             {data.measures.map((measure) => <MeasureBlock key={measure.id} measure={measure} variant={variant} showCount={showCount} />)}
         </div>
     )

@@ -3,10 +3,11 @@
 // lines over the SAME categories (the i-th series of every group sits at
 // category slot i), labelled background bands over slots, the mean markers
 // (circle, square, triangle; filled or open) and the legend entries. Pure
-// helpers with relative type imports only, so the node tests load them and
+// helpers with relative imports only, so the node tests load them and
 // the builder (instructorPresenter.ts) resolves the same default styles as
 // the figure draws.
 
+import { cutCjkLabel, hasCjk, labelChars, wrapCjkLabel } from "./cjkLabel"
 import type { InstructorPresenterPlot, PresenterLineStyle, PresenterMarker, PresenterMarkerShape, PresenterPlotBand, PresenterPlotCategory } from "./tasks/instructorPresenter"
 
 export const LINE_STYLES: readonly PresenterLineStyle[] = ["solid", "dashed", "dotted"]
@@ -239,30 +240,32 @@ export function fitBandLabels(texts: readonly string[], maxWidths: readonly numb
     const fallbackLines = Math.max(maxLines, options.fallbackLines ?? maxLines)
     const minFont = Math.min(font, options.minFont ?? font)
     const charsAt = (size: number, index: number) => Math.max(1, Math.floor((maxWidths[index] ?? 0) / (size * charEm)))
-    const fitsIn = (wrapped: string[][], size: number, lines: number) => wrapped.every((label, index) => label.length <= lines && label.every((line) => line.length <= charsAt(size, index)))
+    const fitsIn = (wrapped: string[][], size: number, lines: number) => wrapped.every((label, index) => label.length <= lines && label.every((line) => labelChars(line, charEm) <= charsAt(size, index)))
+    // Chinese and Japanese labels break between characters (cjkLabel.ts)
+    const wrapAt = (text: string, maxChars: number, lines?: number) => (hasCjk(text) ? wrapCjkLabel(text, maxChars, charEm, lines) : wrapWords(text, maxChars))
     const sizes: number[] = []
     for (let size = font; size > minFont + 1e-9; size -= 0.5) sizes.push(size)
     sizes.push(minFont)
     for (const size of sizes) {
-        const wrapped = texts.map((text, index) => wrapWords(text, charsAt(size, index)))
+        const wrapped = texts.map((text, index) => wrapAt(text, charsAt(size, index)))
         if (fitsIn(wrapped, size, maxLines)) return { font: size, labels: wrapped.map((lines) => ({ lines, truncated: false })) }
     }
     // the floor with the extra lines (the row grows by them, the font stays the floor)
     if (fallbackLines > maxLines) {
-        const wrapped = texts.map((text, index) => wrapWords(text, charsAt(minFont, index)))
+        const wrapped = texts.map((text, index) => wrapAt(text, charsAt(minFont, index)))
         if (fitsIn(wrapped, minFont, fallbackLines)) return { font: minFont, labels: wrapped.map((lines) => ({ lines, truncated: false })) }
     }
     return {
         font: minFont,
         labels: texts.map((text, index) => {
             const maxChars = charsAt(minFont, index)
-            const wrapped = wrapWords(text, maxChars)
+            const wrapped = wrapAt(text, maxChars, fallbackLines)
             const candidate = wrapped.length > fallbackLines ? [...wrapped.slice(0, fallbackLines - 1), wrapped.slice(fallbackLines - 1).join(" ")] : wrapped
             const lines: string[] = []
             for (const line of candidate) {
-                if (line.length > maxChars) {
+                if (labelChars(line, charEm) > maxChars) {
                     // the first line that does not fit is cut and ends the label
-                    lines.push(ellipsize(line, maxChars))
+                    lines.push(hasCjk(line) ? cutCjkLabel(line, maxChars, charEm) : ellipsize(line, maxChars))
                     return { lines, truncated: true }
                 }
                 lines.push(line)

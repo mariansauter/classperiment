@@ -32,7 +32,7 @@ export interface TaskMaterialSpec<M> {
     variants: readonly MaterialVariant<M>[]
     // the language a UI locale without its own variant gets ("en"; "de" for
     // the seven tasks without English material, German-only until v0.23,
-    // since then with fr, es, it and pt variants); must name one of the variants
+    // since then with fr, es, it, pt, el, pl, tr, zh, ja, ar, fa and he variants); must name one of the variants
     fallback: string
     // the owner's default (DECISIONS-B7): run with the fallback material and
     // a "Task language" notice / "Material in ..." badge; never block

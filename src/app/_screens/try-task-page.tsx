@@ -436,7 +436,7 @@ export default function TryTaskPage({ taskName }: { taskName: string }) {
                             aria-valuemax={taskProgress.total}
                             aria-valuenow={taskProgress.completed}
                             aria-label={t("runner.progressLabel", { completed: taskProgress.completed, total: taskProgress.total })}
-                            className="absolute inset-x-0 top-0 z-20 h-1 w-full rounded-none bg-muted"
+                            className="keep-ltr absolute inset-x-0 top-0 z-20 h-1 w-full rounded-none bg-muted"
                         >
                             <div
                                 className="h-full bg-primary transition-[width]"
@@ -445,7 +445,7 @@ export default function TryTaskPage({ taskName }: { taskName: string }) {
                         </div>
                     )}
                     <div className={cn(
-                        "mx-auto grid w-full flex-1 gap-4",
+                        "keep-ltr mx-auto grid w-full flex-1 gap-4",
                         shouldShowSharedPad
                             ? "max-w-6xl grid-cols-[minmax(88px,11vw)_minmax(0,1fr)_minmax(88px,11vw)] items-stretch lg:grid-cols-[minmax(110px,12vw)_minmax(0,1fr)_minmax(110px,12vw)]"
                             : "max-w-6xl grid-cols-1"
@@ -559,7 +559,7 @@ export default function TryTaskPage({ taskName }: { taskName: string }) {
                                     }}
                                     data-preview-retry=""
                                 >
-                                    <RotateCcw className="mr-2 h-4 w-4" aria-hidden="true" />
+                                    <RotateCcw className="me-2 h-4 w-4" aria-hidden="true" />
                                     {t("preview.fallback.retryButton")}
                                 </Button>
                             </div>
@@ -642,12 +642,12 @@ export default function TryTaskPage({ taskName }: { taskName: string }) {
                             })()}
                             <div className="flex flex-col gap-2 sm:flex-row">
                                 <Button onClick={handleTryAgain} size="lg" className="w-full sm:w-auto">
-                                    <RotateCcw className="mr-2 h-4 w-4" aria-hidden="true" />
+                                    <RotateCcw className="me-2 h-4 w-4" aria-hidden="true" />
                                     {t("summary.tryAgainButton")}
                                 </Button>
                                 <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
                                     <Link href="/try">
-                                        <ArrowLeft className="mr-2 h-4 w-4" aria-hidden="true" />
+                                        <ArrowLeft className="me-2 h-4 w-4" aria-hidden="true" />
                                         {t("summary.backToCatalogButton")}
                                     </Link>
                                 </Button>
@@ -691,7 +691,7 @@ export default function TryTaskPage({ taskName }: { taskName: string }) {
                             <div className="flex flex-col gap-2 border-t border-border/70 pt-5 sm:flex-row sm:justify-between">
                                 <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
                                     <Link href="/try">
-                                        <ArrowLeft className="mr-2 h-4 w-4" aria-hidden="true" />
+                                        <ArrowLeft className="me-2 h-4 w-4" aria-hidden="true" />
                                         {t("intro.backButton")}
                                     </Link>
                                 </Button>

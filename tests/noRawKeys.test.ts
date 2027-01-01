@@ -46,13 +46,15 @@ function checkLocale(locale: string) {
             errors.push(`${error.code}: ${error.message}`)
         }
     }) as unknown as Translate
+    // a locale may write a label exactly as its key's last segment (Hebrew age ranges with a plain hyphen)
+    const own = flattenMessages(loadMerged(locale) as never) as Record<string, string>
     for (const [key, text] of Object.entries(english)) {
         const { values, tags } = dummyValues(text)
         const output = tags ? t.markup(key, values) : t(key, values)
         assert.equal(typeof output, "string", `${locale}: ${key}`)
         assert.notEqual(output, key, `${locale}: ${key} shows its key`)
         const lastSegment = key.split(".").pop()
-        if (text !== lastSegment) assert.notEqual(output, lastSegment, `${locale}: ${key} shows its last segment (the fallback for a broken message)`)
+        if (text !== lastSegment && own[key] !== lastSegment) assert.notEqual(output, lastSegment, `${locale}: ${key} shows its last segment (the fallback for a broken message)`)
     }
     assert.deepEqual(errors, [], `${locale}: next-intl reported errors`)
 }

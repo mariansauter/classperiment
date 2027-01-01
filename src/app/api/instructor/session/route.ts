@@ -6,7 +6,7 @@ import { clampConfigToFields, getTaskDefinition, isExperimentalConfig, taskVersi
 import { publishBlock } from "@/lib/publishEligibility"
 import { generateUniqueSessionCode } from "@/lib/session/sessionLifecycle"
 import { buildClonedSession } from "@/lib/session/sessionClone"
-import { readSessionMaterialLanguage } from "@/lib/tasks/material/sessionLanguage"
+import { readOfferedMaterialLanguage } from "@/lib/tasks/material/sessionLanguage"
 import { publishSession, unpublishSession } from "@/lib/server/publish"
 import { publishableParticipantCount } from "@/lib/publishPolicy"
 import { isSessionTaskVersionAccepted } from "@/lib/taskVersionCompat"
@@ -125,8 +125,9 @@ export async function POST(req: NextRequest) {
                 feedbackUrl: feedbackLink.url,
                 completionUrl: completionLink.url,
                 // v0.25 (decision 5): one of the task's material languages, else
-                // none ("device", absent, a client before v0.25): each device's own
-                materialLanguage: readSessionMaterialLanguage(activeTaskName, body.materialLanguage),
+                // none ("device", absent, a client before v0.25, a language this
+                // build does not route): each device's own
+                materialLanguage: readOfferedMaterialLanguage(activeTaskName, body.materialLanguage),
                 // v0.34.0: the Create page's option "Publish the class result
                 // anonymously" (pre-selected there); a request without the
                 // field, as from a page loaded before the update, leaves it off

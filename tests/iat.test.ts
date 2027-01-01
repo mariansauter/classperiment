@@ -868,13 +868,21 @@ test("German copy: one word for the 190 classifications (Zuordnungen), Durchgang
 
 // --- the further material languages (Batch 10) ---------------------------------------------------------
 
-// the four delivered sets: the material language (pt: the Brazilian set, the
+// the delivered sets (el, pl, tr, zh, ja: December 2026; ar, fa, he: January 2027): the material language (pt: the Brazilian set, the
 // material of a pt-BR page) and the version id as delivered
 const IAT_FURTHER: ReadonlyArray<{ locale: string; language: IatLanguage; version: string }> = [
     { locale: "fr", language: "fr", version: "fr-1" },
     { locale: "es", language: "es", version: "es-1" },
     { locale: "it", language: "it", version: "it-1" },
-    { locale: "pt-BR", language: "pt", version: "pt-BR-1" }
+    { locale: "pt-BR", language: "pt", version: "pt-BR-1" },
+    { locale: "el", language: "el", version: "el-1" },
+    { locale: "pl", language: "pl", version: "pl-1" },
+    { locale: "tr", language: "tr", version: "tr-1" },
+    { locale: "zh-CN", language: "zh", version: "zh-1" },
+    { locale: "ja", language: "ja", version: "ja-1" },
+    { locale: "ar", language: "ar", version: "ar-1" },
+    { locale: "fa", language: "fa", version: "fa-1" },
+    { locale: "he", language: "he", version: "he-1" }
 ]
 
 // batch 11: the English set (internal/batch11-english); kept out of IAT_FURTHER, whose swap-sentence test needs a
@@ -885,8 +893,8 @@ const IAT_OWN: ReadonlyArray<{ locale: string; language: IatLanguage; version: s
 // the swap sentence of section 5 as the runner renders it for the German set (de pages; en pages until batch 11)
 const GERMAN_SWAP = "The sides for Blumen and Insekten are now swapped. Angenehm and Unangenehm keep their sides."
 
-test("material languages: a page in en, fr, es, it or pt-BR gets its own set, labels and version, de and every other locale the German one", () => {
-    assert.deepEqual(IAT_MATERIAL_SPEC.variants.map((variant) => [variant.language, variant.version]), [["de", "de-1"], ["en", "en-1"], ["fr", "fr-1"], ["es", "es-1"], ["it", "it-1"], ["pt", "pt-BR-1"]])
+test("material languages: a page in en, fr, es, it, pt-BR, el, pl, tr, zh-CN, ja, ar, fa or he gets its own set, labels and version, de and every other locale the German one", () => {
+    assert.deepEqual(IAT_MATERIAL_SPEC.variants.map((variant) => [variant.language, variant.version]), [["de", "de-1"], ["en", "en-1"], ["fr", "fr-1"], ["es", "es-1"], ["it", "it-1"], ["pt", "pt-BR-1"], ["el", "el-1"], ["pl", "pl-1"], ["tr", "tr-1"], ["zh", "zh-1"], ["ja", "ja-1"], ["ar", "ar-1"], ["fa", "fa-1"], ["he", "he-1"]])
     assert.equal(IAT_MATERIAL_SPEC.fallback, "de")
     for (const variant of IAT_MATERIAL_SPEC.variants) {
         assert.equal(variant.material.version, variant.version)
@@ -948,11 +956,13 @@ test("material languages: every set has the German set's shape (5 words per cate
         for (const label of strings.slice(20)) assert.equal(label, label.normalize("NFC"), `${language}: ${label}`)
         // the combined labels follow the German pattern "<target> <or> <evaluation in lower case>", one "or" word per set
         const or = new Set<string>()
+        // Chinese writes no spaces between the words
+        const gap = language === "zh" ? "" : " "
         for (const target of ["flowers", "insects"] as const) {
             for (const attribute of ["pleasant", "unpleasant"] as const) {
                 const combined = material.combinedLabels[`${target}+${attribute}`]
-                const head = `${material.labels[target]} `
-                const tail = ` ${material.labels[attribute].toLocaleLowerCase(language)}`
+                const head = `${material.labels[target]}${gap}`
+                const tail = `${gap}${material.labels[attribute].toLocaleLowerCase(language)}`
                 assert.ok(combined.startsWith(head) && combined.endsWith(tail), `${language}: ${combined}`)
                 or.add(combined.slice(head.length, combined.length - tail.length))
             }
@@ -993,6 +1003,8 @@ test("material languages: the swap sentence of section 5 names the run's labels;
     assert.equal(applyRuntimeReplacements(GERMAN_SWAP, getRuntimeReplacementTable("de", "iat_flowers_insects", "runner")), "Die Seiten für Blumen und Insekten sind jetzt vertauscht. Die Bewertungen behalten ihre Seiten.")
     provideAllRuntimeCopy()
     for (const { locale, language } of IAT_FURTHER) {
+        // a preview language whose runtime copy is not imported yet has no sentence to check
+        if (!RUNTIME_COPY_LOCALES.includes(locale)) continue
         const material = IAT_MATERIALS[language]
         const { labels } = material
         const sentence = iatSwapNotice(material)

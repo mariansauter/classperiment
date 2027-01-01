@@ -41,13 +41,13 @@ function fakeNext(locales: string[]): string {
 
 // v0.22.0 (Batch 7, X2): the preview side derives from the registry, so a
 // further preview language is data only; the live set stays literal (v0.23:
-// the owner switched fr, es, pt-BR and it live, so production routes these
-// six; DECISIONS-B7 §1 and §8).
-const LIVE = ["en", "de", "fr", "es", "pt-BR", "it"]
+// the owner switched fr, es, pt-BR and it live, v1.1.0: pl and ja, so
+// production routes these eight; DECISIONS-B7 §1 and §8).
+const LIVE = ["en", "de", "fr", "es", "pt-BR", "it", "pl", "ja"]
 const REGISTRY_ROWS: LocaleRow[] = Object.values(LOCALE_REGISTRY as Record<string, LocaleInfo>).map((info) => ({ code: info.code, status: info.status }))
 const NON_LIVE = REGISTRY_ROWS.filter((row) => row.status === "preview" || row.status === "pseudo").map((row) => row.code)
 
-test("assertProductionLocales: reads the registry like the messages generator (en, de, fr, es, pt-BR, it live; every other row a preview or the pseudo locale)", () => {
+test("assertProductionLocales: reads the registry like the messages generator (en, de, fr, es, pt-BR, it, pl, ja live; every other row a preview or the pseudo locale)", () => {
     const rows = script.loadRegistry(process.cwd())
     assert.deepEqual(rows, REGISTRY_ROWS)
     assert.deepEqual(rows.filter((row) => row.status === "live").map((row) => row.code), LIVE)
@@ -56,7 +56,7 @@ test("assertProductionLocales: reads the registry like the messages generator (e
     assert.ok(NON_LIVE.includes("fr-XA"), "the CI preview build names fr-XA")
 })
 
-test("assertProductionLocales: a production build with the six live locales passes; a missing one or any further locale fails", () => {
+test("assertProductionLocales: a production build with the eight live locales passes; a missing one or any further locale fails", () => {
     const locales = script.loadRegistry(process.cwd())
     const dirs: string[] = []
     try {
@@ -76,7 +76,7 @@ test("assertProductionLocales: a production build with the six live locales pass
         // the build of v0.22 (en and de only) no longer passes: each further live locale is missing
         const twoOnly = fakeNext(["en", "de"])
         dirs.push(twoOnly)
-        assert.deepEqual(script.checkBuildOutput(twoOnly, locales), ["fr", "es", "pt-BR", "it"].map((code) => `/${code} (live) has no prerendered route in the build output`))
+        assert.deepEqual(script.checkBuildOutput(twoOnly, locales), ["fr", "es", "pt-BR", "it", "pl", "ja"].map((code) => `/${code} (live) has no prerendered route in the build output`))
         assert.match(script.checkBuildOutput(path.join(os.tmpdir(), "cp-next-does-not-exist"), locales)[0], /no build output/)
     } finally {
         for (const dir of dirs) fs.rmSync(dir, { recursive: true, force: true })
@@ -185,7 +185,7 @@ test("CI runs the check after the production build and builds the preview once m
     const ci = fs.readFileSync(path.resolve(process.cwd(), ".github/workflows/ci.yml"), "utf8").replace(/\r\n/g, "\n")
     const build = ci.indexOf("run: npm run build")
     const assertion = ci.indexOf("run: node scripts/i18n/assertProductionLocales.cjs\n")
-    // v0.23: fr and es are live, so the preview build names the pseudo locale (the one locale left that is not live)
+    // v0.23: fr and es are live, so the preview build names the pseudo locale (the one row that never goes live)
     const preview = ci.indexOf("NEXT_PUBLIC_PREVIEW_LOCALES: fr-XA")
     assert.ok(build > 0 && assertion > build && preview > assertion, "build, assertion, preview build in this order")
     assert.ok(ci.indexOf("run: node scripts/i18n/assertProductionLocales.cjs --preview=fr-XA") > preview)

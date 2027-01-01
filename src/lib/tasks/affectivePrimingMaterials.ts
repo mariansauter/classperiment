@@ -26,6 +26,24 @@
 // adjectives, the index order following the German concepts where a
 // translation fits.
 //
+// Greek (language el; December 2026): an own set of the same shape, pasted as
+// delivered (internal/greek-material/material/affective_priming/el.json and
+// el.notes.md); editorial valences, no norms; the targets are adjectives in
+// the neuter singular; not yet read by a native speaker.
+//
+// Polish, Turkish, Chinese and Japanese (December 2026): own sets of the same shape, pasted as
+// delivered (internal/lang-wave/<locale>/material/affective_priming/
+// <code>.json and <code>.notes.md); editorial valences, no norms; not yet read by
+// a native speaker. The order of each list is part of the set (which prime meets
+// which target).
+// Chinese: simplified characters, the material of a zh-CN page.
+//
+// Arabic, Persian and Hebrew (January 2027): own sets of the same shape, pasted as
+// delivered (internal/lang-wave/<locale>/material/affective_priming/
+// <code>.json and <code>.notes.md); editorial valences, no norms; not yet read by
+// a native speaker. The order of each list is part of the set. No capitals; the
+// words hold no vowel signs and no direction marks.
+//
 // A page in one of these languages gets its own set (the exact tag, else
 // its base language: a pt-BR page gets pt); every other page gets the German
 // set with the "Task language" notice. Swapping a
@@ -74,7 +92,7 @@ export const AFP_MATERIAL: AfpMaterial = {
     }
 }
 
-// one set per material language: the German one, the English one of Batch 11 and the four of Batch 10, as delivered
+// one set per material language: the German one, the English one of Batch 11, the four of Batch 10, those of December 2026 (el, pl, tr, zh, ja) and those of January 2027 (ar, fa, he), as delivered
 export const AFP_MATERIALS: Readonly<Record<AfpLanguage, AfpMaterial>> = {
     de: AFP_MATERIAL,
     en: {
@@ -156,12 +174,140 @@ export const AFP_MATERIALS: Readonly<Record<AfpLanguage, AfpMaterial>> = {
             primes: { positive: ["beijo", "abraço"], negative: ["dor", "briga"] },
             targets: { positive: ["lindo", "amigável"], negative: ["sujo", "ridículo"] }
         }
+    },
+    el: {
+        version: AFP_MATERIAL_VERSIONS.el,
+        language: "el",
+        primes: {
+            positive: ["ταξίδι", "δώρο", "επιτυχία", "φιλία", "μουσική", "ήλιος", "γέλιο", "λουλούδι"],
+            negative: ["ατύχημα", "απάτη", "βία", "πόλεμος", "σκουπίδι", "δηλητήριο", "φόβος", "απώλεια"]
+        },
+        targets: {
+            positive: ["ευχάριστο", "ευγενικό", "όμορφο", "υπέροχο", "χαρούμενο", "αξιαγάπητο", "θαυμάσιο", "τέλειο"],
+            negative: ["δυσάρεστο", "απάνθρωπο", "άσχημο", "τρομακτικό", "θλιβερό", "αηδιαστικό", "εχθρικό", "μισητό"]
+        },
+        practice: {
+            primes: { positive: ["γιορτή", "αγκαλιά"], negative: ["πόνος", "τσακωμός"] },
+            targets: { positive: ["ωραίο", "σπουδαίο"], negative: ["κακό", "άχρηστο"] }
+        }
+    },
+    pl: {
+        version: AFP_MATERIAL_VERSIONS.pl,
+        language: "pl",
+        primes: {
+            positive: ["wakacje", "prezent", "sukces", "wolność", "muzyka", "słońce", "śmiech", "kwiat"],
+            negative: ["wypadek", "oszustwo", "tortury", "wojna", "choroba", "trucizna", "lęk", "strata"]
+        },
+        targets: {
+            positive: ["przyjemny", "życzliwy", "piękny", "cudowny", "wesoły", "uroczy", "wspaniały", "świetny"],
+            negative: ["paskudny", "okrutny", "brzydki", "straszny", "smutny", "wstrętny", "wrogi", "fatalny"]
+        },
+        practice: {
+            primes: { positive: ["radość", "zabawa"], negative: ["ból", "kłótnia"] },
+            targets: { positive: ["miły", "dobry"], negative: ["zły", "kiepski"] }
+        }
+    },
+    tr: {
+        version: AFP_MATERIAL_VERSIONS.tr,
+        language: "tr",
+        primes: {
+            positive: ["tatil", "ödül", "başarı", "huzur", "müzik", "piknik", "kahkaha", "çiçek"],
+            negative: ["kaza", "ihanet", "işkence", "cinayet", "hastalık", "zehir", "öfke", "kayıp"]
+        },
+        targets: {
+            positive: ["keyifli", "nazik", "güzel", "harika", "neşeli", "sevimli", "muhteşem", "mükemmel"],
+            negative: ["berbat", "acımasız", "çirkin", "korkunç", "üzgün", "iğrenç", "saldırgan", "kırıcı"]
+        },
+        practice: {
+            primes: { positive: ["şans", "dostluk"], negative: ["yalan", "kavga"] },
+            targets: { positive: ["iyi", "hoş"], negative: ["kötü", "kaba"] }
+        }
+    },
+    zh: {
+        version: AFP_MATERIAL_VERSIONS.zh,
+        language: "zh",
+        primes: {
+            positive: ["旅行", "礼物", "成功", "和平", "音乐", "阳光", "笑声", "鲜花"],
+            negative: ["车祸", "诈骗", "虐待", "战争", "垃圾", "毒药", "恐惧", "损失"]
+        },
+        targets: {
+            positive: ["精彩", "友好", "漂亮", "愉快", "开朗", "可爱", "优秀", "完美"],
+            negative: ["讨厌", "残忍", "丑陋", "糟糕", "难过", "恶心", "凶狠", "悲惨"]
+        },
+        practice: {
+            primes: { positive: ["幸运", "拥抱"], negative: ["痛苦", "疾病"] },
+            targets: { positive: ["善良", "出色"], negative: ["差劲", "肮脏"] }
+        }
+    },
+    ja: {
+        version: AFP_MATERIAL_VERSIONS.ja,
+        language: "ja",
+        primes: {
+            positive: ["旅行", "宝物", "成功", "平和", "親友", "青空", "笑顔", "花束"],
+            negative: ["事故", "詐欺", "拷問", "戦争", "病気", "猛毒", "絶望", "失敗"]
+        },
+        targets: {
+            positive: ["面白い", "優しい", "美しい", "楽しい", "明るい", "かわいい", "うれしい", "素晴らしい"],
+            negative: ["苦しい", "つらい", "悲しい", "寂しい", "情けない", "腹立たしい", "ひどい", "恐ろしい"]
+        },
+        practice: {
+            primes: { positive: ["幸運", "合格"], negative: ["犯罪", "借金"] },
+            targets: { positive: ["おいしい", "温かい"], negative: ["まずい", "汚い"] }
+        }
+    },
+    ar: {
+        version: AFP_MATERIAL_VERSIONS.ar,
+        language: "ar",
+        primes: {
+            positive: ["عطلة", "جائزة", "إنجاز", "صداقة", "رحلة", "حديقة", "ابتسامة", "حلوى"],
+            negative: ["حادث", "احتيال", "جريمة", "كارثة", "قمامة", "سموم", "كابوس", "خسارة"]
+        },
+        targets: {
+            positive: ["ممتع", "حنون", "أنيق", "رائع", "مبهج", "لذيذ", "ناجح", "ممتاز"],
+            negative: ["مزعج", "شرير", "مقزز", "مخيف", "حزين", "قبيح", "أناني", "بائس"]
+        },
+        practice: {
+            primes: { positive: ["راحة", "عناق"], negative: ["صداع", "كذب"] },
+            targets: { positive: ["جيد", "محترم"], negative: ["رديء", "ممل"] }
+        }
+    },
+    fa: {
+        version: AFP_MATERIAL_VERSIONS.fa,
+        language: "fa",
+        primes: {
+            positive: ["تعطیلات", "جایزه", "موفقیت", "آرامش", "موسیقی", "جشن", "خنده", "دوستی"],
+            negative: ["بیماری", "خیانت", "خشونت", "دزدی", "زباله", "اضطراب", "کابوس", "فاجعه"]
+        },
+        targets: {
+            positive: ["دلپذیر", "باشکوه", "خوشحال", "قشنگ", "صمیمی", "مهربان", "جذاب", "عالی"],
+            negative: ["خودخواه", "بدجنس", "کثیف", "ترسناک", "ناگوار", "غمگین", "زشت", "سنگدل"]
+        },
+        practice: {
+            primes: { positive: ["مهمانی", "شیرینی"], negative: ["درد", "دعوا"] },
+            targets: { positive: ["خوب", "بامزه"], negative: ["خراب", "حسود"] }
+        }
+    },
+    he: {
+        version: AFP_MATERIAL_VERSIONS.he,
+        language: "he",
+        primes: {
+            positive: ["חופשה", "מתנה", "הצלחה", "אהבה", "מנגינה", "טיול", "צחוק", "פרח"],
+            negative: ["תאונה", "בגידה", "אלימות", "מחלה", "זבל", "רעל", "פחד", "כישלון"]
+        },
+        targets: {
+            positive: ["נעים", "ידידותי", "יפה", "נפלא", "שמח", "חמוד", "מרהיב", "מושלם"],
+            negative: ["שנוא", "אכזרי", "מכוער", "נורא", "עצוב", "מגעיל", "עוין", "אומלל"]
+        },
+        practice: {
+            primes: { positive: ["נשיקה", "חיבוק"], negative: ["כאב", "עלבון"] },
+            targets: { positive: ["טוב", "נהדר"], negative: ["גרוע", "מרגיז"] }
+        }
     }
 }
 
 // the material registry's spec (src/lib/tasks/material): one set per
-// material language (German, the fallback, first; then English and the four of
-// Batch 10); a page in another language runs the German set with the
+// material language (German, the fallback, first; then English, the four of
+// Batch 10, Greek, Polish, Turkish, Chinese, Japanese, Arabic, Persian and Hebrew); a page in another language runs the German set with the
 // "Task language" notice
 export const AFP_MATERIAL_SPEC: TaskMaterialSpec<AfpMaterial> = defineMaterialSpec<AfpMaterial>({
     taskName: "affective_priming",

@@ -15,8 +15,10 @@ import {
     resolveStudentSession,
     shouldCheckRunBeforeDiscard
 } from "@/lib/client/studentSession"
+import { keepsComposedText, typeArabicB } from "@/lib/composition"
 import { useRouter } from "@/lib/i18nNavigation"
 import { hideLandingForwarding, landingForwardCode, showLandingForwarding } from "@/lib/landingForward"
+import { cleanTypedCode } from "@/lib/session/typedCode"
 import { useExperimentStore } from "@/lib/store"
 import { cn } from "@/lib/utils"
 
@@ -37,9 +39,6 @@ const RING_ON_BAND = "focus-visible:ring-offset-foreground"
 
 // for useSyncExternalStore: the values read below never announce a change
 const subscribeToNothing = () => () => {}
-
-// spaces out, upper case: what the field shows and what is sent
-const cleanTypedCode = (value: string) => value.replace(/\s+/g, "").toUpperCase()
 
 export function JoinBand() {
     const t = useTranslations("pages.landing")
@@ -238,10 +237,21 @@ export function JoinBand() {
                                 name="code"
                                 placeholder="ABC123"
                                 onChange={(event) => {
-                                    const cleaned = cleanTypedCode(event.target.value)
-                                    if (cleaned !== event.target.value) event.target.value = cleaned
+                                    // while a Chinese or Japanese input method composes, a new value
+                                    // would break or double its text: the code is cleaned when the
+                                    // composition ends, and on submit. Latin text is rewritten at
+                                    // once, also where a phone keyboard composes it (composition.ts)
+                                    if (!keepsComposedText(event.nativeEvent, event.target.value)) {
+                                        const cleaned = cleanTypedCode(event.target.value)
+                                        if (cleaned !== event.target.value) event.target.value = cleaned
+                                    }
                                     if (error) setError("")
                                 }}
+                                onCompositionEnd={(event) => {
+                                    const cleaned = cleanTypedCode(event.currentTarget.value)
+                                    if (cleaned !== event.currentTarget.value) event.currentTarget.value = cleaned
+                                }}
+                                onKeyDown={typeArabicB}
                                 maxLength={6}
                                 aria-describedby={error ? `${subtitleId} ${errorId}` : subtitleId}
                                 aria-invalid={error ? true : undefined}

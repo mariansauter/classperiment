@@ -151,7 +151,7 @@ const CategoryLabel = ({ side, mapping }: { side: AfpSide; mapping: AfpKeyMappin
 const WORD_CLASS = "text-[40px] font-semibold leading-none text-foreground"
 
 const InstructionsComp = () => {
-    // the word set of the page's language (en, fr, es, it, pt), else the German one (de-1)
+    // the word set of the page's language (en, fr, es, it, pt, el, pl, tr, zh, ja, ar, fa, he), else the German one (de-1)
     const material = afpMaterialFor(useMaterialLocale("affective_priming"))
     return (
         <div className="space-y-4">
@@ -600,7 +600,7 @@ const RunnerComp = ({ assignment, onComplete }: { config: AffectivePrimingSettin
                     {!isTouchDevice && <CategoryLabel side="F" mapping={keyMapping} />}
                     <div className="flex h-[160px] w-[300px] shrink-0 items-center justify-center rounded-3xl border border-border bg-background px-2 text-center [@media(max-height:480px)]:h-[140px]">
                         {phase === "TRIAL" && step === "fixation" && <span aria-hidden="true" className="text-[40px] font-black leading-none">+</span>}
-                        {word !== null && <span aria-hidden="true" className={WORD_CLASS} data-afp-word="">{word}</span>}
+                        {word !== null && <span aria-hidden="true" lang={materialLangTag(material.language)} className={WORD_CLASS} data-afp-word="">{word}</span>}
                         {phase === "FEEDBACK" && feedback && (
                             <span className={cn("text-[24px] font-bold leading-tight", feedback === "correct" ? "text-success" : "text-destructive")}>
                                 {feedback === "correct" ? "Correct" : feedback === "other" ? "Other category" : "Please answer faster"}

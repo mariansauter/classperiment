@@ -1,0 +1,81 @@
+import { section, type TaskRuntimeCopyEntry } from "../types"
+
+// No entry may match a word of the material (affectivePrimingMaterials.ts):
+// the stimulus words pass through this table too (tests/affectivePriming.test.ts).
+export default {
+    instructions: section({
+        "Classifying words": "دسته‌بندی کلمه‌ها",
+        "You will see two words in quick succession. Classify the second word as positive or negative as quickly and accurately as possible. Ignore the first word.": "هر بار دو کلمه به‌سرعت پشت سر هم ظاهر می‌شوند. هرچه سریع‌تر و دقیق‌تر مشخص کنید که کلمه دوم مثبت است یا منفی. به کلمه اول توجه نکنید.",
+        "Use the keys F and J or, on a touch screen, the two side buttons. Your response keys stay the same throughout.": "از کلیدهای F و J استفاده کنید یا در صفحه لمسی از دو دکمه کناری. معنی کلیدها در تمام طول تکلیف ثابت می‌ماند.",
+        "You will practise before three short sections. In a classroom session, the explanation and results appear after the instructor releases them.": "اول تمرین می‌کنید و بعد سه قسمت کوتاه می‌آید. در جلسه کلاسی، توضیح و نتایج وقتی در کلاس نمایش داده شد، اینجا هم ظاهر می‌شود.",
+        // the example sentence around the two practice words (spans with lang="de")
+        "Example: ": "نمونه: ",
+        " = positive, ": " = مثبت، ",
+        " = negative.": " = منفی.",
+        "Total trials: 12 practice trials, then 96 in 3 sections": "تعداد کل کوشش‌ها: 12 کوشش تمرینی، بعد 96 کوشش در 3 قسمت"
+    }),
+    runner: section({
+        "F / left means positive; J / right means negative.": "کلید F یا دکمه چپ یعنی مثبت، کلید J یا دکمه راست یعنی منفی.",
+        "F / left means negative; J / right means positive.": "کلید F یا دکمه چپ یعنی منفی، کلید J یا دکمه راست یعنی مثبت.",
+        "First 12 practice trials with feedback, then three sections of 32 trials.": "اول 12 کوشش تمرینی با بازخورد، بعد سه قسمت، هر کدام با 32 کوشش.",
+        "Start practice": "شروع تمرین",
+        "Positive": "مثبت",
+        "Negative": "منفی",
+        "Left": "چپ",
+        "Right": "راست",
+        "Section ": "قسمت ",
+        " of 3": " از 3",
+        " of 96 done": " از 96 انجام شد",
+        "Practice": "تمرین",
+        "Trial ": "کوشش ",
+        " of 12": " از 12",
+        "Correct": "درست",
+        "Other category": "دسته دیگر",
+        "Please answer faster": "سریع‌تر پاسخ دهید",
+        "The task paused: please use either the keys or the side buttons within a trial. Continue when you are ready.": "تکلیف متوقف شد: در هر کوشش یا فقط از کلیدها یا فقط از دکمه‌های کناری استفاده کنید. هر وقت آماده بودید، ادامه دهید.",
+        "The task paused because the page was in the background or not in focus. Continue when you are ready.": "تکلیف متوقف شد، چون صفحه در پس‌زمینه یا غیرفعال بود. هر وقت آماده بودید، ادامه دهید.",
+        "Continue": "ادامه",
+        "The practice is over. In the sections there is no feedback after individual answers. The mapping stays the same.": "تمرین تمام شد. در سه قسمت بعدی بعد از هر پاسخ بازخوردی نمی‌آید. معنی کلیدها تغییر نمی‌کند.",
+        "Section 1 of 3 – Start": "شروع قسمت 1 از 3",
+        "Please check the mapping once more.": "معنی کلیدها را یک بار دیگر مرور کنید.",
+        "Repeat practice": "تکرار تمرین",
+        "The mapping was not yet secure enough during the practice, so the task ends here without the main part. Your participation is counted.": "در تمرین، معنی کلیدها هنوز به‌خوبی جا نیفتاده بود. به همین دلیل تکلیف اینجا بدون بخش اصلی تمام می‌شود. شرکت شما شمرده می‌شود.",
+        "Pause – continue with section 2 of 3": "استراحت. ادامه با قسمت 2 از 3",
+        "Pause – continue with section 3 of 3": "استراحت. ادامه با قسمت 3 از 3",
+        "Done. Thank you.": "تمام شد. متشکریم.",
+        // the example of the preview: a practice word and its category
+        "positive": "مثبت",
+        "negative": "منفی"
+    }),
+    summary: section({
+        "Affective / evaluative priming": "آماده‌سازی عاطفی / ارزیابانه",
+        "Your observed difference is": "تفاوت مشاهده‌شده شما:",
+        ": mismatching minus matching word pairs.": "، جفت کلمه‌های ناهمخوان منهای جفت کلمه‌های همخوان.",
+        "This describes this run. A single run does not show a stable trait of yours.": "این مقدار فقط همین اجرا را توصیف می‌کند. یک اجرا به‌تنهایی ویژگی پایداری از شما را نشان نمی‌دهد.",
+        "For your run, there are not enough valid answers in at least one condition. Your participation is counted in the progress.": "در اجرای شما دست‌کم در یک وضعیت پاسخ معتبر کافی نیست. شرکت شما شمرده می‌شود.",
+        "Difference": "تفاوت",
+        "practice not passed: no main part": "تمرین به حد لازم نرسید: بدون بخش اصلی",
+        "not all 96 trials completed": "همه 96 کوشش انجام نشد",
+        "fewer than 12 usable answers in a condition": "کمتر از 12 پاسخ قابل استفاده در یک وضعیت",
+        "mismatching minus matching": "ناهمخوان منهای همخوان",
+        "Evaluation matches": "بار عاطفی همخوان",
+        "Evaluation does not match": "بار عاطفی ناهمخوان",
+        "mean of two medians": "میانگین دو میانه",
+        "Accuracy": "دقت",
+        "all valid trials": "همه کوشش‌های معتبر",
+        "First word → second word": "کلمه اول، بعد کلمه دوم",
+        "Median": "میانه",
+        "Correct / valid": "درست / معتبر",
+        "Usable": "قابل استفاده",
+        "Errors": "خطاها",
+        "Timeouts": "خارج از مهلت",
+        "Under 200 ms": "کمتر از 200 ms",
+        "Technical": "دلیل فنی",
+        "positive → positive": "مثبت، بعد مثبت",
+        "negative → negative": "منفی، بعد منفی",
+        "positive → negative": "مثبت، بعد منفی",
+        "negative → positive": "منفی، بعد مثبت",
+        "Usable: correct answers from 200 to 1800 ms in valid trials; at least 12 per condition are needed.": "قابل استفاده: پاسخ‌های درست از 200 تا 1800 میلی‌ثانیه در کوشش‌های معتبر. در هر وضعیت دست‌کم 12 پاسخ لازم است.",
+        "Presses before the second word:": "پاسخ‌های پیش از کلمه دوم:"
+    })
+} satisfies TaskRuntimeCopyEntry

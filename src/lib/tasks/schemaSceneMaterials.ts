@@ -25,6 +25,20 @@
 // en.json; own naming of our own drawings, lower case, no norms), equal to
 // the former drafts.
 //
+// December 2026: scm-el-own-v1, the Greek names as delivered (internal/
+// greek-material/material/schema_scene_memory/el.json and el.notes.md; own
+// naming of our own drawings, no norms); not yet read by a native speaker.
+//
+// December 2026: Polish, Turkish, Chinese and Japanese names as delivered (internal/
+// lang-wave/<locale>/material/schema_scene_memory/<code>.json and <code>.notes.md;
+// own naming of our own drawings, no norms); not yet read by a native speaker:
+// scm-pl-own-v1, scm-tr-own-v1, scm-zh-own-v1, scm-ja-own-v1.
+//
+// January 2027: Arabic, Persian and Hebrew names as delivered (internal/
+// lang-wave/<locale>/material/schema_scene_memory/<code>.json and <code>.notes.md;
+// own naming of our own drawings, no norms); not yet read by a native speaker:
+// scm-ar-own-v1, scm-fa-own-v1, scm-he-own-v1.
+//
 // A page in one of these languages runs its own names; every other page
 // keeps the German names with the "Task language: German." notice. A run
 // records its material version; the class result keeps the versions apart
@@ -137,7 +151,15 @@ export const SCM_MATERIAL_VERSIONS = {
     fr: "scm-fr-own-v1",
     es: "scm-es-own-v1",
     it: "scm-it-own-v1",
-    pt: "scm-pt-BR-own-v1"
+    pt: "scm-pt-BR-own-v1",
+    el: "scm-el-own-v1",
+    pl: "scm-pl-own-v1",
+    tr: "scm-tr-own-v1",
+    zh: "scm-zh-own-v1",
+    ja: "scm-ja-own-v1",
+    ar: "scm-ar-own-v1",
+    fa: "scm-fa-own-v1",
+    he: "scm-he-own-v1"
 } as const
 
 // a further language's objects: the German pool's ids, kinds, forms and
@@ -185,9 +207,73 @@ export const SCM_MATERIAL_PT: ScmMaterial = {
     examples: [{ id: "apple", de: "maçã" }, { id: "key", de: "chave" }]
 }
 
+// Greek (own naming; no norms)
+export const SCM_MATERIAL_EL: ScmMaterial = {
+    version: SCM_MATERIAL_VERSIONS.el,
+    objects: objectsNamed({ T1: "βιβλίο", T2: "κλασέρ", T3: "πληκτρολόγιο", T4: "τηλέφωνο", T5: "πορτατίφ", T6: "ημερολόγιο", T7: "φάκελος επιστολής", T8: "μολυβοθήκη", U1: "βατραχοπέδιλο", U2: "κατσαρόλα", U3: "γάντι του μποξ", U4: "πύραυλος-παιχνίδι", U5: "βιολί", U6: "σωσίβιο", U7: "φτυαράκι κήπου", U8: "αρκουδάκι" }),
+    slots: SCM_SLOTS,
+    examples: [{ id: "apple", de: "μήλο" }, { id: "key", de: "κλειδί" }]
+}
+
+// Polish (own naming; no norms)
+export const SCM_MATERIAL_PL: ScmMaterial = {
+    version: SCM_MATERIAL_VERSIONS.pl,
+    objects: objectsNamed({ T1: "książka", T2: "segregator", T3: "klawiatura", T4: "telefon", T5: "lampka biurkowa", T6: "kalendarz", T7: "koperta", T8: "kubek na długopisy", U1: "płetwa nurkowa", U2: "garnek", U3: "rękawica bokserska", U4: "zabawkowa rakieta", U5: "skrzypce", U6: "koło do pływania", U7: "łopatka ogrodowa", U8: "pluszowy miś" }),
+    slots: SCM_SLOTS,
+    examples: [{ id: "apple", de: "jabłko" }, { id: "key", de: "klucz" }]
+}
+
+// Turkish (own naming; no norms)
+export const SCM_MATERIAL_TR: ScmMaterial = {
+    version: SCM_MATERIAL_VERSIONS.tr,
+    objects: objectsNamed({ T1: "kitap", T2: "klasör", T3: "klavye", T4: "telefon", T5: "masa lambası", T6: "takvim", T7: "zarf", T8: "kalemlik", U1: "dalgıç paleti", U2: "tencere", U3: "boks eldiveni", U4: "oyuncak roket", U5: "keman", U6: "deniz simidi", U7: "bahçe küreği", U8: "ayıcık" }),
+    slots: SCM_SLOTS,
+    examples: [{ id: "apple", de: "elma" }, { id: "key", de: "anahtar" }]
+}
+
+// Chinese (own naming; no norms)
+export const SCM_MATERIAL_ZH: ScmMaterial = {
+    version: SCM_MATERIAL_VERSIONS.zh,
+    objects: objectsNamed({ T1: "书", T2: "文件夹", T3: "键盘", T4: "电话机", T5: "台灯", T6: "日历", T7: "信封", T8: "笔筒", U1: "潜水脚蹼", U2: "汤锅", U3: "拳击手套", U4: "火箭", U5: "小提琴", U6: "游泳圈", U7: "园艺铲", U8: "泰迪熊" }),
+    slots: SCM_SLOTS,
+    examples: [{ id: "apple", de: "苹果" }, { id: "key", de: "钥匙" }]
+}
+
+// Japanese (own naming; no norms)
+export const SCM_MATERIAL_JA: ScmMaterial = {
+    version: SCM_MATERIAL_VERSIONS.ja,
+    objects: objectsNamed({ T1: "本", T2: "ファイル", T3: "キーボード", T4: "電話機", T5: "デスクライト", T6: "カレンダー", T7: "封筒", T8: "ペン立て", U1: "足ひれ", U2: "鍋", U3: "ボクシンググローブ", U4: "おもちゃのロケット", U5: "バイオリン", U6: "浮き輪", U7: "園芸用スコップ", U8: "テディベア" }),
+    slots: SCM_SLOTS,
+    examples: [{ id: "apple", de: "りんご" }, { id: "key", de: "鍵" }]
+}
+
+// Arabic (own naming; no norms)
+export const SCM_MATERIAL_AR: ScmMaterial = {
+    version: SCM_MATERIAL_VERSIONS.ar,
+    objects: objectsNamed({ T1: "كتاب", T2: "ملف أوراق", T3: "لوحة مفاتيح", T4: "هاتف", T5: "مصباح طاولة", T6: "تقويم", T7: "ظرف رسالة", T8: "حامل أقلام", U1: "زعنفة غوص", U2: "قدر طبخ", U3: "قفاز ملاكمة", U4: "صاروخ فضائي", U5: "آلة كمان", U6: "عوامة سباحة", U7: "مجرفة حديقة", U8: "دمية دب" }),
+    slots: SCM_SLOTS,
+    examples: [{ id: "apple", de: "تفاحة" }, { id: "key", de: "مفتاح" }]
+}
+
+// Persian (own naming; no norms)
+export const SCM_MATERIAL_FA: ScmMaterial = {
+    version: SCM_MATERIAL_VERSIONS.fa,
+    objects: objectsNamed({ T1: "کتاب", T2: "زونکن", T3: "کیبورد", T4: "تلفن", T5: "چراغ مطالعه", T6: "تقویم", T7: "پاکت نامه", T8: "جاقلمی", U1: "فین غواصی", U2: "قابلمه", U3: "دستکش بوکس", U4: "موشک فضایی", U5: "ویولن", U6: "حلقه شنا", U7: "بیلچه", U8: "خرس عروسکی" }),
+    slots: SCM_SLOTS,
+    examples: [{ id: "apple", de: "سیب" }, { id: "key", de: "کلید" }]
+}
+
+// Hebrew (own naming; no norms)
+export const SCM_MATERIAL_HE: ScmMaterial = {
+    version: SCM_MATERIAL_VERSIONS.he,
+    objects: objectsNamed({ T1: "ספר", T2: "קלסר", T3: "מקלדת", T4: "טלפון", T5: "מנורת שולחן", T6: "לוח שנה", T7: "מעטפה", T8: "מעמד לעטים", U1: "סנפיר צלילה", U2: "סיר בישול", U3: "כפפת אגרוף", U4: "חללית צעצוע", U5: "כינור", U6: "גלגל ים", U7: "כף שתילה", U8: "בובת דובי" }),
+    slots: SCM_SLOTS,
+    examples: [{ id: "apple", de: "תפוח" }, { id: "key", de: "מפתח" }]
+}
+
 // the material registry's spec (src/lib/tasks/material): the German names on
 // every page without names of its own (with the "Task language" notice), the
-// English and the four further sets on their own pages
+// English and the twelve further sets on their own pages
 export const SCM_MATERIAL_SPEC: TaskMaterialSpec<ScmMaterial> = defineMaterialSpec<ScmMaterial>({
     taskName: "schema_scene_memory",
     kinds: ["words", "pictures"],
@@ -197,7 +283,15 @@ export const SCM_MATERIAL_SPEC: TaskMaterialSpec<ScmMaterial> = defineMaterialSp
         { language: "fr", version: SCM_MATERIAL_VERSIONS.fr, material: SCM_MATERIAL_FR },
         { language: "es", version: SCM_MATERIAL_VERSIONS.es, material: SCM_MATERIAL_ES },
         { language: "it", version: SCM_MATERIAL_VERSIONS.it, material: SCM_MATERIAL_IT },
-        { language: "pt", version: SCM_MATERIAL_VERSIONS.pt, material: SCM_MATERIAL_PT }
+        { language: "pt", version: SCM_MATERIAL_VERSIONS.pt, material: SCM_MATERIAL_PT },
+        { language: "el", version: SCM_MATERIAL_VERSIONS.el, material: SCM_MATERIAL_EL },
+        { language: "pl", version: SCM_MATERIAL_VERSIONS.pl, material: SCM_MATERIAL_PL },
+        { language: "tr", version: SCM_MATERIAL_VERSIONS.tr, material: SCM_MATERIAL_TR },
+        { language: "zh", version: SCM_MATERIAL_VERSIONS.zh, material: SCM_MATERIAL_ZH },
+        { language: "ja", version: SCM_MATERIAL_VERSIONS.ja, material: SCM_MATERIAL_JA },
+        { language: "ar", version: SCM_MATERIAL_VERSIONS.ar, material: SCM_MATERIAL_AR },
+        { language: "fa", version: SCM_MATERIAL_VERSIONS.fa, material: SCM_MATERIAL_FA },
+        { language: "he", version: SCM_MATERIAL_VERSIONS.he, material: SCM_MATERIAL_HE }
     ],
     fallback: "de",
     whenMissing: "fallback-badge",
@@ -233,6 +327,13 @@ export function scmRunMaterialLanguage(summary: Record<string, unknown>): string
 // the material of a material language (German for one without a set)
 export function scmMaterialOfLanguage(language: unknown): ScmMaterial {
     return variantOf(SCM_MATERIAL_SPEC, language).material
+}
+
+// what stands between two names in a list: 、 in Chinese and Japanese, the Arabic
+// comma and a space in Arabic and Persian
+export function scmNameSeparator(language: string): string {
+    if (language === "zh" || language === "ja") return "、"
+    return language === "ar" || language === "fa" ? "\u060c " : ", "
 }
 
 // one of the task's material versions (the German one or a further language's)

@@ -19,7 +19,7 @@ import { BASE_LOCALES } from "./helpers/messages"
 // while such a wish exists)
 const STATUSES: readonly FeatureRequestStatus[] = ["requested", "planned", "built", "notPlanned"]
 const LOCALES = BASE_LOCALES
-const FURTHER = ["fr", "es", "it", "pt-BR"] as const
+const FURTHER = ["fr", "es", "it", "pt-BR", "pl", "ja"] as const
 
 type Messages = Record<string, unknown>
 
@@ -135,7 +135,7 @@ test("feature requests: a not-planned wish gives its reason in both languages, a
     }
 })
 
-test("feature requests: the physiological wish is gone from the list, the four overlays and their status files (owner decision of 2026-11-15)", () => {
+test("feature requests: the physiological wish is gone from the list, the overlays of the six further live languages and their status files (owner decision of 2026-11-15)", () => {
     const id = "physiological_classical_conditioning"
     assert.equal(FEATURE_REQUESTS.some((entry) => entry.id === id), false)
     for (const locale of FURTHER) {

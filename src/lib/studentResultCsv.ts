@@ -7,6 +7,7 @@
 // in the browser (csv.ts itself reaches next/headers). RFC 4180 quoting,
 // CRLF line ends; the caller adds the UTF-8 BOM.
 
+import { stripBidiMarks } from "./locale/bidi"
 import { localeInfo } from "./locale/info"
 import { localiseDecimal } from "./locale/format"
 
@@ -14,7 +15,7 @@ const NUMERIC_STRING = /^-?\d+(\.\d+)?$/
 
 function studentCell(value: unknown, delimiter: string, decimalComma: boolean): string {
     if (value === null || value === undefined) return ""
-    let text = typeof value === "object" ? JSON.stringify(value) : String(value)
+    let text = typeof value === "object" ? JSON.stringify(value) : stripBidiMarks(String(value))
     // tested before the decimal swap, which would otherwise make "-2.4" fail
     const isNumericString = typeof value === "string" && NUMERIC_STRING.test(text)
     if (decimalComma && ((typeof value === "number" && Number.isFinite(value)) || isNumericString)) {

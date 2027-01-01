@@ -28,7 +28,7 @@ import { RIF_MATERIAL_SPEC, RIF_MATERIALS, rifItems, rifStem, rifStimulusTexts }
 import { getRlMaterial, RL_MATERIAL_SPEC, rlCardTexts } from "../src/lib/tasks/riskyLotteriesMaterials"
 import { allScmStimulusStrings, SCM_MATERIAL_SPEC, scmMaterialOfLanguage } from "../src/lib/tasks/schemaSceneMaterials"
 import { SEMANTIC_PRIMING_MATERIAL_SPEC, SPM_MATERIALS } from "../src/lib/tasks/semanticPrimingMaterials"
-import { TI_NAMES, TI_PRACTICE } from "../src/lib/tasks/transitiveInferenceMaterials"
+import { TI_NAMES, TI_PRACTICE, TI_PRACTICE_JA } from "../src/lib/tasks/transitiveInferenceMaterials"
 import { TE_LANGUAGES, TE_MATERIAL, TE_MATERIALS } from "../src/lib/tasks/truthEffectMaterials"
 import { VCL_MATERIALS, vclMaterialStrings } from "../src/lib/tasks/valenceContingencyMaterials"
 import { getWasonMaterial, WASON_MATERIAL_SPEC, wasonStimulusTexts } from "../src/lib/tasks/wasonSelectionMaterials"
@@ -176,7 +176,7 @@ const STIMULI: Record<string, Stimuli> = {
     // the object and size-example names of every material language (v0.23: de, fr, es, it, pt; batch 11: en, the former drafts)
     schema_scene_memory: perLanguage("schema_scene_memory", (language) => allScmStimulusStrings(scmMaterialOfLanguage(language))),
     semantic_priming: perLanguage("semantic_priming", (language) => strings(SPM_MATERIALS[language])),
-    transitive_inference: { every: [...TI_NAMES, ...Object.values(TI_PRACTICE)] },
+    transitive_inference: { every: [...TI_NAMES, ...Object.values(TI_PRACTICE), ...Object.values(TI_PRACTICE_JA)] },
     // every set (de, since v0.23 fr, es, it, pt, since batch 11 en) in every locale: a result page shows the run's own set
     truth_effect: { every: [...TE_LANGUAGES.flatMap((language) => [...TE_MATERIALS[language].statements.flatMap((statement) => [statement.text, statement.fact]), TE_MATERIALS[language].practiceSentence]), ...TE_MATERIAL.sources.map((source) => source.title)] },
     valence_contingency: { every: Object.values(VCL_MATERIALS).flatMap((material) => vclMaterialStrings(material)) },

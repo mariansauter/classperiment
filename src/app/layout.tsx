@@ -5,10 +5,12 @@ import localFont from "next/font/local"
 import { UmamiScript } from "@/components/analytics/UmamiScript"
 import { dataScriptFor } from "@/fonts/scripts"
 import { routing, type AppLocale } from "@/lib/i18nRouting"
-import { localeInfo } from "@/lib/locale"
+import { dirAttribute, localeInfo } from "@/lib/locale"
 import { getPreferredLocale } from "@/lib/serverLocale"
 
-// Mock type system, self-hosted (committed woff2, latin subset covers German):
+// Mock type system, self-hosted (committed woff2, latin subset covers German;
+// the latin-ext files for Polish and Turkish are declared in globals.css, so no
+// other page preloads them):
 // Space Grotesk for display headings, Public Sans for body, IBM Plex Mono for
 // session codes and metric values. No CDN request (Google-Fonts hotlinking is
 // a GDPR problem in Germany) and builds stay deterministic.
@@ -64,9 +66,11 @@ export default async function RootLayout({
     // v0.22.0: data-script only for a script that is not Latin (src/fonts/scripts.ts),
     // so en and de pages keep their markup
     const dataScript = dataScriptFor(localeInfo(lang).script)
+    // the same for dir: only a page that runs from right to left has the attribute
+    const dir = dirAttribute(lang)
 
     return (
-        <html lang={lang} className={`${publicSans.variable} ${spaceGrotesk.variable} ${plexMono.variable}`} {...(dataScript ? { "data-script": dataScript } : {})}>
+        <html lang={lang} className={`${publicSans.variable} ${spaceGrotesk.variable} ${plexMono.variable}`} {...(dataScript ? { "data-script": dataScript } : {})} {...(dir ? { dir } : {})}>
             <body className="flex min-h-screen flex-col bg-background font-sans text-foreground selection:bg-primary/20">
                 {children}
                 {/* cookieless usage analytics; renders nothing unless configured at build time */}

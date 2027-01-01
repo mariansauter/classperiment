@@ -106,11 +106,11 @@ test("runs from French, Spanish, Italian and Portuguese pages count in the third
     }
 })
 
-test("the third row has its label in all six languages, English as in the code", () => {
+test("the third row has its label in all eight languages, English as in the code", () => {
     const read = (locale: string) => JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "messages", `${locale}.json`), "utf8")) as Record<string, unknown>
     const lookup = (messages: Record<string, unknown>, key: string) => key.split(".").reduce<unknown>((node, part) => (node && typeof node === "object" ? (node as Record<string, unknown>)[part] : undefined), messages)
-    const locales = ["en", "de", "fr", "es", "it", "pt-BR"].map((locale) => [locale, read(locale)] as const)
-    const status = ["fr", "es", "it", "pt-BR"].map((locale) => [locale, JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "scripts", "i18n", "status", `${locale}.status.json`), "utf8")) as Record<string, string>] as const)
+    const locales = ["en", "de", "fr", "es", "it", "pt-BR", "pl", "ja"].map((locale) => [locale, read(locale)] as const)
+    const status = ["fr", "es", "it", "pt-BR", "pl", "ja"].map((locale) => [locale, JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "scripts", "i18n", "status", `${locale}.status.json`), "utf8")) as Record<string, string>] as const)
     for (const taskName of Object.keys(TASKS)) {
         const { other } = rowsOf(taskName)
         assert.ok(other.labelKey, taskName)

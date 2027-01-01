@@ -22,6 +22,7 @@ import { useCoverPause } from "./useCoverPause"
 import { useTouchDevice } from "@/lib/useTouchDevice"
 import { keyToken } from "@/lib/keys"
 import { leftRightWordFit, leftRightWords } from "./codeCopyWords"
+import { materialLangTagFor } from "./material/resolve"
 
 export type { LeftRightSummary, LeftRightTrial } from "./leftRightLogic"
 
@@ -96,7 +97,8 @@ type RunnerPhase = "GET_READY" | "FIXATION" | "STIMULUS" | "FEEDBACK" | "PRACTIC
 const RESTART_PHASES: readonly RunnerPhase[] = ["GET_READY", "FIXATION", "STIMULUS", "ITI"]
 
 const RunnerComp = ({ config, onComplete }: { config: LeftRightConfig; onComplete: (trials: LeftRightTrial[]) => void }) => {
-    const words = leftRightWords(useMaterialLocale("left_right"))
+    const materialLocale = useMaterialLocale("left_right")
+    const words = leftRightWords(materialLocale)
     // a language with longer words: the word scales with the stage (.stimulus-word-fit in globals.css)
     const fit = leftRightWordFit(words)
     const copy = LEFT_RIGHT_COPY
@@ -260,7 +262,7 @@ const RunnerComp = ({ config, onComplete }: { config: LeftRightConfig; onComplet
         return (
             <>
                 <div className={`relative h-48 w-full max-w-3xl ${fit ? "[container-type:inline-size]" : ""}`}>
-                    <div className={`absolute top-1/2 -translate-y-1/2 text-[clamp(2.5rem,10vmin,3.75rem)] font-black uppercase leading-none tracking-[0.2em] ${stimulus.position === "left" ? "left-[4%]" : "right-[4%]"} ${fit ? "stimulus-word-fit" : ""}`} style={(fit ?? undefined) as CSSProperties | undefined}>
+                    <div lang={materialLangTagFor("left_right", materialLocale)} className={`absolute top-1/2 -translate-y-1/2 text-[clamp(2.5rem,10vmin,3.75rem)] font-black uppercase leading-none tracking-[0.2em] ${stimulus.position === "left" ? "left-[4%]" : "right-[4%]"} ${fit ? "stimulus-word-fit" : ""}`} style={(fit ?? undefined) as CSSProperties | undefined}>
                         {words[stimulus.word]}
                     </div>
                 </div>

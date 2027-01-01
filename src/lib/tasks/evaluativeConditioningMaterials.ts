@@ -20,6 +20,29 @@
 // set as delivered (internal/batch11-english/material/evaluative_conditioning/
 // en.json): the six names and Daku unchanged, twelve own, unnormed words.
 //
+// December 2026: ec-word-el-v1, the Greek set as delivered (internal/greek-material/
+// material/evaluative_conditioning/el.json and el.notes.md): the six names and
+// Daku unchanged, in Latin letters (the ids are their initials and the summary's
+// key names them), twelve own, unnormed words; not yet read by a native speaker.
+//
+// December 2026: Polish, Turkish, Chinese and Japanese as delivered (internal/lang-wave/
+// <locale>/material/evaluative_conditioning/<code>.json and <code>.notes.md): twelve
+// own, unnormed words each, the names in Latin letters with the same initials; a name
+// that means something in the language is replaced; not yet read by a native speaker:
+//   ec-word-pl-v1: R Rilu, M Mebo
+//   ec-word-tr-v1: M Mepo, S Suta
+//   ec-word-zh-v1: practice Dako
+//   ec-word-ja-v1: M Mupe, S Semu, practice Dimo
+//
+// January 2027: Arabic, Persian and Hebrew as delivered (internal/lang-wave/
+// <locale>/material/evaluative_conditioning/<code>.json and <code>.notes.md): twelve
+// own, unnormed words each; the names in the letters of the language, six names of its
+// own and Daku for the practice, written with their vowels. The ids stay R, T, L, M, S
+// and V, the initials of the names as they sound; not yet read by a native speaker:
+//   ec-word-ar-v1: Ralu, Tisha, Lughi, Muki, Suta, Vizo, practice Daku
+//   ec-word-fa-v1: Rafu, Tisi, Ladu, Muki, Sanu, Vapi, practice Daku
+//   ec-word-he-v1: Rigi, Tolu, Luga, Mibo, Suza, Viti, practice Daku
+//
 // A page in one of these languages runs its own set; every other page keeps
 // the German set with the "Task language" notice. The class result keeps the
 // versions apart where words are counted (the word check per word).
@@ -73,7 +96,15 @@ export const EC_MATERIAL_VERSIONS = {
     fr: "ec-word-fr-v1",
     es: "ec-word-es-v1",
     it: "ec-word-it-v1",
-    pt: "ec-word-pt-BR-v1"
+    pt: "ec-word-pt-BR-v1",
+    el: "ec-word-el-v1",
+    pl: "ec-word-pl-v1",
+    tr: "ec-word-tr-v1",
+    zh: "ec-word-zh-v1",
+    ja: "ec-word-ja-v1",
+    ar: "ec-word-ar-v1",
+    fa: "ec-word-fa-v1",
+    he: "ec-word-he-v1"
 } as const
 
 export type EcMaterialLanguage = keyof typeof EC_MATERIAL_VERSIONS
@@ -139,9 +170,105 @@ export const EC_MATERIAL_PT: EcMaterial = {
     })
 }
 
+// Greek (own words, no norms; the German names kept, in Latin letters)
+export const EC_MATERIAL_EL: EcMaterial = {
+    version: EC_MATERIAL_VERSIONS.el,
+    names: { R: "Ranu", T: "Tovi", L: "Lefa", M: "Meko", S: "Suna", V: "Vepi" },
+    practiceName: "Daku",
+    words: wordsOf({
+        P: ["γέλιο", "φιλία", "τρυφερότητα", "κέφι"],
+        U: ["τσακωμός", "θυμός", "αηδία", "απογοήτευση"],
+        N: ["καρέκλα", "φάκελος", "διακόπτης", "ντουλάπι"]
+    })
+}
+
+// Polish (own words, no norms)
+export const EC_MATERIAL_PL: EcMaterial = {
+    version: EC_MATERIAL_VERSIONS.pl,
+    names: { R: "Rilu", T: "Tovi", L: "Lefa", M: "Mebo", S: "Suna", V: "Vepi" },
+    practiceName: "Daku",
+    words: wordsOf({
+        P: ["radość", "przyjaźń", "czułość", "szczęście"],
+        U: ["kłótnia", "złość", "wstręt", "rozczarowanie"],
+        N: ["krzesło", "segregator", "szafka", "pojemnik"]
+    })
+}
+
+// Turkish (own words, no norms)
+export const EC_MATERIAL_TR: EcMaterial = {
+    version: EC_MATERIAL_VERSIONS.tr,
+    names: { R: "Ranu", T: "Tovi", L: "Lefa", M: "Mepo", S: "Suta", V: "Vepi" },
+    practiceName: "Daku",
+    words: wordsOf({
+        P: ["mutluluk", "dostluk", "şefkat", "keyif"],
+        U: ["kavga", "öfke", "tiksinti", "pişmanlık"],
+        N: ["sandalye", "klasör", "çekmece", "kablo"]
+    })
+}
+
+// Chinese (own words, no norms)
+export const EC_MATERIAL_ZH: EcMaterial = {
+    version: EC_MATERIAL_VERSIONS.zh,
+    names: { R: "Ranu", T: "Tovi", L: "Lefa", M: "Meko", S: "Suna", V: "Vepi" },
+    practiceName: "Dako",
+    words: wordsOf({
+        P: ["喜悦", "友谊", "温暖", "欢乐"],
+        U: ["争吵", "愤怒", "厌恶", "失望"],
+        N: ["桌子", "铅笔", "开关", "纸箱"]
+    })
+}
+
+// Japanese (own words, no norms)
+export const EC_MATERIAL_JA: EcMaterial = {
+    version: EC_MATERIAL_VERSIONS.ja,
+    names: { R: "Ranu", T: "Tovi", L: "Lefa", M: "Mupe", S: "Semu", V: "Vepi" },
+    practiceName: "Dimo",
+    words: wordsOf({
+        P: ["喜び", "友情", "安心", "幸せ"],
+        U: ["争い", "怒り", "嫌悪", "失望"],
+        N: ["本棚", "封筒", "電球", "容器"]
+    })
+}
+
+// Arabic (own words, no norms)
+export const EC_MATERIAL_AR: EcMaterial = {
+    version: EC_MATERIAL_VERSIONS.ar,
+    names: { R: "رالو", T: "تيشا", L: "لوغي", M: "موكي", S: "سوتا", V: "فيزو" },
+    practiceName: "داكو",
+    words: wordsOf({
+        P: ["سعادة", "صداقة", "أمان", "ضحك"],
+        U: ["شجار", "غضب", "تقزز", "إحباط"],
+        N: ["طاولة", "ملف", "مسطرة", "علبة"]
+    })
+}
+
+// Persian (own words, no norms)
+export const EC_MATERIAL_FA: EcMaterial = {
+    version: EC_MATERIAL_VERSIONS.fa,
+    names: { R: "رافو", T: "تیسی", L: "لادو", M: "موکی", S: "سانو", V: "واپی" },
+    practiceName: "داکو",
+    words: wordsOf({
+        P: ["خوشحالی", "دوستی", "آرامش", "محبت"],
+        U: ["دعوا", "عصبانیت", "نفرت", "ناامیدی"],
+        N: ["صندلی", "پوشه", "دستگیره", "کابینت"]
+    })
+}
+
+// Hebrew (own words, no norms)
+export const EC_MATERIAL_HE: EcMaterial = {
+    version: EC_MATERIAL_VERSIONS.he,
+    names: { R: "ריגי", T: "טולו", L: "לוגה", M: "מיבו", S: "סוזה", V: "ויטי" },
+    practiceName: "דאקו",
+    words: wordsOf({
+        P: ["הנאה", "ידידות", "חיבה", "צחוק"],
+        U: ["מריבה", "כעס", "גועל", "אכזבה"],
+        N: ["שולחן", "קלסר", "מגירה", "מזלג"]
+    })
+}
+
 // the material registry's spec (src/lib/tasks/material): the German set on
 // every page without a set of its own (with the "Task language" notice), the
-// English and the four further sets on their own pages
+// English and the twelve further sets on their own pages
 export const EC_MATERIAL_SPEC: TaskMaterialSpec<EcMaterial> = defineMaterialSpec<EcMaterial>({
     taskName: "evaluative_conditioning",
     kinds: ["words", "pictures"],
@@ -151,7 +278,15 @@ export const EC_MATERIAL_SPEC: TaskMaterialSpec<EcMaterial> = defineMaterialSpec
         { language: "fr", version: EC_MATERIAL_VERSIONS.fr, material: EC_MATERIAL_FR },
         { language: "es", version: EC_MATERIAL_VERSIONS.es, material: EC_MATERIAL_ES },
         { language: "it", version: EC_MATERIAL_VERSIONS.it, material: EC_MATERIAL_IT },
-        { language: "pt", version: EC_MATERIAL_VERSIONS.pt, material: EC_MATERIAL_PT }
+        { language: "pt", version: EC_MATERIAL_VERSIONS.pt, material: EC_MATERIAL_PT },
+        { language: "el", version: EC_MATERIAL_VERSIONS.el, material: EC_MATERIAL_EL },
+        { language: "pl", version: EC_MATERIAL_VERSIONS.pl, material: EC_MATERIAL_PL },
+        { language: "tr", version: EC_MATERIAL_VERSIONS.tr, material: EC_MATERIAL_TR },
+        { language: "zh", version: EC_MATERIAL_VERSIONS.zh, material: EC_MATERIAL_ZH },
+        { language: "ja", version: EC_MATERIAL_VERSIONS.ja, material: EC_MATERIAL_JA },
+        { language: "ar", version: EC_MATERIAL_VERSIONS.ar, material: EC_MATERIAL_AR },
+        { language: "fa", version: EC_MATERIAL_VERSIONS.fa, material: EC_MATERIAL_FA },
+        { language: "he", version: EC_MATERIAL_VERSIONS.he, material: EC_MATERIAL_HE }
     ],
     fallback: "de",
     whenMissing: "fallback-badge",

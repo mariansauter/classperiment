@@ -11,10 +11,10 @@ import { getRouteLocale, LOCALE_COOKIE_NAME, matchLocale, parseAcceptLanguage, r
 
 // explicit lists: a build with en and de (production until v0.23), one with
 // two further languages, one with the pseudo locale; the default list is this
-// build's (no preview variable: the six live locales since v0.23)
+// build's (no preview variable: the eight live locales since v1.1.0)
 const EN_DE: AppLocale[] = ["en", "de"]
 const PREVIEW: AppLocale[] = ["en", "de", "fr", "es"]
-const PRODUCTION: AppLocale[] = ["en", "de", "fr", "es", "pt-BR", "it"]
+const PRODUCTION: AppLocale[] = ["en", "de", "fr", "es", "pt-BR", "it", "pl", "ja"]
 const WITH_PSEUDO: AppLocale[] = ["en", "de", "fr-XA"]
 
 test("matchLocale: exact code (any case), then base language; unknown, empty and non-strings give null; never throws", () => {
@@ -42,16 +42,19 @@ test("matchLocale: a preview locale only when the build routes it", () => {
     assert.equal(matchLocale("fr", PREVIEW), "fr")
     assert.equal(matchLocale("fr-CA", PREVIEW), "fr")
     assert.equal(matchLocale("ES-mx", PREVIEW), "es")
-    // the default list is this build's (no preview variable in the test run): since v0.23 the six live locales
+    // the default list is this build's (no preview variable in the test run): since v1.1.0 the eight live locales
     assert.deepEqual(enabledLocales(undefined), PRODUCTION)
     assert.equal(matchLocale("fr"), "fr")
     assert.equal(matchLocale("pt-BR"), "pt-BR")
     assert.equal(matchLocale("it-CH"), "it")
+    assert.equal(matchLocale("pl-PL"), "pl")
+    assert.equal(matchLocale("ja-JP"), "ja")
+    assert.equal(matchLocale("tr"), null, "a preview locale this build does not route")
     assert.equal(matchLocale("de"), "de")
     assert.equal(matchLocale("nl"), null)
 })
 
-test("a first visit without a cookie, by the browser's language (a build without the preview variable, v0.23)", () => {
+test("a first visit without a cookie, by the browser's language (a build without the preview variable, v1.1.0)", () => {
     // the root redirect and the unprefixed stubs take this answer (getRequestLocale)
     const firstVisit = (acceptLanguage: string) => resolveServerLocale({ acceptLanguage })
     assert.equal(firstVisit("fr-FR,fr;q=0.9,en-US;q=0.8,en;q=0.7"), "fr")
@@ -62,6 +65,8 @@ test("a first visit without a cookie, by the browser's language (a build without
     assert.equal(firstVisit("pt-BR,pt;q=0.9"), "pt-BR")
     assert.equal(firstVisit("pt-PT,pt;q=0.9,en;q=0.5"), "pt-BR", "Portugal: the only Portuguese row (regional sibling, alias pt)")
     assert.equal(firstVisit("pt"), "pt-BR")
+    assert.equal(firstVisit("pl-PL,pl;q=0.9,en;q=0.5"), "pl")
+    assert.equal(firstVisit("ja,en-US;q=0.9,en;q=0.8"), "ja")
     assert.equal(firstVisit("en-US,en;q=0.9"), "en")
     assert.equal(firstVisit("de-DE,de;q=0.9,en;q=0.8"), "de")
     assert.equal(firstVisit("nl-NL,nl;q=0.9"), "en", "a language the site does not have: English")
@@ -92,7 +97,8 @@ test("matchLocale: aliases and regional siblings (with a test registry entry)", 
         assert.equal(matchLocale("pt", allowed), "pt-BR", "alias")
         assert.equal(matchLocale("pt-PT", allowed), "pt-BR", "regional sibling")
         assert.equal(matchLocale("zh-Hans", allowed), "zh", "alias")
-        assert.equal(matchLocale("zh-TW", allowed), "zh", "base language")
+        assert.equal(matchLocale("zh-MY", allowed), "zh", "base language")
+        assert.equal(matchLocale("zh-TW", allowed), null, "traditional characters: never the simplified row")
         assert.equal(matchLocale("pt", EN_DE), null, "not routed")
     } finally {
         delete registry.zh

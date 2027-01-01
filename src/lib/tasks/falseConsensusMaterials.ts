@@ -1,4 +1,5 @@
 import { materialLanguage } from "../locale"
+import { toHalfWidth } from "../locale/halfWidth"
 import { defineMaterialSpec, isMaterialLanguageOf, variantOf } from "./material/resolve"
 
 // False consensus (false_consensus), shown to students as "Choosing and
@@ -135,7 +136,7 @@ export function sideKey(item: FcItemId): `side${FcItemId}` {
 // around it and a trailing percent sign are allowed, a decimal separator,
 // a sign, an exponent or any other character is refused
 export function parsePercent(raw: string): number | null {
-    const compact = raw.trim().replace(/\s*%$/, "")
+    const compact = toHalfWidth(raw).trim().replace(/\s*%$/, "")
     if (!/^\d{1,3}$/.test(compact)) return null
     const value = Number(compact)
     return value >= 0 && value <= 100 ? value : null

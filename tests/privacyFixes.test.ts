@@ -116,7 +116,7 @@ test("an activation by assistive technology is recorded as a key press, and redu
     const columns = fs.readFileSync(path.join(process.cwd(), "src/lib/codebook/summaryColumns.ts"), "utf8")
     assert.ok(!columns.includes("reducedMotion"))
     // and no dashboard card counts either any more
-    for (const code of ["de", "en", "fr", "es", "it", "pt-BR"]) {
+    for (const code of ["de", "en", "fr", "es", "it", "pt-BR", "pl", "ja"]) {
         const messages = fs.readFileSync(path.join(process.cwd(), `messages/${code}.json`), "utf8")
         for (const key of ["chbInputAssistive", "prpInputAssistive", "sncInputAssistive", "cbReducedMotion"]) assert.ok(!messages.includes(`"${key}"`), `${code} ${key}`)
     }
@@ -136,8 +136,8 @@ test("the privacy policy names the floor for published means and the end of shar
     assert.ok(fs.existsSync(path.join(process.cwd(), "src/app/api/summary/withdraw/route.ts")))
     assert.ok(read("src/app/_screens/result-page.tsx").includes("/api/summary/withdraw"))
     // the consent screen says the same in every language file
-    for (const code of ["de", "en", "fr", "es", "it", "pt-BR"]) {
+    for (const code of ["de", "en", "fr", "es", "it", "pt-BR", "pl", "ja"]) {
         const messages = JSON.parse(read(`messages/${code}.json`)) as { pages: { consent: { card: { shareDetail: string } } } }
-        assert.match(messages.pages.consent.card.shareDetail, /gelöscht|deleted|supprimé|se borra|eliminato|apagado/, code)
+        assert.match(messages.pages.consent.card.shareDetail, /gelöscht|deleted|supprimé|se borra|eliminato|apagado|usunięte|削除され/, code)
     }
 })

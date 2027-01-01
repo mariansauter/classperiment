@@ -16,7 +16,7 @@ import { computePairedStats, type PairedStats } from "../pairedStats"
 import { DEFAULT_MARKER, LINE_STYLES, MARKER_FILLS, MARKER_SHAPES, resolveMarker, resolveOverlayGroupStyles, sameMarker } from "../presenterOverlay"
 import { buildScatterSnapshot, scatterSample } from "../presenterScatter"
 import { tQuantile975 } from "./statUtils"
-import { localiseDecimal, numberTag } from "../locale"
+import { localiseDecimal, ltrNumber, numberTag } from "../locale"
 // v0.17.0: the value and field helpers live in presenterKit.ts, shared with
 // the task presenter modules (<camel>Presenter.ts), which import their types
 // from this file and their values from presenterKit.ts
@@ -917,7 +917,12 @@ function presenterDigits(amount: number, decimals: number, locale: string | unde
 // carries no sign: "0.00", never "−0.00" for a bound of -0.004 or "+0.0" for
 // a mean of 0.03 (v0.17.6 opt-in, v0.17.11 for every task). Only rendering
 // uses it; the CSV, the publication and the rankings keep their numbers
+// (ltrNumber: an invisible mark on Arabic, Persian and Hebrew pages, nothing elsewhere)
 export function formatPresenterNumber(value: number, spec: PresenterValueSpec, locale?: string) {
+    return ltrNumber(presenterNumberText(value, spec, locale), locale)
+}
+
+function presenterNumberText(value: number, spec: PresenterValueSpec, locale?: string) {
     // counts are whole numbers unless the spec asks for decimals; a class
     // mean of 1.4 errors would otherwise read "1"
     if (spec.format === "count" && typeof spec.decimals !== "number") {
@@ -969,7 +974,7 @@ export function localisePresenterNumberText(text: string, locale?: string): stri
     if (!match) return text
     const sign = match[1] === "-" || match[1] === PRESENTER_MINUS ? PRESENTER_MINUS : match[1]
     const digits = localiseDecimal(match[2], locale)
-    return `${sign}${digits}`
+    return ltrNumber(`${sign}${digits}`, locale)
 }
 
 // a value of a task's sentence (PresenterAnnotation.params) for the page:
@@ -2651,6 +2656,14 @@ const labels = {
     teRunsEs: `${LABEL_PREFIX}.teRunsEs`,
     teRunsIt: `${LABEL_PREFIX}.teRunsIt`,
     teRunsPt: `${LABEL_PREFIX}.teRunsPt`,
+    teRunsEl: `${LABEL_PREFIX}.teRunsEl`,
+    teRunsPl: `${LABEL_PREFIX}.teRunsPl`,
+    teRunsTr: `${LABEL_PREFIX}.teRunsTr`,
+    teRunsZh: `${LABEL_PREFIX}.teRunsZh`,
+    teRunsJa: `${LABEL_PREFIX}.teRunsJa`,
+    teRunsAr: `${LABEL_PREFIX}.teRunsAr`,
+    teRunsFa: `${LABEL_PREFIX}.teRunsFa`,
+    teRunsHe: `${LABEL_PREFIX}.teRunsHe`,
     teItemsTitle: `${LABEL_PREFIX}.teItemsTitle`,
     teItemDifference: `${LABEL_PREFIX}.teItemDifference`,
     teTagTrue: `${LABEL_PREFIX}.teTagTrue`,
@@ -4518,7 +4531,15 @@ const presenterDefinitions: Record<string, PresenterTaskDefinition> = {
                     fr: { id: "runsFr", label: `Runs with the French statements (${TE_MATERIALS.fr.version})`, labelKey: labels.teRunsFr, value: countValue(), compute: (runs) => ({ amount: teRunsInLanguage(runs, "fr") }), when: teLanguageRow("fr") },
                     es: { id: "runsEs", label: `Runs with the Spanish statements (${TE_MATERIALS.es.version})`, labelKey: labels.teRunsEs, value: countValue(), compute: (runs) => ({ amount: teRunsInLanguage(runs, "es") }), when: teLanguageRow("es") },
                     it: { id: "runsIt", label: `Runs with the Italian statements (${TE_MATERIALS.it.version})`, labelKey: labels.teRunsIt, value: countValue(), compute: (runs) => ({ amount: teRunsInLanguage(runs, "it") }), when: teLanguageRow("it") },
-                    pt: { id: "runsPt", label: `Runs with the Brazilian Portuguese statements (${TE_MATERIALS.pt.version})`, labelKey: labels.teRunsPt, value: countValue(), compute: (runs) => ({ amount: teRunsInLanguage(runs, "pt") }), when: teLanguageRow("pt") }
+                    pt: { id: "runsPt", label: `Runs with the Brazilian Portuguese statements (${TE_MATERIALS.pt.version})`, labelKey: labels.teRunsPt, value: countValue(), compute: (runs) => ({ amount: teRunsInLanguage(runs, "pt") }), when: teLanguageRow("pt") },
+                    el: { id: "runsEl", label: `Runs with the Greek statements (${TE_MATERIALS.el.version})`, labelKey: labels.teRunsEl, value: countValue(), compute: (runs) => ({ amount: teRunsInLanguage(runs, "el") }), when: teLanguageRow("el") },
+                    pl: { id: "runsPl", label: `Runs with the Polish statements (${TE_MATERIALS.pl.version})`, labelKey: labels.teRunsPl, value: countValue(), compute: (runs) => ({ amount: teRunsInLanguage(runs, "pl") }), when: teLanguageRow("pl") },
+                    tr: { id: "runsTr", label: `Runs with the Turkish statements (${TE_MATERIALS.tr.version})`, labelKey: labels.teRunsTr, value: countValue(), compute: (runs) => ({ amount: teRunsInLanguage(runs, "tr") }), when: teLanguageRow("tr") },
+                    zh: { id: "runsZh", label: `Runs with the Chinese statements (${TE_MATERIALS.zh.version})`, labelKey: labels.teRunsZh, value: countValue(), compute: (runs) => ({ amount: teRunsInLanguage(runs, "zh") }), when: teLanguageRow("zh") },
+                    ja: { id: "runsJa", label: `Runs with the Japanese statements (${TE_MATERIALS.ja.version})`, labelKey: labels.teRunsJa, value: countValue(), compute: (runs) => ({ amount: teRunsInLanguage(runs, "ja") }), when: teLanguageRow("ja") },
+                    ar: { id: "runsAr", label: `Runs with the Arabic statements (${TE_MATERIALS.ar.version})`, labelKey: labels.teRunsAr, value: countValue(), compute: (runs) => ({ amount: teRunsInLanguage(runs, "ar") }), when: teLanguageRow("ar") },
+                    fa: { id: "runsFa", label: `Runs with the Persian statements (${TE_MATERIALS.fa.version})`, labelKey: labels.teRunsFa, value: countValue(), compute: (runs) => ({ amount: teRunsInLanguage(runs, "fa") }), when: teLanguageRow("fa") },
+                    he: { id: "runsHe", label: `Runs with the Hebrew statements (${TE_MATERIALS.he.version})`, labelKey: labels.teRunsHe, value: countValue(), compute: (runs) => ({ amount: teRunsInLanguage(runs, "he") }), when: teLanguageRow("he") }
                 })
             ],
             warnings: [
@@ -4538,7 +4559,7 @@ const presenterDefinitions: Record<string, PresenterTaskDefinition> = {
             difference: { label: "Repeated − new", labelKey: labels.teItemDifference },
             value: truthRatingValue(),
             // v0.23: the German rows as before, then the rows of the English (Batch 11), French,
-            // Spanish, Italian and Portuguese sets ("fr:ME1"; truthEffectLogic.ts teItemValues), so a
+            // Spanish, Italian, Portuguese, Greek, Polish, Turkish, Chinese, Japanese, Arabic, Persian and Hebrew sets ("fr:ME1"; truthEffectLogic.ts teItemValues), so a
             // French rating never counts under a German sentence; a set's rows appear only
             // while a run of that set rated one of them (group), the German ones also when
             // nobody rated anything, so a German class sees its 24 rows only

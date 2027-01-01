@@ -15,7 +15,7 @@
 // order (300 ms fixation, the name with "Was this object in the picture?" and
 // "Seen" / "Not seen" on the assigned sides, at most 6 s, an answer ends the
 // item; no correctness, no categories). The names are those of the page's
-// language (German, English, French, Spanish, Italian, Brazilian Portuguese;
+// language (German, English, French, Spanish, Italian, Brazilian Portuguese, Greek, Polish, Turkish, Chinese, Japanese, Arabic, Persian, Hebrew;
 // German on a page in any other language, with the notice).
 //
 // Interruptions: during the picture a hidden page, a window without focus, a
@@ -66,7 +66,7 @@ import {
     type ScmSummary,
     type ScmTestItem
 } from "./schemaSceneLogic"
-import { SCM_EXAMPLES, SCM_MATERIAL_SPEC, objectsOfForm, scmMaterialLanguageOfVersion, scmMaterialOfLanguage, scmNameOf } from "./schemaSceneMaterials"
+import { SCM_EXAMPLES, SCM_MATERIAL_SPEC, objectsOfForm, scmMaterialLanguageOfVersion, scmMaterialOfLanguage, scmNameOf, scmNameSeparator } from "./schemaSceneMaterials"
 import { materialLangTag, resolveMaterial } from "./material/resolve"
 import { TaskNode } from "./registry"
 import { hasRepeatMarker, repeatMarkerKey, setRepeatMarker } from "./repeatMarker"
@@ -915,12 +915,12 @@ const BothPictures = ({ ownForm, large, language }: { ownForm: ScmForm | null; l
                     </div>
                     <figcaption className={cn("space-y-1", large ? "text-[clamp(0.9rem,1.6vmin,1.25rem)]" : "text-sm")}>
                         <span className="font-semibold">{pictureForm === "A" ? <span>Picture A</span> : <span>Picture B</span>}</span>
-                        {ownForm === pictureForm && <span className="ml-2 rounded-full border border-border/80 px-2 py-0.5 text-xs font-semibold" data-scm-own-picture="">your picture</span>}
+                        {ownForm === pictureForm && <span className="ml-2 rounded-full border border-border/80 px-2 py-0.5 text-xs font-semibold rtl:ml-0 rtl:mr-2" data-scm-own-picture="">your picture</span>}
                         <div className="text-foreground/85">
-                            <span>Office-typical: </span><span lang={materialLangTag(language)}>{objects.filter((object) => object.category === "typical").map(scmNameOf).join(", ")}</span>
+                            <span>Office-typical: </span><span lang={materialLangTag(language)}>{objects.filter((object) => object.category === "typical").map(scmNameOf).join(scmNameSeparator(language))}</span>
                         </div>
                         <div className="text-foreground/85">
-                            <span>Unusual: </span><span lang={materialLangTag(language)}>{objects.filter((object) => object.category === "unusual").map(scmNameOf).join(", ")}</span>
+                            <span>Unusual: </span><span lang={materialLangTag(language)}>{objects.filter((object) => object.category === "unusual").map(scmNameOf).join(scmNameSeparator(language))}</span>
                         </div>
                     </figcaption>
                 </figure>

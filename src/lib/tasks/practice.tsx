@@ -146,7 +146,7 @@ export const PracticeFeedback = ({ outcome, reminder }: { outcome: PracticeFeedb
 
     return (
         <div aria-hidden="true" className="flex max-w-md flex-col items-center gap-3 text-center">
-            <div className={cn("flex items-center gap-2 text-3xl font-bold", isCorrect ? "text-success" : "text-destructive")}>
+            <div className={cn("flex items-center gap-2 text-3xl font-bold rtl:flex-row-reverse", isCorrect ? "text-success" : "text-destructive")}>
                 <Icon className="h-8 w-8 shrink-0" strokeWidth={3} />
                 <PracticeFeedbackWord outcome={outcome} />
             </div>

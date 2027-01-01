@@ -13,7 +13,7 @@
 // on the screen never answers (pointer down after the onset only).
 //
 // The run: "Start practice", four practice questions Zavi / Meko (Zavi
-// higher, twice on each side, not scored), "Start learning", learning
+// higher, twice on each side, not scored; Mupe for Meko on Japanese pages), "Start learning", learning
 // blocks of 20 (400 ms fixation, the pair for at most 4,000 ms, 800 ms of
 // feedback with the higher name highlighted on its card, 300 ms blank;
 // "Learning block x of at most 4 · Comparison n of 20"), a neutral 3-s note
@@ -85,7 +85,7 @@ import {
     type TiTrialRecord,
     type TiVoidReason
 } from "./transitiveInferenceLogic"
-import { TI_PRACTICE, tiMaterialVersion } from "./transitiveInferenceMaterials"
+import { tiMaterialVersion, tiPracticeFor } from "./transitiveInferenceMaterials"
 import { useKeyPressGuard } from "./useKeyPressGuard"
 import { numberTag } from "../locale"
 import { keyToken } from "@/lib/keys"
@@ -111,20 +111,23 @@ const InstructionsComp = () => (
 )
 
 // a static example of one comparison: the practice pair on its two cards
-const PreviewComp = () => (
+const PreviewComp = () => {
+    const practice = tiPracticeFor(useLocale())
+    return (
     <div className="flex w-full max-w-sm flex-col items-center gap-2" aria-hidden="true">
         <div className="grid grid-cols-2 gap-2">
             <div className="flex flex-col items-center gap-1">
-                <div className={CARD_CLASS}><span className="font-semibold" style={NAME_STYLE}>{TI_PRACTICE.higher}</span></div>
+                <div className={CARD_CLASS}><span className="font-semibold" style={NAME_STYLE}>{practice.higher}</span></div>
                 <kbd className="font-mono text-xs font-bold text-muted-foreground">F</kbd>
             </div>
             <div className="flex flex-col items-center gap-1">
-                <div className={CARD_CLASS}><span className="font-semibold" style={NAME_STYLE}>{TI_PRACTICE.lower}</span></div>
+                <div className={CARD_CLASS}><span className="font-semibold" style={NAME_STYLE}>{practice.lower}</span></div>
                 <kbd className="font-mono text-xs font-bold text-muted-foreground">J</kbd>
             </div>
         </div>
     </div>
-)
+    )
+}
 
 // --- the run's ranking, kept for the tab -------------------------------------------------
 
@@ -650,7 +653,7 @@ const RunnerComp = ({ runContext, onComplete }: {
         : trial.stage === "practice" ? practiceOrder[trial.index]
             : trial.stage === "learning" ? learningBlocks[trial.block - 1]?.[trial.index]
                 : (trial.block === 1 ? testHalves.half1 : testHalves.half2)[trial.index]
-    const names = item ? namesOfPair(run.order, item.pair) : null
+    const names = item ? namesOfPair(run.order, item.pair, tiPracticeFor(locale)) : null
     const cards = item && names ? cardsOf(names, item.higherSide) : null
     const showCards = onTrial && (trial.step === "pair" || trial.step === "feedback")
     const feedback = onTrial && trial.step === "feedback"

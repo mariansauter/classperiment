@@ -31,6 +31,7 @@
 // the English material (ec-word-en-v1) joins as a language of its own; a
 // stored run of an English page with the German material (before Batch 11)
 // stays a German-material run by its recorded version.
+// December 2026: the Greek, Polish, Turkish, Chinese and Japanese material joins in the same way, January 2027: Arabic, Persian and Hebrew.
 import type { PresenterAnnotation, PresenterRuns, PresenterTaskDefinition, PresenterValueSpec } from "./instructorPresenter"
 import { computeMedianOf, countValue, field, getNumericValue, isFiniteNumber, LABEL_PREFIX, msValue, numberValue, scalePointsValue } from "./presenterKit"
 import { ecAttributionCounts, ecWordValues, hasEcContrast, hasEcSixNames, type EcAttributionOutcome } from "./evaluativeConditioningLogic"
@@ -95,6 +96,14 @@ const labels = {
     runsEs: `${LABEL_PREFIX}.ecRunsEs`,
     runsIt: `${LABEL_PREFIX}.ecRunsIt`,
     runsPt: `${LABEL_PREFIX}.ecRunsPt`,
+    runsEl: `${LABEL_PREFIX}.ecRunsEl`,
+    runsPl: `${LABEL_PREFIX}.ecRunsPl`,
+    runsTr: `${LABEL_PREFIX}.ecRunsTr`,
+    runsZh: `${LABEL_PREFIX}.ecRunsZh`,
+    runsJa: `${LABEL_PREFIX}.ecRunsJa`,
+    runsAr: `${LABEL_PREFIX}.ecRunsAr`,
+    runsFa: `${LABEL_PREFIX}.ecRunsFa`,
+    runsHe: `${LABEL_PREFIX}.ecRunsHe`,
     timingOff: `${LABEL_PREFIX}.ecTimingOff`,
     timingMax: `${LABEL_PREFIX}.ecTimingMax`,
     wordsTitle: `${LABEL_PREFIX}.ecWordsTitle`,
@@ -309,7 +318,15 @@ export const evaluativeConditioningPresenter: PresenterTaskDefinition = {
                 fr: { id: "runsFr", label: "Runs with the French material (ec-word-fr-v1)", labelKey: labels.runsFr, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "fr") }), when: languageRow("fr") },
                 es: { id: "runsEs", label: "Runs with the Spanish material (ec-word-es-v1)", labelKey: labels.runsEs, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "es") }), when: languageRow("es") },
                 it: { id: "runsIt", label: "Runs with the Italian material (ec-word-it-v1)", labelKey: labels.runsIt, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "it") }), when: languageRow("it") },
-                pt: { id: "runsPt", label: "Runs with the Brazilian Portuguese material (ec-word-pt-BR-v1)", labelKey: labels.runsPt, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "pt") }), when: languageRow("pt") }
+                pt: { id: "runsPt", label: "Runs with the Brazilian Portuguese material (ec-word-pt-BR-v1)", labelKey: labels.runsPt, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "pt") }), when: languageRow("pt") },
+                el: { id: "runsEl", label: "Runs with the Greek material (ec-word-el-v1)", labelKey: labels.runsEl, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "el") }), when: languageRow("el") },
+                pl: { id: "runsPl", label: "Runs with the Polish material (ec-word-pl-v1)", labelKey: labels.runsPl, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "pl") }), when: languageRow("pl") },
+                tr: { id: "runsTr", label: "Runs with the Turkish material (ec-word-tr-v1)", labelKey: labels.runsTr, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "tr") }), when: languageRow("tr") },
+                zh: { id: "runsZh", label: "Runs with the Chinese material (ec-word-zh-v1)", labelKey: labels.runsZh, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "zh") }), when: languageRow("zh") },
+                ja: { id: "runsJa", label: "Runs with the Japanese material (ec-word-ja-v1)", labelKey: labels.runsJa, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "ja") }), when: languageRow("ja") },
+                ar: { id: "runsAr", label: "Runs with the Arabic material (ec-word-ar-v1)", labelKey: labels.runsAr, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "ar") }), when: languageRow("ar") },
+                fa: { id: "runsFa", label: "Runs with the Persian material (ec-word-fa-v1)", labelKey: labels.runsFa, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "fa") }), when: languageRow("fa") },
+                he: { id: "runsHe", label: "Runs with the Hebrew material (ec-word-he-v1)", labelKey: labels.runsHe, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "he") }), when: languageRow("he") }
             }),
             { id: "timingOff", label: "Pairing phases more than 50 ms off their plan (sum over the runs)", labelKey: labels.timingOff, value: countValue(), compute: (runs) => ({ amount: sumOf(firstRuns(runs), "pairingOffCount") }) },
             { id: "timingMax", label: "Largest deviation of a pairing phase from its plan, median of the persons", labelKey: labels.timingMax, value: msValue({ decimals: 0 }), compute: medianMaxDeviation }

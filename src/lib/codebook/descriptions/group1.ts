@@ -409,8 +409,8 @@ const AFFECTIVE_PRIMING: TaskColumnDescriptions = {
             de: "Die Tastenbelegung des Durchlaufs: \"positiveLeft\" (F oder der linke Knopf für positiv, J oder der rechte für negativ) oder \"positiveRight\" (umgekehrt). Leer, wenn nicht aufgezeichnet."
         },
         materialVersion: {
-            en: "The word set used, by material language: \"de-1\", \"en-1\", \"fr-1\", \"es-1\", \"it-1\" or \"pt-BR-1\" (\"de-1\" when not recorded).",
-            de: "Das verwendete Wortmaterial nach Materialsprache: \"de-1\", \"en-1\", \"fr-1\", \"es-1\", \"it-1\" oder \"pt-BR-1\" (\"de-1\", wenn nicht aufgezeichnet)."
+            en: "The word set used, by material language: \"de-1\", \"en-1\", \"fr-1\", \"es-1\", \"it-1\", \"pt-BR-1\", \"el-1\", \"pl-1\", \"tr-1\", \"zh-1\", \"ja-1\", \"ar-1\", \"fa-1\" or \"he-1\" (\"de-1\" when not recorded).",
+            de: "Das verwendete Wortmaterial nach Materialsprache: \"de-1\", \"en-1\", \"fr-1\", \"es-1\", \"it-1\", \"pt-BR-1\", \"el-1\", \"pl-1\", \"tr-1\", \"zh-1\", \"ja-1\", \"ar-1\", \"fa-1\" oder \"he-1\" (\"de-1\", wenn nicht aufgezeichnet)."
         },
         uiLanguage: {
             en: "The page language of the run, as a language code such as \"en\" or \"de\". Empty when not recorded.",
@@ -449,8 +449,8 @@ const EC_LOG = {
     de: "Ein Code je Element in der gezeigten Reihenfolge, durch \"|\" getrennt: das Element, die Antwort, \"r\", wenn das Element nach einer Unterbrechung erneut gezeigt wurde, und nach einer Antwort \"@\" mit der Zeit ab Erscheinen des Elements in ganzen Millisekunden. Die Antwort ist die Bewertung mit Vorzeichen (+1, 0, -2), \"t\" für keine Antwort in der Zeit oder \"x\" für ein Element, das durch eine zweite Unterbrechung ungültig wurde."
 }
 const EC_NAMES = {
-    en: "R Ranu, T Tovi, L Lefa, M Meko, S Suna, V Vepi (in the Spanish set L Lepa and M Mebo)",
-    de: "R Ranu, T Tovi, L Lefa, M Meko, S Suna, V Vepi (im spanischen Material L Lepa und M Mebo)"
+    en: "R Ranu, T Tovi, L Lefa, M Meko, S Suna, V Vepi (in the Spanish set L Lepa and M Mebo, in the Polish set R Rilu and M Mebo, in the Turkish set M Mepo and S Suta, in the Japanese set M Mupe and S Semu; in the Arabic set R رالو (Ralu), T تيشا (Tisha), L لوغي (Lughi), M موكي (Muki), S سوتا (Suta) and V فيزو (Vizo), in the Persian set R رافو (Rafu), T تیسی (Tisi), L لادو (Ladu), M موکی (Muki), S سانو (Sanu) and V واپی (Vapi), in the Hebrew set R ריגי (Rigi), T טולו (Tolu), L לוגה (Luga), M מיבו (Mibo), S סוזה (Suza) and V ויטי (Viti))",
+    de: "R Ranu, T Tovi, L Lefa, M Meko, S Suna, V Vepi (im spanischen Material L Lepa und M Mebo, im polnischen R Rilu und M Mebo, im türkischen M Mepo und S Suta, im japanischen M Mupe und S Semu; im arabischen R رالو (Ralu), T تيشا (Tisha), L لوغي (Lughi), M موكي (Muki), S سوتا (Suta) und V فيزو (Vizo), im persischen R رافو (Rafu), T تیسی (Tisi), L لادو (Ladu), M موکی (Muki), S سانو (Sanu) und V واپی (Vapi), im hebräischen R ריגי (Rigi), T טולו (Tolu), L לוגה (Luga), M מיבו (Mibo), S סוזה (Suza) und V ויטי (Viti))"
 }
 const EC_FOUR_NAMES = {
     en: "both names paired with pleasant and both paired with unpleasant words have a valid rating before and after the pairings",
@@ -501,20 +501,20 @@ const EVALUATIVE_CONDITIONING: TaskColumnDescriptions = {
     },
     columns: {
         materialVersion: {
-            en: "The names and words used, by material language: \"ec-word-de-v1\", \"ec-word-en-v1\", \"ec-word-fr-v1\", \"ec-word-es-v1\", \"ec-word-it-v1\" or \"ec-word-pt-BR-v1\" (\"ec-word-de-v1\" when not recorded).",
-            de: "Die verwendeten Namen und Wörter nach Materialsprache: \"ec-word-de-v1\", \"ec-word-en-v1\", \"ec-word-fr-v1\", \"ec-word-es-v1\", \"ec-word-it-v1\" oder \"ec-word-pt-BR-v1\" (\"ec-word-de-v1\", wenn nicht aufgezeichnet)."
+            en: "The names and words used, by material language: \"ec-word-de-v1\", \"ec-word-en-v1\", \"ec-word-fr-v1\", \"ec-word-es-v1\", \"ec-word-it-v1\", \"ec-word-pt-BR-v1\", \"ec-word-el-v1\", \"ec-word-pl-v1\", \"ec-word-tr-v1\", \"ec-word-zh-v1\", \"ec-word-ja-v1\", \"ec-word-ar-v1\", \"ec-word-fa-v1\" or \"ec-word-he-v1\" (\"ec-word-de-v1\" when not recorded).",
+            de: "Die verwendeten Namen und Wörter nach Materialsprache: \"ec-word-de-v1\", \"ec-word-en-v1\", \"ec-word-fr-v1\", \"ec-word-es-v1\", \"ec-word-it-v1\", \"ec-word-pt-BR-v1\", \"ec-word-el-v1\", \"ec-word-pl-v1\", \"ec-word-tr-v1\", \"ec-word-zh-v1\", \"ec-word-ja-v1\", \"ec-word-ar-v1\", \"ec-word-fa-v1\" oder \"ec-word-he-v1\" (\"ec-word-de-v1\", wenn nicht aufgezeichnet)."
         },
         valenceOrder: {
             en: "The word group of the three name pairs of namePairs, in their order: one of \"PUN\", \"PNU\", \"UPN\", \"UNP\", \"NPU\", \"NUP\" (P pleasant, U unpleasant, N neutral). Empty without a valid assignment.",
             de: "Die Wortgruppe der drei Namenspaare aus namePairs, in ihrer Reihenfolge: eines von \"PUN\", \"PNU\", \"UPN\", \"UNP\", \"NPU\", \"NUP\" (P angenehm, U unangenehm, N neutral). Leer ohne gültige Zuordnung."
         },
         namePairs: {
-            en: `The six names split into three pairs, by their initials (${EC_NAMES.en}), the pairs separated by \"-\": one of 15 values such as \"RT-LM-SV\"; the first pair holds Ranu. With valenceOrder it gives the assignment: the first pair gets the first letter of valenceOrder, and so on. Empty without a valid assignment.`,
-            de: `Die sechs Namen in drei Paaren, nach ihren Anfangsbuchstaben (${EC_NAMES.de}), die Paare durch \"-\" getrennt: einer von 15 Werten wie \"RT-LM-SV\"; das erste Paar enthält Ranu. Zusammen mit valenceOrder ergibt sich die Zuordnung: Das erste Paar bekommt den ersten Buchstaben von valenceOrder und so weiter. Leer ohne gültige Zuordnung.`
+            en: `The six names split into three pairs, by their initials (${EC_NAMES.en}), the pairs separated by \"-\": one of 15 values such as \"RT-LM-SV\"; the first pair holds R. With valenceOrder it gives the assignment: the first pair gets the first letter of valenceOrder, and so on. Empty without a valid assignment.`,
+            de: `Die sechs Namen in drei Paaren, nach ihren Anfangsbuchstaben (${EC_NAMES.de}), die Paare durch \"-\" getrennt: einer von 15 Werten wie \"RT-LM-SV\"; das erste Paar enthält R. Zusammen mit valenceOrder ergibt sich die Zuordnung: Das erste Paar bekommt den ersten Buchstaben von valenceOrder und so weiter. Leer ohne gültige Zuordnung.`
         },
         ecKey: {
-            en: "The assignment in readable form: each name of the run's material with its word group, in the order Ranu, Tovi, Lefa, Meko, Suna, Vepi, separated by commas, such as \"Ranu:P,Tovi:P,Lefa:U,Meko:U,Suna:N,Vepi:N\". Empty without a valid assignment.",
-            de: "Die Zuordnung lesbar: jeder Name aus dem Material des Durchlaufs mit seiner Wortgruppe, in der Reihenfolge Ranu, Tovi, Lefa, Meko, Suna, Vepi, durch Kommas getrennt, etwa \"Ranu:P,Tovi:P,Lefa:U,Meko:U,Suna:N,Vepi:N\". Leer ohne gültige Zuordnung."
+            en: "The assignment in readable form: each name of the run's material with its word group, in the order R, T, L, M, S, V, separated by commas, such as \"Ranu:P,Tovi:P,Lefa:U,Meko:U,Suna:N,Vepi:N\". Empty without a valid assignment.",
+            de: "Die Zuordnung lesbar: jeder Name aus dem Material des Durchlaufs mit seiner Wortgruppe, in der Reihenfolge R, T, L, M, S, V, durch Kommas getrennt, etwa \"Ranu:P,Tovi:P,Lefa:U,Meko:U,Suna:N,Vepi:N\". Leer ohne gültige Zuordnung."
         },
         uiLanguage: {
             en: "The page language of the run, as a language code such as \"en\" or \"de\". Empty when not recorded.",
@@ -623,8 +623,8 @@ const EVALUATIVE_CONDITIONING: TaskColumnDescriptions = {
             unit: "count"
         },
         practiceRating: {
-            en: "The practice rating of the made-up name Daku (-3 to +3, no time limit). Not used in any other value. Empty when it was not given.",
-            de: "Die Übungsbewertung des erfundenen Namens Daku (-3 bis +3, ohne Zeitgrenze). Geht in keinen anderen Wert ein. Leer, wenn sie nicht abgegeben wurde."
+            en: "The practice rating of the made-up name Daku (in the Chinese set Dako, in the Japanese set Dimo, in the Arabic set داكو (Daku), in the Persian set داکو (Daku), in the Hebrew set דאקו (Daku); -3 to +3, no time limit). Not used in any other value. Empty when it was not given.",
+            de: "Die Übungsbewertung des erfundenen Namens Daku (im chinesischen Material Dako, im japanischen Material Dimo, im arabischen Material داكو (Daku), im persischen Material داکو (Daku), im hebräischen Material דאקו (Daku); -3 bis +3, ohne Zeitgrenze). Geht in keinen anderen Wert ein. Leer, wenn sie nicht abgegeben wurde."
         },
         preLog: {
             en: `The name ratings before the pairings. ${EC_LOG.en} The items are the names' initials: ${EC_NAMES.en}. Example: \"R+1@812\" is Ranu rated +1 after 812 ms, \"Tt\" is Tovi without an answer in time. Empty when no rating of this part was recorded.`,
@@ -1095,8 +1095,8 @@ const IAT_FLOWERS_INSECTS: TaskColumnDescriptions = {
             unit: "count"
         },
         materialSet: {
-            en: "The word set used, by material language: \"de-1\", \"en-1\", \"fr-1\", \"es-1\", \"it-1\" or \"pt-BR-1\" (\"de-1\" when not recorded).",
-            de: "Das verwendete Wortmaterial nach Materialsprache: \"de-1\", \"en-1\", \"fr-1\", \"es-1\", \"it-1\" oder \"pt-BR-1\" (\"de-1\", wenn nicht aufgezeichnet)."
+            en: "The word set used, by material language: \"de-1\", \"en-1\", \"fr-1\", \"es-1\", \"it-1\", \"pt-BR-1\", \"el-1\", \"pl-1\", \"tr-1\", \"zh-1\", \"ja-1\", \"ar-1\", \"fa-1\" or \"he-1\" (\"de-1\" when not recorded).",
+            de: "Das verwendete Wortmaterial nach Materialsprache: \"de-1\", \"en-1\", \"fr-1\", \"es-1\", \"it-1\", \"pt-BR-1\", \"el-1\", \"pl-1\", \"tr-1\", \"zh-1\", \"ja-1\", \"ar-1\", \"fa-1\" oder \"he-1\" (\"de-1\", wenn nicht aufgezeichnet)."
         },
         uiLanguage: {
             en: "The page language of the run, as a language code such as \"en\" or \"de\". Empty when not recorded.",

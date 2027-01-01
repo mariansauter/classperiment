@@ -285,7 +285,7 @@ export function ProjectorView({
     // the side panel beside the main figure: in a shorter top row it starts at
     // the top and keeps its size, so its title stays in view; v0.17.11: the
     // table fits the panel (ProjectorFitBox) instead of being cut
-    const sidePanelClass = twoRows ? "flex min-h-0 flex-col justify-start overflow-hidden pr-[1vmin] [&>*]:shrink-0" : "flex min-h-0 flex-col justify-center overflow-hidden pr-[1vmin]"
+    const sidePanelClass = twoRows ? "flex min-h-0 flex-col justify-start overflow-hidden pe-[1vmin] [&>*]:shrink-0" : "flex min-h-0 flex-col justify-center overflow-hidden pe-[1vmin]"
 
     if (typeof document === "undefined") return null
 
@@ -302,7 +302,7 @@ export function ProjectorView({
             {/* join view: the corner is free there, and in the flow the badge
                 would end up under the QR code where that view overflows (4:3) */}
             {isTest && !revealedPresenter && (
-                <div className={`pointer-events-none absolute right-[2vw] top-[2vh] z-10 ${TEST_BADGE_LOOK}`}>
+                <div className={`pointer-events-none absolute end-[2vw] top-[2vh] z-10 ${TEST_BADGE_LOOK}`}>
                     {t("rehearsal.testBadge")}
                 </div>
             )}
@@ -330,7 +330,7 @@ export function ProjectorView({
                         scrolls inside with a scrollbar that stays visible; a click
                         there never leaves the projector */}
                     <div
-                        className="mt-[2vh] min-h-0 flex-1 cursor-auto overflow-y-auto rounded-[2rem] bg-white p-[2vmin] text-left text-slate-900 shadow-2xl [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-400 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar]:w-3"
+                        className="mt-[2vh] min-h-0 flex-1 cursor-auto overflow-y-auto rounded-[2rem] bg-white p-[2vmin] text-left rtl:text-right text-slate-900 shadow-2xl [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-400 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar]:w-3"
                         onClick={(event) => event.stopPropagation()}
                         data-projector-task-panel-scroll=""
                     >
@@ -448,19 +448,19 @@ export function ProjectorView({
                             cards as a row of numbers, so the projector shows what
                             the dashboard shows */}
                         {!revealedPresenter.plot && !heroStrip && distributionRows.length > 0 && (
-                            <div className="flex max-h-[48vh] min-h-0 w-full max-w-[min(1000px,92vw)] flex-1 flex-col rounded-[2rem] bg-white p-[2vmin] text-left text-slate-900 shadow-2xl">
+                            <div className="flex max-h-[48vh] min-h-0 w-full max-w-[min(1000px,92vw)] flex-1 flex-col rounded-[2rem] bg-white p-[2vmin] text-left rtl:text-right text-slate-900 shadow-2xl">
                                 <div className="text-[clamp(0.9rem,1.8vmin,1.3rem)] font-semibold text-slate-600">{distributionLabel}</div>
                                 <div
                                     className="mt-[1vmin] grid min-h-0 flex-1 gap-x-[1.5vmin] gap-y-[0.4vmin]"
                                     style={{ gridTemplateRows: `repeat(${distributionRows.length}, minmax(0, 1fr))`, fontSize: `clamp(0.8rem, min(2.6vmin, ${40 / distributionRows.length}vh), 2.2rem)` }}
                                 >
                                     {distributionRows.map((row, index) => (
-                                        <div key={index} className="grid min-h-0 grid-cols-[minmax(0,8em)_minmax(0,1fr)_2.5em] items-center gap-[1.5vmin] leading-none">
+                                        <div key={index} className="keep-ltr grid min-h-0 grid-cols-[minmax(0,8em)_minmax(0,1fr)_2.5em] items-center gap-[1.5vmin] leading-none">
                                             <span className="truncate font-mono text-slate-600">{row.label}</span>
                                             <div className="h-[0.7em] overflow-hidden rounded-full bg-slate-200">
                                                 <div className="h-full rounded-full bg-indigo-600" style={{ width: `${Math.max(row.proportion * 100, 2)}%` }} />
                                             </div>
-                                            <span className="text-right font-semibold tabular-nums">{row.count}</span>
+                                            <span className="text-end font-semibold tabular-nums">{row.count}</span>
                                         </div>
                                     ))}
                                 </div>
@@ -480,7 +480,7 @@ export function ProjectorView({
                             in the empty state too, as on the dashboard (the empty
                             text of Two choices names the table) */}
                         {!revealedPresenter.plot && revealedPresenter.emptyKey && !revealedPresenter.hero.metric && revealedPresenter.levelCounts?.projectorWhenEmpty && (
-                            <div className="w-full max-w-[min(760px,88vw)] shrink-0 rounded-[2rem] bg-white p-[2vmin] text-left shadow-2xl" data-projector-empty-level-counts="">
+                            <div className="w-full max-w-[min(760px,88vw)] shrink-0 rounded-[2rem] bg-white p-[2vmin] text-left rtl:text-right shadow-2xl" data-projector-empty-level-counts="">
                                 <LevelCountsTable counts={revealedPresenter.levelCounts} variant="projector" />
                             </div>
                         )}
@@ -491,11 +491,11 @@ export function ProjectorView({
                             // text: fully visible on short beamer screens, no inner scroll
                             <div className={besideWide
                                 // v0.21.0: the companion beside the main figure on a wide projector
-                                ? "flex max-h-[72vh] min-h-0 w-full max-w-[min(1800px,94vw)] flex-1 flex-col rounded-[2rem] bg-white p-[1.5vmin] text-left shadow-2xl"
+                                ? "flex max-h-[72vh] min-h-0 w-full max-w-[min(1800px,94vw)] flex-1 flex-col rounded-[2rem] bg-white p-[1.5vmin] text-left rtl:text-right shadow-2xl"
                                 : twoRows
                                 // v0.17.0: two rows (the strip or the companion) get more of the screen
-                                ? "flex max-h-[72vh] min-h-0 w-full max-w-[min(1200px,92vw)] flex-1 flex-col rounded-[2rem] bg-white p-[1.5vmin] text-left shadow-2xl"
-                                : "flex max-h-[60vh] min-h-0 w-full max-w-[min(1200px,92vw)] flex-1 flex-col rounded-[2rem] bg-white p-[1.5vmin] text-left shadow-2xl"}
+                                ? "flex max-h-[72vh] min-h-0 w-full max-w-[min(1200px,92vw)] flex-1 flex-col rounded-[2rem] bg-white p-[1.5vmin] text-left rtl:text-right shadow-2xl"
+                                : "flex max-h-[60vh] min-h-0 w-full max-w-[min(1200px,92vw)] flex-1 flex-col rounded-[2rem] bg-white p-[1.5vmin] text-left rtl:text-right shadow-2xl"}
                             >
                                 <ProjectorFigureRows strip={heroStrip} companion={companion} companionLayout={companionLayout} companionNarrow={companionNarrow} companionAlone={companionAlone} onCompanionAlone={markCompanionAlone} sideTable={mainSideTable} showIndividuals={showIndividuals}>
                                     {revealedPresenter.levelCounts ? (
@@ -535,7 +535,7 @@ export function ProjectorView({
                             </div>
                         ) : heroStrip ? (
                             // v0.17.0: the strip as the figure of a presenter without a plot
-                            <div className="flex max-h-[44vh] min-h-0 w-full max-w-[min(1200px,92vw)] flex-1 flex-col rounded-[2rem] bg-white p-[1.5vmin] text-left text-slate-900 shadow-2xl" data-projector-hero-strip="">
+                            <div className="flex max-h-[44vh] min-h-0 w-full max-w-[min(1200px,92vw)] flex-1 flex-col rounded-[2rem] bg-white p-[1.5vmin] text-left rtl:text-right text-slate-900 shadow-2xl" data-projector-hero-strip="">
                                 {heroStrip}
                             </div>
                         ) : distributionLabel && distributionLabel !== translateMaybe(translate, revealedPresenter.hero.labelKey, revealedPresenter.hero.label) ? (
@@ -1169,7 +1169,7 @@ function ProjectorSubgroups({ presenter, subgroups, taskName, title, participant
                     </div>
                 )}
                 {anyValue && (
-                    <div className="flex max-h-[52vh] min-h-0 w-full max-w-[min(1800px,94vw)] flex-1 flex-col rounded-[2rem] bg-white p-[1.5vmin] text-left text-slate-900 shadow-2xl">
+                    <div className="flex max-h-[52vh] min-h-0 w-full max-w-[min(1800px,94vw)] flex-1 flex-col rounded-[2rem] bg-white p-[1.5vmin] text-left rtl:text-right text-slate-900 shadow-2xl">
                         {companion ? (
                             <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] gap-[2vmin]">
                                 <div className="flex min-h-0 flex-col" data-projector-subgroup-plot="">
@@ -1246,7 +1246,7 @@ function ProjectorSubgroupSetCell({ set }: { set: PresenterSubgroupSet }) {
     const locale = useLocale()
     const view = useSubgroupSetView(set)
     return (
-        <div className="flex min-h-0 flex-col rounded-[1.5rem] bg-white/[0.06] px-[1.5vmin] py-[1vmin] text-left" data-projector-subgroup-set={set.id}>
+        <div className="flex min-h-0 flex-col rounded-[1.5rem] bg-white/[0.06] px-[1.5vmin] py-[1vmin] text-left rtl:text-right" data-projector-subgroup-set={set.id}>
             <div className="line-clamp-2 shrink-0 text-[clamp(0.85rem,1.9vmin,1.4rem)] font-semibold leading-snug text-white">{view.title}</div>
             {/* v0.17.1 (entry 21): the set's own line under the title (both options of the item), only where the set has one */}
             {set.descriptionKey && (
@@ -1305,7 +1305,7 @@ function ProjectorDeviceSubgroupSet({ set }: { set: PresenterSubgroupSet }) {
     const tDevices = useTranslations("pages.instructorSession.devices")
     const view = useSubgroupSetView(set, DEVICE_MIN_PER_GROUP)
     return (
-        <div className="flex min-h-0 flex-col justify-center rounded-[1.25rem] bg-white/[0.06] px-[1.5vmin] py-[0.8vmin] text-left" data-projector-subgroup-set={set.id}>
+        <div className="flex min-h-0 flex-col justify-center rounded-[1.25rem] bg-white/[0.06] px-[1.5vmin] py-[0.8vmin] text-left rtl:text-right" data-projector-subgroup-set={set.id}>
             <div className="line-clamp-2 text-[clamp(0.75rem,1.6vmin,1.15rem)] font-medium leading-snug text-indigo-100/85">{view.title}</div>
             {/* v0.17.1 (entry 21): the set's own line (both options of the item), only where the set has one */}
             {set.descriptionKey && (
@@ -1445,7 +1445,7 @@ function ProjectorDeviceResults({ device, group, delayFormatter, extents, showIn
         return (
             <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-[1.5vmin] py-[1vmin]">
                 <ProjectorSubgroupNumbers subgroups={presenter.subgroups} minCount={DEVICE_MIN_PER_GROUP} compact />
-                <div className="flex max-h-[42vh] min-h-0 w-full flex-1 flex-col rounded-[2rem] bg-white p-[1.5vmin] text-left text-slate-900 shadow-2xl">
+                <div className="flex max-h-[42vh] min-h-0 w-full flex-1 flex-col rounded-[2rem] bg-white p-[1.5vmin] text-left rtl:text-right text-slate-900 shadow-2xl">
                     <SubgroupDotPlot subgroups={presenter.subgroups} fill minCount={DEVICE_MIN_PER_GROUP} />
                 </div>
             </div>
@@ -1540,7 +1540,7 @@ function ProjectorDeviceMainPlot({ presenter, plot, sharedExtent, showIndividual
     if (column?.tooFew) return lines
     return (
         <>
-            <div className="flex max-h-[42vh] min-h-0 w-full flex-1 flex-col rounded-[2rem] bg-white p-[1.5vmin] text-left shadow-2xl">
+            <div className="flex max-h-[42vh] min-h-0 w-full flex-1 flex-col rounded-[2rem] bg-white p-[1.5vmin] text-left rtl:text-right shadow-2xl">
                 <ConditionsPlot plot={column?.plot ?? plot} fill sharedExtent={sharedExtent} showIndividuals={showIndividuals} fittedLine={getPresenterDefinition(presenter.copyKey)?.plot?.fittedLine ?? null} />
             </div>
             {lines}
@@ -1561,7 +1561,7 @@ function ProjectorDeviceOutcome({ groups, outcome, sharedExtent }: { groups: Gro
     // that text and keeps the figure of the version(s) with answers
     const ownEmpty = Boolean(outcome.emptyKey) && difference.estimate === null
     const figure = (
-        <div className="flex min-h-[26vh] w-full flex-1 flex-col rounded-[2rem] bg-white p-[1.5vmin] text-left shadow-2xl">
+        <div className="flex min-h-[26vh] w-full flex-1 flex-col rounded-[2rem] bg-white p-[1.5vmin] text-left rtl:text-right shadow-2xl">
             {outcome.statistic === "median" ? <GroupDotPlot outcome={outcome} levels={groups.groups} wholeTickLabels fill domain={sharedExtent} /> : <ConditionsPlot plot={outcome.plot} fill sharedExtent={sharedExtent} />}
         </div>
     )
@@ -1636,14 +1636,14 @@ function ProjectorOutcome({ groups, outcome, compact, side, floor = null }: { gr
     // v0.21.0: with the floor the lines keep the text floor and the figure its height
     const line = (roomSize: string) => (floor ? { fontSize: projectorGroupTextSize(roomSize) } : undefined)
     const figure = (
-        <div className="flex max-h-[55vh] min-h-0 w-full max-w-[min(1200px,92vw)] flex-1 flex-col rounded-[2rem] bg-white p-[1.5vmin] text-left shadow-2xl" style={floor ? { minHeight: floor } : undefined} data-projector-figure-floor={floor ?? undefined}>
+        <div className="flex max-h-[55vh] min-h-0 w-full max-w-[min(1200px,92vw)] flex-1 flex-col rounded-[2rem] bg-white p-[1.5vmin] text-left rtl:text-right shadow-2xl" style={floor ? { minHeight: floor } : undefined} data-projector-figure-floor={floor ?? undefined}>
             {side ? (
                 // v0.17.0: the table per version beside the figure, so the figure keeps its height
                 <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-[2vmin]">
                     <div className="flex min-h-0 flex-col">
                         {outcome.statistic === "median" ? <GroupDotPlot outcome={outcome} levels={groups.groups} wholeTickLabels fill /> : <ConditionsPlot plot={outcome.plot} fill />}
                     </div>
-                    <ProjectorFitBox className="flex min-h-0 flex-col overflow-hidden pr-[1vmin]" innerClassName="my-auto" attributes={{ "data-projector-group-table": "" }}>{side}</ProjectorFitBox>
+                    <ProjectorFitBox className="flex min-h-0 flex-col overflow-hidden pe-[1vmin]" innerClassName="my-auto" attributes={{ "data-projector-group-table": "" }}>{side}</ProjectorFitBox>
                 </div>
             ) : (
                 outcome.statistic === "median" ? <GroupDotPlot outcome={outcome} levels={groups.groups} wholeTickLabels fill /> : <ConditionsPlot plot={outcome.plot} fill />
@@ -1674,7 +1674,7 @@ function ProjectorOutcome({ groups, outcome, compact, side, floor = null }: { gr
                         {emptyText}
                     </div>
                     {ownEmpty && hasAnswers ? figure : side ? (
-                        <ProjectorFitBox className="max-h-[40vh] w-full max-w-[min(900px,92vw)] overflow-hidden rounded-[2rem] bg-white px-[2vmin] py-[1.2vmin] text-left shadow-2xl" innerClassName="" attributes={{ "data-projector-group-table": "" }}>{side}</ProjectorFitBox>
+                        <ProjectorFitBox className="max-h-[40vh] w-full max-w-[min(900px,92vw)] overflow-hidden rounded-[2rem] bg-white px-[2vmin] py-[1.2vmin] text-left rtl:text-right shadow-2xl" innerClassName="" attributes={{ "data-projector-group-table": "" }}>{side}</ProjectorFitBox>
                     ) : null}
                 </>
             ) : figure}
@@ -1728,7 +1728,7 @@ function ProjectorOutcomeColumn({ groups, outcome, narrow, floor = null }: { gro
                 <div className="text-[clamp(0.8rem,1.6vmin,1.2rem)] leading-snug text-indigo-100/70" style={small}>{emptyText}</div>
             )}
             {showFigure && (
-                <div className="flex min-h-[24vh] w-full flex-1 flex-col rounded-[2rem] bg-white p-[1.5vmin] text-left shadow-2xl" style={floor ? { minHeight: floor } : undefined} data-projector-figure-floor={floor ?? undefined}>
+                <div className="flex min-h-[24vh] w-full flex-1 flex-col rounded-[2rem] bg-white p-[1.5vmin] text-left rtl:text-right shadow-2xl" style={floor ? { minHeight: floor } : undefined} data-projector-figure-floor={floor ?? undefined}>
                     {outcome.statistic === "median" ? <GroupDotPlot outcome={outcome} levels={groups.groups} wholeTickLabels fill width={narrow ? 320 : 480} /> : <ConditionsPlot plot={outcome.plot} fill />}
                 </div>
             )}

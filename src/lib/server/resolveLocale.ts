@@ -1,6 +1,7 @@
 import { cookies, headers } from "next/headers"
 
 import { ENABLED_LOCALES } from "../locale/enabled"
+import { isTraditionalChineseTag } from "../locale/info"
 import { DEFAULT_LOCALE, LOCALE_REGISTRY, type AppLocale } from "../locale/registry"
 
 // One server-side locale resolver (v0.22.0, Batch 7 module E) for the
@@ -9,7 +10,7 @@ import { DEFAULT_LOCALE, LOCALE_REGISTRY, type AppLocale } from "../locale/regis
 // query parameter) > the next-intl cookie cognimize_locale (not renamed: the
 // privacy page names it) > Accept-Language (by q, highest first) > English.
 // Only the locales this build routes count (production: the live ones, en,
-// de, fr, es, pt-BR and it); anything
+// de, fr, es, pt-BR, it, pl and ja); anything
 // else, malformed or missing falls through to the next source. Never throws.
 
 export const LOCALE_COOKIE_NAME = "cognimize_locale"
@@ -39,6 +40,8 @@ export function matchLocale(tag: unknown, allowed: readonly AppLocale[] = ENABLE
     const real = allowed.filter((code) => !isPseudo(code))
     const alias = real.find((code) => (LOCALE_REGISTRY[code].aliases as readonly string[]).some((entry) => entry.toLowerCase() === lower))
     if (alias) return alias
+    // zh-TW, zh-HK: traditional characters, which the app does not have
+    if (isTraditionalChineseTag(lower)) return null
     const base = baseOf(lower)
     return real.find((code) => code.toLowerCase() === base) ?? real.find((code) => baseOf(code.toLowerCase()) === base) ?? null
 }
@@ -79,7 +82,12 @@ export function resolveServerLocale(sources: LocaleSources, allowed: readonly Ap
     if (explicit) return explicit
     const fromCookie = matchLocale(sources.cookie, allowed)
     if (fromCookie) return fromCookie
-    for (const tag of parseAcceptLanguage(sources.acceptLanguage)) {
+    const tags = parseAcceptLanguage(sources.acceptLanguage)
+    // a browser in Taiwan or Hong Kong lists the bare zh after its own tag
+    // ("zh-TW,zh;q=0.9,en;q=0.8"): there it does not mean simplified characters
+    const traditional = tags.some(isTraditionalChineseTag)
+    for (const tag of tags) {
+        if (traditional && tag.toLowerCase() === "zh") continue
         const match = matchLocale(tag, allowed)
         if (match) return match
     }

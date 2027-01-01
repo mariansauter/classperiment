@@ -27,6 +27,7 @@ import { useCoverPause } from "./useCoverPause"
 import { useTouchDevice } from "@/lib/useTouchDevice"
 import { keyToken } from "@/lib/keys"
 import { heartsWordFit, heartsWords } from "./codeCopyWords"
+import { materialLangTagFor } from "./material/resolve"
 
 export type { HeartsAndFlowersSummary, HeartsAndFlowersTrial } from "./heartsAndFlowersLogic"
 
@@ -120,7 +121,8 @@ type RunnerPhase = "GET_READY" | "BLOCK_CUE" | "FIXATION" | "STIMULUS" | "FEEDBA
 const RESTART_PHASES: readonly RunnerPhase[] = ["GET_READY", "BLOCK_CUE", "FIXATION", "STIMULUS", "ITI"]
 
 const RunnerComp = ({ config, onComplete }: { config: HeartsAndFlowersConfig; onComplete: (trials: HeartsAndFlowersTrial[]) => void }) => {
-    const words = heartsWords(useLocale())
+    const locale = useLocale()
+    const words = heartsWords(locale)
     // a language with longer words: the word scales with the stage (.stimulus-word-fit in globals.css)
     const fit = heartsWordFit(words)
     const copy = HEARTS_COPY
@@ -310,7 +312,8 @@ const RunnerComp = ({ config, onComplete }: { config: HeartsAndFlowersConfig; on
         return (
             <>
                 <div className={`relative h-48 w-full max-w-3xl ${fit ? "[container-type:inline-size]" : ""}`}>
-                    <div className={`absolute top-1/2 -translate-y-1/2 rounded-3xl border px-8 py-6 text-4xl font-black uppercase tracking-[0.15em] ${current.position === "left" ? "left-8" : "right-8"} ${current.stimulus === "heart" ? "border-rose-300 bg-rose-100 text-rose-700" : "border-emerald-300 bg-emerald-100 text-emerald-700"} ${fit ? "stimulus-word-fit" : ""}`} style={(fit ?? undefined) as CSSProperties | undefined}>
+                    {/* the lang also takes the letter-spacing off an Arabic or Persian word (globals.css): it would tear the joined letters apart */}
+                    <div lang={materialLangTagFor("hearts_and_flowers", locale)} className={`absolute top-1/2 -translate-y-1/2 rounded-3xl border px-8 py-6 text-4xl font-black uppercase tracking-[0.15em] ${current.position === "left" ? "left-8" : "right-8"} ${current.stimulus === "heart" ? "border-rose-300 bg-rose-100 text-rose-700" : "border-emerald-300 bg-emerald-100 text-emerald-700"} ${fit ? "stimulus-word-fit" : ""}`} style={(fit ?? undefined) as CSSProperties | undefined}>
                         {words[current.stimulus]}
                     </div>
                 </div>

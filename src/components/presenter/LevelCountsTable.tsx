@@ -28,7 +28,7 @@ function CrossCorner({ across, down, className }: { across: string; down: string
     return (
         <th scope="col" className={className} data-level-counts-corner="">
             {/* a no-break space: the arrow never stands alone on a line */}
-            <span className="block">{across}{"\u00a0"}<span aria-hidden="true">→</span></span>
+            <span className="block">{across}{"\u00a0"}<span aria-hidden="true" className="rtl:inline-block rtl:-scale-x-100">→</span></span>
             <span className="block">{down}{"\u00a0"}<span aria-hidden="true">↓</span></span>
         </th>
     )
@@ -70,25 +70,25 @@ export function LevelCountsTable({ counts, variant = "dashboard" }: { counts: Pr
                         <tr className="border-b border-slate-200 align-bottom text-slate-500">
                             {/* transposed: the rows' answers run across, the columns' down */}
                             {cross
-                                ? <CrossCorner across={rowTitle} down={columnTitle} className="py-[0.4vmin] pr-2 text-left text-[0.85em] font-medium leading-tight" />
-                                : <td className="py-[0.4vmin] pr-2" />}
+                                ? <CrossCorner across={rowTitle} down={columnTitle} className="py-[0.4vmin] pe-2 text-left rtl:text-right text-[0.85em] font-medium leading-tight" />
+                                : <td className="py-[0.4vmin] pe-2" />}
                             {counts.rows.map((row) => (
-                                <th key={row.id} scope="col" className="px-1 py-[0.4vmin] text-right text-[0.85em] font-medium leading-tight">{translateMaybe(translate, row.labelKey, row.label)}</th>
+                                <th key={row.id} scope="col" className="px-1 py-[0.4vmin] text-end text-[0.85em] font-medium leading-tight">{translateMaybe(translate, row.labelKey, row.label)}</th>
                             ))}
                             {shares.map((share) => (
-                                <th key={share.id} scope="col" className="px-1 py-[0.4vmin] text-right text-[0.85em] font-medium leading-tight">{translateMaybe(translate, share.labelKey, share.label)}</th>
+                                <th key={share.id} scope="col" className="px-1 py-[0.4vmin] text-end text-[0.85em] font-medium leading-tight">{translateMaybe(translate, share.labelKey, share.label)}</th>
                             ))}
                         </tr>
                     </thead>
                     <tbody>
                         {counts.columns.map((column, index) => (
                             <tr key={column.id} className="border-b border-slate-100" data-level-counts-column={column.id}>
-                                <th scope="row" className="whitespace-nowrap py-[0.35vmin] pr-2 text-left font-semibold text-slate-700">{translateMaybe(translate, column.labelKey, column.label)}</th>
+                                <th scope="row" className="whitespace-nowrap py-[0.35vmin] pe-2 text-left rtl:text-right font-semibold text-slate-700">{translateMaybe(translate, column.labelKey, column.label)}</th>
                                 {counts.rows.map((row, rowIndex) => (
-                                    <td key={row.id} className={cn("px-1 py-[0.35vmin] text-right", cross && "whitespace-nowrap")}>{cross ? cellText(rowIndex, index, row.totals[index] ?? 0) : row.totals[index] ?? 0}</td>
+                                    <td key={row.id} className={cn("px-1 py-[0.35vmin] text-end", cross && "whitespace-nowrap")}>{cross ? cellText(rowIndex, index, row.totals[index] ?? 0) : row.totals[index] ?? 0}</td>
                                 ))}
                                 {shares.map((share) => (
-                                    <td key={share.id} className="whitespace-nowrap px-1 py-[0.35vmin] text-right">{shareText(share.values[index] ?? null, share.value)}</td>
+                                    <td key={share.id} className="whitespace-nowrap px-1 py-[0.35vmin] text-end">{shareText(share.values[index] ?? null, share.value)}</td>
                                 ))}
                             </tr>
                         ))}
@@ -109,29 +109,29 @@ export function LevelCountsTable({ counts, variant = "dashboard" }: { counts: Pr
                 <table className="w-full border-collapse text-sm tabular-nums">
                     <caption className="sr-only">{title}</caption>
                     <thead>
-                        <tr className="border-b border-border/80 text-left text-xs text-muted-foreground">
+                        <tr className="border-b border-border/80 text-left rtl:text-right text-xs text-muted-foreground">
                             {cross
-                                ? <CrossCorner across={columnTitle} down={rowTitle} className="py-1 pr-3 text-left align-bottom font-medium" />
-                                : <td className="py-1 pr-3" />}
+                                ? <CrossCorner across={columnTitle} down={rowTitle} className="py-1 pe-3 text-left rtl:text-right align-bottom font-medium" />
+                                : <td className="py-1 pe-3" />}
                             {counts.columns.map((column) => (
-                                <th key={column.id} scope="col" className="whitespace-nowrap px-2 py-1 text-right font-medium">{translateMaybe(translate, column.labelKey, column.label)}</th>
+                                <th key={column.id} scope="col" className="whitespace-nowrap px-2 py-1 text-end font-medium">{translateMaybe(translate, column.labelKey, column.label)}</th>
                             ))}
                         </tr>
                     </thead>
                     <tbody>
                         {counts.rows.map((row, rowIndex) => (
                             <tr key={row.id} className="border-b border-border/50" data-level-counts-row={row.id}>
-                                <th scope="row" className="py-1 pr-3 text-left font-medium text-foreground/80">{translateMaybe(translate, row.labelKey, row.label)}</th>
+                                <th scope="row" className="py-1 pe-3 text-left rtl:text-right font-medium text-foreground/80">{translateMaybe(translate, row.labelKey, row.label)}</th>
                                 {row.totals.map((total, index) => (
-                                    <td key={counts.columns[index]?.id ?? index} className={cn("px-2 py-1 text-right", cross && "whitespace-nowrap")}>{cross ? cellText(rowIndex, index, total) : total}</td>
+                                    <td key={counts.columns[index]?.id ?? index} className={cn("px-2 py-1 text-end", cross && "whitespace-nowrap")}>{cross ? cellText(rowIndex, index, total) : total}</td>
                                 ))}
                             </tr>
                         ))}
                         {shares.map((share) => (
                             <tr key={share.id} className="border-b border-border/50" data-level-counts-share={share.id}>
-                                <th scope="row" className="py-1 pr-3 text-left font-medium text-foreground/80">{translateMaybe(translate, share.labelKey, share.label)}</th>
+                                <th scope="row" className="py-1 pe-3 text-left rtl:text-right font-medium text-foreground/80">{translateMaybe(translate, share.labelKey, share.label)}</th>
                                 {counts.columns.map((column, index) => (
-                                    <td key={column.id} className="whitespace-nowrap px-2 py-1 text-right">{shareText(share.values[index] ?? null, share.value)}</td>
+                                    <td key={column.id} className="whitespace-nowrap px-2 py-1 text-end">{shareText(share.values[index] ?? null, share.value)}</td>
                                 ))}
                             </tr>
                         ))}

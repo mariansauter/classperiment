@@ -195,15 +195,15 @@ function PairTable({ scatter, texts, projector, rows }: { scatter: PresenterScat
             <caption className="sr-only">{texts.title}</caption>
             <thead>
                 <tr className={cn("border-b align-bottom", projector ? "border-slate-200 text-slate-500" : "border-border/70 text-muted-foreground")}>
-                    <th scope="col" className={cn("px-2 text-right font-medium leading-tight", projector ? "py-[0.4vmin] text-[0.85em]" : "py-1.5")}>{texts.xTitle}</th>
-                    <th scope="col" className={cn("px-2 text-right font-medium leading-tight", projector ? "py-[0.4vmin] text-[0.85em]" : "py-1.5")}>{texts.yTitle}</th>
+                    <th scope="col" className={cn("px-2 text-end font-medium leading-tight", projector ? "py-[0.4vmin] text-[0.85em]" : "py-1.5")}>{texts.xTitle}</th>
+                    <th scope="col" className={cn("px-2 text-end font-medium leading-tight", projector ? "py-[0.4vmin] text-[0.85em]" : "py-1.5")}>{texts.yTitle}</th>
                 </tr>
             </thead>
             <tbody>
                 {rows.map(([x, y], index) => (
                     <tr key={index} className={projector ? "border-b border-slate-100" : "border-b border-border/40"} data-scatter-pair="">
-                        <td className={cn("whitespace-nowrap px-2 text-right", projector ? "py-[0.35vmin]" : "py-1")}>{formatMetricNumber(x, scatter.value, locale)}</td>
-                        <td className={cn("whitespace-nowrap px-2 text-right", projector ? "py-[0.35vmin]" : "py-1")}>{formatMetricNumber(y, scatter.value, locale)}</td>
+                        <td className={cn("whitespace-nowrap px-2 text-end", projector ? "py-[0.35vmin]" : "py-1")}>{formatMetricNumber(x, scatter.value, locale)}</td>
+                        <td className={cn("whitespace-nowrap px-2 text-end", projector ? "py-[0.35vmin]" : "py-1")}>{formatMetricNumber(y, scatter.value, locale)}</td>
                     </tr>
                 ))}
             </tbody>
@@ -349,7 +349,7 @@ function ProjectorScatter({ scatter, mode, fillScale }: { scatter: PresenterScat
         const note = "text-[calc(clamp(0.75rem,1.5vmin,1.1rem)*var(--projector-fit,1)*var(--projector-fit-note,1))] leading-snug text-slate-700"
         return (
             <div className="flex w-full items-center justify-center gap-[3vmin] text-slate-900" data-presenter-scatter={scatter.id} data-scatter-mode={mode}>
-                <div className="flex min-w-0 max-w-[45%] flex-col gap-[0.6vmin] text-left">
+                <div className="flex min-w-0 max-w-[45%] flex-col gap-[0.6vmin] text-left rtl:text-right">
                     <div className="text-[calc(clamp(0.9rem,2vmin,1.5rem)*var(--projector-fit,1))] font-semibold leading-tight">{texts.title} · {texts.count}</div>
                     <div className={note} data-scatter-below-min="">{texts.caption}</div>
                     {texts.signs && <div className={cn(note, "tabular-nums")} data-scatter-signs="">{texts.signs}</div>}
@@ -376,7 +376,7 @@ function ProjectorScatter({ scatter, mode, fillScale }: { scatter: PresenterScat
                 {geometry && (
                     <div className="absolute inset-0 flex items-center justify-center gap-[2.5vmin]">
                         <ScatterSvg scatter={scatter} texts={texts} geometry={geometry} className="shrink-0 text-slate-900" />
-                        <div ref={columnRef} className="group/scatter-text flex min-w-0 shrink flex-col gap-[0.8vmin] text-left" style={{ maxWidth: textMaxWidth }} data-scatter-text="">
+                        <div ref={columnRef} className="group/scatter-text flex min-w-0 shrink flex-col gap-[0.8vmin] text-left rtl:text-right" style={{ maxWidth: textMaxWidth }} data-scatter-text="">
                             <div className={cn(SCATTER_TEXT.title, "font-semibold leading-tight tracking-tight text-foreground")} data-scatter-title="">{texts.title} · {texts.count}</div>
                             {/* the axes, named here (the square keeps its room for the dots) */}
                             <div className={cn(SCATTER_TEXT.axes, "leading-snug text-slate-700")} data-scatter-axis-titles="">

@@ -1,0 +1,81 @@
+import { section, type TaskRuntimeCopyEntry } from "../types"
+
+// No entry may match a word of the material (affectivePrimingMaterials.ts):
+// the stimulus words pass through this table too (tests/affectivePriming.test.ts).
+export default {
+    instructions: section({
+        "Classifying words": "Kelimeleri sınıflandırma",
+        "You will see two words in quick succession. Classify the second word as positive or negative as quickly and accurately as possible. Ignore the first word.": "Kısa aralıklarla art arda iki kelime görünür. İkinci kelimeyi olabildiğince hızlı ve doğru biçimde olumlu ya da olumsuz olarak sınıflandırın. İlk kelimeyi dikkate almayın.",
+        "Use the keys F and J or, on a touch screen, the two side buttons. Your response keys stay the same throughout.": "F ve J tuşlarını ya da dokunmatik ekranda iki yan düğmeyi kullanın. Tuş atamaları görev boyunca aynı kalır.",
+        "You will practise before three short sections. In a classroom session, the explanation and results appear after the instructor releases them.": "Önce alıştırma yaparsınız, ardından üç kısa kısım gelir. Sınıf oturumunda açıklama ve sonuçlar, derste gösterildikten sonra burada görünür.",
+        // the example sentence around the two practice words (spans with lang="de")
+        "Example: ": "Örnek: ",
+        " = positive, ": " = olumlu, ",
+        " = negative.": " = olumsuz.",
+        "Total trials: 12 practice trials, then 96 in 3 sections": "Toplam deneme: 12 alıştırma denemesi, ardından 3 kısımda 96 deneme"
+    }),
+    runner: section({
+        "F / left means positive; J / right means negative.": "F / sol: olumlu. J / sağ: olumsuz.",
+        "F / left means negative; J / right means positive.": "F / sol: olumsuz. J / sağ: olumlu.",
+        "First 12 practice trials with feedback, then three sections of 32 trials.": "Önce geri bildirimli 12 alıştırma denemesi, ardından her birinde 32 deneme olan üç kısım gelir.",
+        "Start practice": "Alıştırmayı başlat",
+        "Positive": "Olumlu",
+        "Negative": "Olumsuz",
+        "Left": "Sol",
+        "Right": "Sağ",
+        "Section ": "Kısım ",
+        " of 3": " / 3",
+        " of 96 done": " / 96 tamamlandı",
+        "Practice": "Alıştırma",
+        "Trial ": "Deneme ",
+        " of 12": " / 12",
+        "Correct": "Doğru",
+        "Other category": "Diğer kategori",
+        "Please answer faster": "Daha hızlı yanıt verin",
+        "The task paused: please use either the keys or the side buttons within a trial. Continue when you are ready.": "Görev duraklatıldı: Bir deneme içinde ya yalnızca tuşları ya da yalnızca yan düğmeleri kullanın. Hazır olduğunuzda devam edin.",
+        "The task paused because the page was in the background or not in focus. Continue when you are ready.": "Sayfa arka planda kaldığı ya da başka bir pencereye geçildiği için görev duraklatıldı. Hazır olduğunuzda devam edin.",
+        "Continue": "Devam et",
+        "The practice is over. In the sections there is no feedback after individual answers. The mapping stays the same.": "Alıştırma bitti. Bundan sonraki kısımlarda tek tek yanıtlardan sonra geri bildirim verilmez. Tuş atamaları aynı kalır.",
+        "Section 1 of 3 – Start": "Kısım 1 / 3: Başlat",
+        "Please check the mapping once more.": "Tuş atamalarını bir kez daha kontrol edin.",
+        "Repeat practice": "Alıştırmayı tekrarla",
+        "The mapping was not yet secure enough during the practice, so the task ends here without the main part. Your participation is counted.": "Alıştırmada tuş atamaları henüz yeterince oturmadı. Bu nedenle görev, asıl bölüme geçilmeden burada sona eriyor. Katılımınız sayılır.",
+        "Pause – continue with section 2 of 3": "Ara: Kısım 2 / 3 ile devam et",
+        "Pause – continue with section 3 of 3": "Ara: Kısım 3 / 3 ile devam et",
+        "Done. Thank you.": "Bitti. Teşekkürler.",
+        // the example of the preview: a practice word and its category
+        "positive": "olumlu",
+        "negative": "olumsuz"
+    }),
+    summary: section({
+        "Affective / evaluative priming": "Duygusal / değerlendirici hazırlama",
+        "Your observed difference is": "Sizde gözlenen fark:",
+        ": mismatching minus matching word pairs.": ", yani uyumsuz kelime çiftleri eksi uyumlu kelime çiftleri.",
+        "This describes this run. A single run does not show a stable trait of yours.": "Bu değer yalnızca bu görevdeki yanıtlarınızı yansıtır. Tek bir görev, size ait kalıcı bir özelliği göstermez.",
+        "For your run, there are not enough valid answers in at least one condition. Your participation is counted in the progress.": "En az bir koşulda yeterli sayıda geçerli yanıtınız yok. Katılımınız ilerlemede sayılır.",
+        "Difference": "Fark",
+        "practice not passed: no main part": "alıştırma geçilemedi: asıl bölüm yok",
+        "not all 96 trials completed": "96 denemenin tümü tamamlanmadı",
+        "fewer than 12 usable answers in a condition": "bir koşulda 12’den az kullanılabilir yanıt",
+        "mismatching minus matching": "uyumsuz − uyumlu",
+        "Evaluation matches": "Değerlik uyumlu",
+        "Evaluation does not match": "Değerlik uyumsuz",
+        "mean of two medians": "iki medyanın ortalaması",
+        "Accuracy": "Doğruluk",
+        "all valid trials": "tüm geçerli denemeler",
+        "First word → second word": "İlk kelime → ikinci kelime",
+        "Median": "Medyan",
+        "Correct / valid": "Doğru / geçerli",
+        "Usable": "Kullanılabilir",
+        "Errors": "Hata",
+        "Timeouts": "Süre aşımı",
+        "Under 200 ms": "200 ms altı",
+        "Technical": "Teknik",
+        "positive → positive": "olumlu → olumlu",
+        "negative → negative": "olumsuz → olumsuz",
+        "positive → negative": "olumlu → olumsuz",
+        "negative → positive": "olumsuz → olumlu",
+        "Usable: correct answers from 200 to 1800 ms in valid trials; at least 12 per condition are needed.": "Kullanılabilir: Geçerli denemelerde 200 ile 1.800 ms arasında verilen doğru yanıtlar; her koşulda en az 12 tane gerekir.",
+        "Presses before the second word:": "İkinci kelimeden önce verilen yanıtlar:"
+    })
+} satisfies TaskRuntimeCopyEntry

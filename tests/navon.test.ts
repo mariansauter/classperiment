@@ -208,14 +208,16 @@ test("navon: congruent against incongruent is a further figure and the projector
     assert.equal(empty.projectorCompanionLayout, undefined)
 })
 
-test("navon: the figure reads values the summary always had, and its title and description exist in the six languages", () => {
+test("navon: the figure reads values the summary always had, and its title and description exist in the eight languages", () => {
     assert.deepEqual(Object.keys(computeNavonSummary([])), ["medRtGlobal", "medRtLocal", "medRtCongruent", "medRtIncongruent", "globalPrecedenceEffect", "interferenceEffect", "suspectWarning", "timeoutWarning"])
     const presenterOf = (locale: string) => JSON.parse(fs.readFileSync(path.join(process.cwd(), "messages", `${locale}.json`), "utf8").replace(/^\uFEFF/, "")).pages.instructorSession.results.presenter
-    for (const locale of ["en", "de", "fr", "es", "it", "pt-BR"]) {
+    for (const locale of ["en", "de", "fr", "es", "it", "pt-BR", "pl", "ja"]) {
         const presenter = presenterOf(locale)
         assert.equal(typeof presenter.labels.navonCongruencyTitle, "string", locale)
         assert.ok(presenter.labels.navonCongruencyTitle.length > 10, locale)
-        assert.match(presenter.supplementaryDescriptions.navon_congruency, /\{count, plural, one \{# [^}]+\} other \{# [^}]+\}\}/, locale)
+        // Polish has two plural forms more
+        const count = locale === "pl" ? /\{count, plural, one \{# [^}]+\} few \{# [^}]+\} many \{# [^}]+\} other \{# [^}]+\}\}/ : /\{count, plural, one \{# [^}]+\} other \{# [^}]+\}\}/
+        assert.match(presenter.supplementaryDescriptions.navon_congruency, count, locale)
     }
     assert.equal(presenterOf("en").labels.navonCongruencyTitle, "Response time: congruent vs incongruent")
     assert.equal(presenterOf("de").labels.navonCongruencyTitle, "Antwortzeit: kongruent und inkongruent")

@@ -13,7 +13,7 @@ import ts from "typescript"
 // configuration until v0.23) its markup must stay byte-identical to v0.21.3.
 // The fixture tests/fixtures/localeSwitcher.before.html was rendered from the
 // v0.21.3 components with this file's loader before the registry existed.
-// v0.23: production routes six live locales and shows the menu (last test
+// v0.23: production routes six live locales (v1.1.0: eight) and shows the menu (last test
 // below; the menu itself is pinned in tests/localeSwitcherMenu.test.ts), so
 // the pill test stubs the routing with en and de.
 //
@@ -36,7 +36,7 @@ const stubs: Record<string, unknown> = {
     "next-intl": {
         useLocale: () => activeLocale,
         useTranslations: (namespace: string) => (key: string, values?: Record<string, string>) => {
-            // the menu (six routed locales, the production configuration since v0.23)
+            // the menu (eight routed locales, the production configuration since v1.1.0)
             if (namespace === "common.localeSwitcher") return ({ button: "Language", label: "Choose a language", preview: "Preview" } as Record<string, string>)[key]
             assert.equal(`${namespace}.${key}`, "common.locale.switchTo")
             return SWITCH_TO[activeLocale].replace("{locale}", values?.locale ?? "")
@@ -126,7 +126,7 @@ test("the fixture shows two pills with today's labels and flags", () => {
     assert.match(expected, /aria-label="Sprache auf English wechseln"/)
 })
 
-test("the production configuration (v0.23: six live locales, no preview variable) shows the menu: six entries, no flags, no Preview tag", () => {
+test("the production configuration (v1.1.0: eight live locales, no preview variable) shows the menu: eight entries, no flags, no Preview tag", () => {
     const LocaleSwitcher = loadComponent<() => React.ReactElement>(path.join("components", "brand", "LocaleSwitcher.tsx"), "LocaleSwitcher")
     const LocaleSwitcherFallback = loadComponent<() => React.ReactElement>(path.join("components", "brand", "LocaleSwitcherFallback.tsx"), "LocaleSwitcherFallback")
     for (const locale of ["en", "de", "fr"]) {
@@ -134,8 +134,8 @@ test("the production configuration (v0.23: six live locales, no preview variable
         const markup = renderToStaticMarkup(React.createElement(LocaleSwitcher))
         assert.match(markup, /^<div class="relative"><button type="button" aria-expanded="false"/, locale)
         const entries = Array.from(markup.matchAll(/<a\b[^>]*data-locale-entry=""[^>]*>(.*?)<\/a>/g))
-        assert.deepEqual(entries.map((match) => /href="([^"]+)"/.exec(match[0])?.[1]), ["en", "de", "fr", "es", "pt-BR", "it"].map((code) => `/${code}/consent?code=ABC123`), locale)
-        assert.deepEqual(entries.map((match) => match[1].replace(/<[^>]+>/g, "")), ["English", "Deutsch", "Français", "Español", "Português (Brasil)", "Italiano"], locale)
+        assert.deepEqual(entries.map((match) => /href="([^"]+)"/.exec(match[0])?.[1]), ["en", "de", "fr", "es", "pt-BR", "it", "pl", "ja"].map((code) => `/${code}/consent?code=ABC123`), locale)
+        assert.deepEqual(entries.map((match) => match[1].replace(/<[^>]+>/g, "")), ["English", "Deutsch", "Français", "Español", "Português (Brasil)", "Italiano", "Polski", "日本語"], locale)
         assert.doesNotMatch(markup, /\bfi-|>Preview<\/span>/, locale)
         assert.equal(entries.filter((match) => /aria-current="true"/.test(match[0])).length, 1, locale)
     }

@@ -10,6 +10,15 @@ export function intlTag(locale: unknown): string {
     return localeInfo(locale).bcp47
 }
 
+// For the Intl calls that take the page's raw code (en gives American dates
+// there, not numberTag's British ones, and stays so): the code itself, but the
+// number tag of a language whose code alone gives other than ASCII digits
+// (Arabic and Persian: "ar-u-ca-gregory-nu-latn").
+export function displayTag(locale: string): string {
+    const tag = numberTag(locale)
+    return tag.includes("-u-") ? tag : locale
+}
+
 // A number some code wrote with a decimal point ("4.2", "0.75"), with the
 // language's decimal mark instead: the first point only, as the hand-written
 // `.replace(".", ",")` of v0.21 did ("4,2" in German, "4.2" in English).

@@ -40,6 +40,24 @@
 //   drm-pt-BR-own-v1  window and music after Stein, Feix & Rohenkohl (2006,
 //                     shortened to 12); sleep and doctor own lists from the
 //                     Janczura et al. (2016) association norms
+// Greek (December 2026; internal/greek-material/material/drm_false_recognition/
+// el.json and el.notes.md):
+//   drm-el-own-v1     own Greek lists for the same four themes by the method of the
+//                     German set; no norms, not yet read by a native speaker
+// Polish, Turkish, Chinese and Japanese (December 2026; internal/lang-wave/<locale>/
+// material/drm_false_recognition/<code>.json and <code>.notes.md): own lists for the
+// same four themes by the method of the German set; no norms, not yet read by a
+// native speaker; the order of each list is part of it (the even places are tested):
+//   drm-pl-own-v1
+//   drm-tr-own-v1
+//   drm-zh-own-v1
+//   drm-ja-own-v1
+// Arabic, Persian and Hebrew (January 2027; internal/lang-wave/<locale>/
+// material/drm_false_recognition/<code>.json and <code>.notes.md): own lists by the same
+// method and rules; no norms, not yet read by a native speaker:
+//   drm-ar-own-v1
+//   drm-fa-own-v1
+//   drm-he-own-v1
 // The Brazilian material has the material language "pt" (a pt-BR page
 // resolves to it); its version id keeps the delivered spelling. A page whose
 // language has a variant gets it (no notice); every other page the German
@@ -179,8 +197,152 @@ export const DRM_MATERIAL_PT: DrmMaterial = {
     }
 }
 
+// Greek (el.json, December 2026)
+export const DRM_MATERIAL_EL: DrmMaterial = {
+    version: "drm-el-own-v1",
+    themes: {
+        S: { lure: "ύπνος", words: ["μαξιλάρι", "ροχαλητό", "νύχτα", "όνειρο", "κουβέρτα", "ξεκούραση", "στρώμα", "χασμουρητό", "νύστα", "κρεβάτι", "σεντόνι", "πιτζάμα"] },
+        A: { lure: "γιατρός", words: ["νοσοκομείο", "διάγνωση", "ασθενής", "νοσηλευτής", "αρρώστια", "κλινική", "στηθοσκόπιο", "θεραπεία", "ένεση", "εμβόλιο", "υγεία", "φάρμακο"] },
+        F: { lure: "παράθυρο", words: ["τζάμι", "κουρτίνα", "περβάζι", "θέα", "αέρας", "παντζούρι", "πόρτα", "μπαλκόνι", "σίτα", "γυαλί", "φως", "πόμολο"] },
+        M: { lure: "μουσική", words: ["μελωδία", "ρυθμός", "συναυλία", "βιολί", "κιθάρα", "πιάνο", "ραδιόφωνο", "τραγούδι", "ορχήστρα", "νότα", "τύμπανο", "χορός"] }
+    },
+    practice: {
+        study: ["μπάλα", "ντομάτα"],
+        test: [
+            { word: "μπάλα", old: true },
+            { word: "γέφυρα", old: false }
+        ]
+    }
+}
+
+// Polish (pl.json, December 2026)
+export const DRM_MATERIAL_PL: DrmMaterial = {
+    version: "drm-pl-own-v1",
+    themes: {
+        S: { lure: "sen", words: ["poduszka", "chrapanie", "noc", "koszmar", "kołdra", "zmęczenie", "materac", "ziewanie", "drzemka", "łóżko", "odpoczynek", "budzik"] },
+        A: { lure: "lekarz", words: ["przychodnia", "diagnoza", "pacjent", "recepta", "badanie", "szpital", "stetoskop", "zastrzyk", "wizyta", "szczepionka", "zdrowie", "choroba"] },
+        F: { lure: "okno", words: ["szkło", "zasłona", "drzwi", "widok", "wietrzenie", "żaluzje", "firanka", "parapet", "roleta", "szyba", "przeciąg", "balkon"] },
+        M: { lure: "muzyka", words: ["melodia", "rytm", "koncert", "skrzypce", "gitara", "fortepian", "radio", "śpiew", "orkiestra", "nuty", "perkusja", "słuchawki"] }
+    },
+    practice: {
+        study: ["piłka", "pomidor"],
+        test: [
+            { word: "piłka", old: true },
+            { word: "tunel", old: false }
+        ]
+    }
+}
+
+// Turkish (tr.json, December 2026)
+export const DRM_MATERIAL_TR: DrmMaterial = {
+    version: "drm-tr-own-v1",
+    themes: {
+        S: { lure: "uyku", words: ["yastık", "horlama", "gece", "rüya", "yorgan", "yorgunluk", "battaniye", "esneme", "karanlık", "yatak", "dinlenme", "alarm"] },
+        A: { lure: "doktor", words: ["hastane", "teşhis", "hemşire", "reçete", "muayene", "ameliyat", "stetoskop", "tedavi", "hasta", "aşı", "sağlık", "ilaç"] },
+        F: { lure: "pencere", words: ["perde", "cam", "çerçeve", "manzara", "duvar", "panjur", "tül", "balkon", "sineklik", "kapı", "pervaz", "jaluzi"] },
+        M: { lure: "müzik", words: ["melodi", "ritim", "konser", "keman", "gitar", "piyano", "radyo", "şarkı", "orkestra", "nota", "davul", "kulaklık"] }
+    },
+    practice: {
+        study: ["top", "domates"],
+        test: [
+            { word: "top", old: true },
+            { word: "köprü", old: false }
+        ]
+    }
+}
+
+// Chinese (zh.json, December 2026)
+export const DRM_MATERIAL_ZH: DrmMaterial = {
+    version: "drm-zh-own-v1",
+    themes: {
+        S: { lure: "睡觉", words: ["枕头", "呼噜", "夜晚", "做梦", "被窝", "犯困", "躺下", "哈欠", "失眠", "床铺", "休息", "闹钟"] },
+        A: { lure: "医生", words: ["诊所", "手术", "病人", "处方", "体检", "护士", "打针", "治疗", "挂号", "疫苗", "健康", "药片"] },
+        F: { lure: "窗户", words: ["玻璃", "帘子", "透气", "景色", "通风", "阳台", "推开", "光线", "大门", "墙壁", "明亮", "房屋"] },
+        M: { lure: "音乐", words: ["旋律", "节奏", "合唱", "吉他", "舞蹈", "钢琴", "指挥", "歌曲", "二胡", "民谣", "摇滚", "耳机"] }
+    },
+    practice: {
+        study: ["篮球", "土豆"],
+        test: [
+            { word: "篮球", old: true },
+            { word: "隧道", old: false }
+        ]
+    }
+}
+
+// Japanese (ja.json, December 2026)
+export const DRM_MATERIAL_JA: DrmMaterial = {
+    version: "drm-ja-own-v1",
+    themes: {
+        S: { lure: "睡眠", words: ["枕", "いびき", "夜", "夢", "布団", "疲れ", "毛布", "あくび", "昼寝", "ベッド", "パジャマ", "目覚まし"] },
+        A: { lure: "医者", words: ["白衣", "診察", "看護師", "薬", "カルテ", "病院", "聴診器", "治療", "ワクチン", "注射", "健康", "手術"] },
+        F: { lure: "窓", words: ["ガラス", "カーテン", "サッシ", "風", "景色", "網戸", "ブラインド", "ベランダ", "雨戸", "日差し", "換気", "ドア"] },
+        M: { lure: "音楽", words: ["メロディー", "リズム", "コンサート", "バイオリン", "演奏", "ピアノ", "合唱", "歌", "オーケストラ", "作曲", "太鼓", "イヤホン"] }
+    },
+    practice: {
+        study: ["ボール", "トマト"],
+        test: [
+            { word: "ボール", old: true },
+            { word: "トンネル", old: false }
+        ]
+    }
+}
+
+// Arabic (ar.json, January 2027)
+export const DRM_MATERIAL_AR: DrmMaterial = {
+    version: "drm-ar-own-v1",
+    themes: {
+        S: { lure: "نوم", words: ["وسادة", "ليل", "شخير", "كابوس", "بطانية", "نعاس", "تعب", "تثاؤب", "قيلولة", "سرير", "هدوء", "غفوة"] },
+        A: { lure: "طبيب", words: ["عيادة", "إسعاف", "مريض", "مستشفى", "صيدلية", "جراحة", "وصفة", "علاج", "تشخيص", "لقاح", "دواء", "صحة"] },
+        F: { lure: "نافذة", words: ["زجاج", "ستارة", "إطار", "منظر", "تهوية", "شرفة", "باب", "رياح", "ضوء", "جدار", "مقبض", "منزل"] },
+        M: { lure: "موسيقى", words: ["لحن", "إيقاع", "رقص", "عازف", "طبل", "بيانو", "مطرب", "أغنية", "فرقة", "نغمة", "صوت", "أوركسترا"] }
+    },
+    practice: {
+        study: ["كرة", "طماطم"],
+        test: [
+            { word: "كرة", old: true },
+            { word: "جسر", old: false }
+        ]
+    }
+}
+
+// Persian (fa.json, January 2027)
+export const DRM_MATERIAL_FA: DrmMaterial = {
+    version: "drm-fa-own-v1",
+    themes: {
+        S: { lure: "خواب", words: ["بالش", "خروپف", "شب", "کابوس", "پتو", "خستگی", "تشک", "خمیازه", "لحاف", "تخت", "استراحت", "بیداری"] },
+        A: { lure: "دکتر", words: ["مطب", "بیمارستان", "مریض", "پرستار", "نسخه", "معاینه", "جراحی", "درمان", "ویزیت", "آمپول", "سلامتی", "دارو"] },
+        F: { lure: "پنجره", words: ["شیشه", "کرکره", "پرده", "بالکن", "هوا", "توری", "نور", "دیوار", "حفاظ", "قاب", "آفتاب", "دریچه"] },
+        M: { lure: "موسیقی", words: ["ملودی", "ریتم", "کنسرت", "ویولن", "گیتار", "پیانو", "رادیو", "آهنگ", "ارکستر", "آواز", "ساز", "هدفون"] }
+    },
+    practice: {
+        study: ["قاشق", "هویج"],
+        test: [
+            { word: "قاشق", old: true },
+            { word: "تونل", old: false }
+        ]
+    }
+}
+
+// Hebrew (he.json, January 2027)
+export const DRM_MATERIAL_HE: DrmMaterial = {
+    version: "drm-he-own-v1",
+    themes: {
+        S: { lure: "שינה", words: ["כרית", "נחירות", "לילה", "סיוט", "שמיכה", "עייפות", "סדין", "פיהוק", "נמנום", "מיטה", "מנוחה", "חושך"] },
+        A: { lure: "רופא", words: ["קליניקה", "אבחון", "חולה", "מרשם", "בדיקה", "חיסון", "אמבולנס", "טיפול", "זריקה", "בריאות", "מדחום", "אשפוז"] },
+        F: { lure: "חלון", words: ["זכוכית", "וילון", "דלת", "נוף", "אוויר", "תריס", "קיר", "מרפסת", "ידית", "שמשה", "אדנית", "מסגרת"] },
+        M: { lure: "מוזיקה", words: ["מנגינה", "גיטרה", "קונצרט", "כינור", "להקה", "פסנתר", "זמר", "מקהלה", "תזמורת", "רדיו", "פזמון", "אוזניות"] }
+    },
+    practice: {
+        study: ["ברווז", "מזלג"],
+        test: [
+            { word: "ברווז", old: true },
+            { word: "גשר", old: false }
+        ]
+    }
+}
+
 // the material registry's spec (src/lib/tasks/material): German (the
-// fallback), English, then the four further languages; a page without a
+// fallback), English, then the twelve further languages; a page without a
 // variant of its own runs the German set with the "Task language" notice
 export const DRM_MATERIAL_SPEC: TaskMaterialSpec<DrmMaterial> = {
     taskName: "drm_false_recognition",
@@ -191,7 +353,15 @@ export const DRM_MATERIAL_SPEC: TaskMaterialSpec<DrmMaterial> = {
         { language: "fr", version: DRM_MATERIAL_FR.version, material: DRM_MATERIAL_FR },
         { language: "es", version: DRM_MATERIAL_ES.version, material: DRM_MATERIAL_ES },
         { language: "it", version: DRM_MATERIAL_IT.version, material: DRM_MATERIAL_IT },
-        { language: "pt", version: DRM_MATERIAL_PT.version, material: DRM_MATERIAL_PT }
+        { language: "pt", version: DRM_MATERIAL_PT.version, material: DRM_MATERIAL_PT },
+        { language: "el", version: DRM_MATERIAL_EL.version, material: DRM_MATERIAL_EL },
+        { language: "pl", version: DRM_MATERIAL_PL.version, material: DRM_MATERIAL_PL },
+        { language: "tr", version: DRM_MATERIAL_TR.version, material: DRM_MATERIAL_TR },
+        { language: "zh", version: DRM_MATERIAL_ZH.version, material: DRM_MATERIAL_ZH },
+        { language: "ja", version: DRM_MATERIAL_JA.version, material: DRM_MATERIAL_JA },
+        { language: "ar", version: DRM_MATERIAL_AR.version, material: DRM_MATERIAL_AR },
+        { language: "fa", version: DRM_MATERIAL_FA.version, material: DRM_MATERIAL_FA },
+        { language: "he", version: DRM_MATERIAL_HE.version, material: DRM_MATERIAL_HE }
     ],
     fallback: "de",
     whenMissing: "fallback-badge",

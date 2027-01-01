@@ -11,6 +11,8 @@ import { pickText, type Localized } from "../locale/content"
 import { isBaseLocale } from "../locale/info"
 import { sessionSettingValues, SESSION_CSV_SETTING_PREFIX } from "../server/sessionCsv"
 import { materialLanguagesOf } from "../tasks/material/resolve"
+import { isOfferedMaterialLanguage } from "../tasks/material/sessionLanguage"
+import { NO_LINGUISTIC_CONTENT } from "../tasks/material/types"
 import { getTaskDefinition, taskDefinitions, type TaskConfigField } from "../tasks/taskMetadata"
 import { TRIAL_FILE_LEADING_COLUMNS, trialFileOf, type TrialFileColumn } from "../tasks/trialFiles"
 import { columnDescriptionsFor, type ColumnDescription, type ColumnUnit } from "./columnDescriptions"
@@ -111,7 +113,8 @@ export function taskCodebook(taskName: string): TaskCodebook | undefined {
         total: summary.columns.length,
         assignment: designFactors(getAssignmentDesign(definition, definition.defaultConfig)).map((factor) => ({ column: `assigned_${factor.key}`, levels: factor.levels })),
         closesAtReveal: definition.closesAtReveal === true,
-        materialLanguages: materialLanguagesOf(taskName),
+        // a preview language is not announced (the Create page does not offer it either)
+        materialLanguages: materialLanguagesOf(taskName).filter((language) => language === NO_LINGUISTIC_CONTENT || isOfferedMaterialLanguage(language)),
         settings: definition.configFields.map((field) => ({ column: `${SESSION_CSV_SETTING_PREFIX}${field.key}`, field, defaultValue: defaults[field.key] })),
         trialFile: trialFileOf(taskName) ? [...TRIAL_FILE_LEADING_COLUMNS, ...trialFileOf(taskName)!.columns] : null
     }

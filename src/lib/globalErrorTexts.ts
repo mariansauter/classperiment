@@ -8,7 +8,9 @@ export const GLOBAL_ERROR_TEXTS = {
     fr: { title: "Une erreur s’est produite", text: "Impossible d’afficher cette page. Réessayez ou revenez à la page d’accueil.", retry: "Réessayer", home: "Aller à la page d’accueil" },
     es: { title: "Algo ha fallado", text: "No se ha podido mostrar esta página. Vuelve a intentarlo o ve a la página de inicio.", retry: "Volver a intentarlo", home: "Ir a la página de inicio" },
     it: { title: "Qualcosa è andato storto", text: "Non è stato possibile mostrare questa pagina. Riprova o vai alla pagina iniziale.", retry: "Riprova", home: "Vai alla pagina iniziale" },
-    "pt-BR": { title: "Algo deu errado", text: "Não foi possível mostrar esta página. Tente de novo ou vá para a página inicial.", retry: "Tentar de novo", home: "Ir para a página inicial" }
+    "pt-BR": { title: "Algo deu errado", text: "Não foi possível mostrar esta página. Tente de novo ou vá para a página inicial.", retry: "Tentar de novo", home: "Ir para a página inicial" },
+    pl: { title: "Wystąpił błąd", text: "Nie udało się wyświetlić tej strony. Spróbuj ponownie albo przejdź do strony głównej.", retry: "Spróbuj ponownie", home: "Strona główna" },
+    ja: { title: "問題が発生しました", text: "このページを表示できませんでした。もう一度試すか、トップページに戻ってください。", retry: "もう一度試す", home: "トップページへ" }
 } as const
 
 export type GlobalErrorLocale = keyof typeof GLOBAL_ERROR_TEXTS

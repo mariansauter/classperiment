@@ -227,13 +227,15 @@ test("the class view of a session with four colours: its own keys and labels, th
     for (const locale of ALL_LOCALES) {
         const messages = loadMerged(locale) as { pages: { instructorSession: { results: { presenter: { labels: Record<string, string>; emptyStates: Record<string, string> } } } }; tasks: { meta: { color_report: { configFields: { largerLoad: { label: string; description: string } } } } } }
         const presenterMessages = messages.pages.instructorSession.results.presenter
+        // Chinese and Japanese need fewer characters for the same text
+        const short = /^(zh|ja)\b/.test(locale)
         for (const key of ["ccrLoad4", "ccrConfirmed4", "ccrOmit4", "ccrTech4", "ccrRt4", "ccrReasonTooFew4", "ccrName4", "ccrHeadline4"]) {
-            assert.ok(presenterMessages.labels[key]?.length > 3, `${locale} ${key}`)
+            assert.ok(presenterMessages.labels[key]?.length > (short ? 1 : 3), `${locale} ${key}`)
             assert.ok(!/(?<![0-9])6(?![0-9])/.test(presenterMessages.labels[key]), `${locale} ${key} names a 6: ${presenterMessages.labels[key]}`)
         }
         assert.ok(presenterMessages.labels.ccrReasonTooFew4.includes("16"), `${locale}: sixteen valid answers`)
-        assert.ok(presenterMessages.emptyStates.color_report_4.length > 20, `${locale} empty text`)
-        assert.ok(messages.tasks.meta.color_report.configFields.largerLoad.label.length > 5, `${locale} setting label`)
+        assert.ok(presenterMessages.emptyStates.color_report_4.length > (short ? 8 : 20), `${locale} empty text`)
+        assert.ok(messages.tasks.meta.color_report.configFields.largerLoad.label.length > (short ? 2 : 5), `${locale} setting label`)
         assert.ok(messages.tasks.meta.color_report.configFields.largerLoad.description.includes("4"), `${locale} setting description`)
     }
 })
@@ -306,7 +308,7 @@ test("a session with four colours explains itself with four: the result hint and
     // a task without a variant note keeps its note
     assert.equal(teachingNoteText({ teachingNote: "note", variantResultHintFor: () => true }, {}), "note")
     assert.equal(teachingNoteText(null, {}), "")
-    for (const locale of ["en", "de", "fr", "es", "it", "pt-BR"]) {
+    for (const locale of ["en", "de", "fr", "es", "it", "pt-BR", "pl", "ja"]) {
         const messages = JSON.parse(fs.readFileSync(path.join(process.cwd(), "messages", `${locale}.json`), "utf8"))
         const library = messages.tasks.library.color_report
         for (const [variant, standard] of [["variantResultHint", "resultHint"], ["variantTeachingNote", "teachingNote"]]) {

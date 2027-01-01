@@ -1,0 +1,81 @@
+import { section, type TaskRuntimeCopyEntry } from "../types"
+
+// No entry may match a word of the material (affectivePrimingMaterials.ts):
+// the stimulus words pass through this table too (tests/affectivePriming.test.ts).
+export default {
+    instructions: section({
+        "Classifying words": "给词语分类",
+        "You will see two words in quick succession. Classify the second word as positive or negative as quickly and accurately as possible. Ignore the first word.": "两个词会很快地先后出现。请尽可能又快又准地判断第二个词是积极还是消极，忽略第一个词。",
+        "Use the keys F and J or, on a touch screen, the two side buttons. Your response keys stay the same throughout.": "使用 F 键和 J 键；在触摸屏上使用两侧的按钮。按键对应关系始终不变。",
+        "You will practise before three short sections. In a classroom session, the explanation and results appear after the instructor releases them.": "先做练习，然后是三个简短的环节。在课堂场次中，老师公布后才会显示讲解和结果。",
+        // the example sentence around the two practice words (spans with lang="de")
+        "Example: ": "示例： ",
+        " = positive, ": " = 积极， ",
+        " = negative.": " = 消极。",
+        "Total trials: 12 practice trials, then 96 in 3 sections": "试次总数：12 个练习试次，然后 96 个，分为 3 个环节"
+    }),
+    runner: section({
+        "F / left means positive; J / right means negative.": "F 键 / 左侧表示积极；J 键 / 右侧表示消极。",
+        "F / left means negative; J / right means positive.": "F 键 / 左侧表示消极；J 键 / 右侧表示积极。",
+        "First 12 practice trials with feedback, then three sections of 32 trials.": "先做 12 个练习试次，会提示是否正确，然后是三个环节，每个 32 个试次。",
+        "Start practice": "开始练习",
+        "Positive": "积极",
+        "Negative": "消极",
+        "Left": "左",
+        "Right": "右",
+        "Section ": "环节 ",
+        " of 3": " / 3",
+        " of 96 done": " / 96 已完成",
+        "Practice": "练习",
+        "Trial ": "试次 ",
+        " of 12": " / 12",
+        "Correct": "正确",
+        "Other category": "是另一类",
+        "Please answer faster": "请再快一些",
+        "The task paused: please use either the keys or the side buttons within a trial. Continue when you are ready.": "任务已暂停：在同一个试次中，请只用按键或只用两侧的按钮。准备好后请继续。",
+        "The task paused because the page was in the background or not in focus. Continue when you are ready.": "页面切到了后台或失去焦点，任务已暂停。准备好后请继续。",
+        "Continue": "继续",
+        "The practice is over. In the sections there is no feedback after individual answers. The mapping stays the same.": "练习结束。正式环节中不再提示每次反应是否正确。按键对应关系保持不变。",
+        "Section 1 of 3 – Start": "开始环节 1 / 3",
+        "Please check the mapping once more.": "请再看一遍按键对应关系。",
+        "Repeat practice": "再练习一次",
+        "The mapping was not yet secure enough during the practice, so the task ends here without the main part. Your participation is counted.": "练习中对按键对应关系还不够熟悉，因此任务到此结束，不进入正式部分。你仍算作已参与。",
+        "Pause – continue with section 2 of 3": "休息：继续环节 2 / 3",
+        "Pause – continue with section 3 of 3": "休息：继续环节 3 / 3",
+        "Done. Thank you.": "已完成，谢谢。",
+        // the example of the preview: a practice word and its category
+        "positive": "积极",
+        "negative": "消极"
+    }),
+    summary: section({
+        "Affective / evaluative priming": "情感启动 / 评价性启动",
+        "Your observed difference is": "观察到的差值为",
+        ": mismatching minus matching word pairs.": "：效价不一致的词对减去效价一致的词对。",
+        "This describes this run. A single run does not show a stable trait of yours.": "这个数值只描述本次实验。单独一次实验不能说明你有什么稳定的特点。",
+        "For your run, there are not enough valid answers in at least one condition. Your participation is counted in the progress.": "本次实验中，至少有一个条件的有效反应不够多。你仍算作已参与。",
+        "Difference": "差值",
+        "practice not passed: no main part": "练习未通过：没有正式部分",
+        "not all 96 trials completed": "未完成全部 96 个试次",
+        "fewer than 12 usable answers in a condition": "至少有一个条件的可用反应少于 12 个",
+        "mismatching minus matching": "不一致 − 一致",
+        "Evaluation matches": "效价一致",
+        "Evaluation does not match": "效价不一致",
+        "mean of two medians": "两个中位数的平均数",
+        "Accuracy": "正确率",
+        "all valid trials": "所有有效试次",
+        "First word → second word": "第一个词 → 第二个词",
+        "Median": "中位数",
+        "Correct / valid": "正确 / 有效",
+        "Usable": "可用",
+        "Errors": "错误数",
+        "Timeouts": "超时",
+        "Under 200 ms": "低于 200 ms",
+        "Technical": "技术故障",
+        "positive → positive": "积极 → 积极",
+        "negative → negative": "消极 → 消极",
+        "positive → negative": "积极 → 消极",
+        "negative → positive": "消极 → 积极",
+        "Usable: correct answers from 200 to 1800 ms in valid trials; at least 12 per condition are needed.": "可用：有效试次中 200 到 1800 毫秒之间的正确反应；每个条件至少需要 12 个。",
+        "Presses before the second word:": "第二个词出现之前的按键次数："
+    })
+} satisfies TaskRuntimeCopyEntry

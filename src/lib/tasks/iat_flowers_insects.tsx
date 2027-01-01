@@ -187,7 +187,7 @@ const InstructionsComp = () => {
             <p>Sort words using the two response sides. The category labels at the top tell you which side to use. Respond as quickly and accurately as possible. If a cross appears, correct your response to continue. Check the instructions when categories change. There are seven sections. In a classroom session, the explanation and results appear after the instructor releases them.</p>
             {/* the German introduction names the keys in its own text */}
             {locale !== "de" && <p>Use F for the left side and J for the right side, or the two side buttons on a touch screen.</p>}
-            {/* the word set of the page's language (en, fr, es, it, pt), else the German one (de-1) */}
+            {/* the word set of the page's language (en, fr, es, it, pt, el, pl, tr, zh, ja, ar, fa, he), else the German one (de-1) */}
             <MaterialLanguageNotice task="iat_flowers_insects" />
             <p className="mt-4 text-sm italic text-muted-foreground">Total trials: 190 in 7 sections</p>
         </div>

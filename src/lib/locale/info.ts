@@ -7,6 +7,16 @@ const BY_LOWER_ALIAS = new Map<string, AppLocale>(
     REGISTRY_CODES.flatMap((code) => (LOCALE_REGISTRY[code].aliases as readonly string[]).map((alias): [string, AppLocale] => [alias.toLowerCase(), code]))
 )
 
+// A Chinese tag for traditional characters: the script subtag Hant, or a region
+// that writes them (Taiwan, Hong Kong, Macao) without the subtag Hans. The app
+// has simplified Chinese only (zh-CN), and the base-language rule must not hand
+// it to these readers: for them the app has no Chinese.
+export function isTraditionalChineseTag(tag: string): boolean {
+    const [language, ...subtags] = tag.trim().toLowerCase().split(/[-_]/)
+    if (language !== "zh" || subtags.includes("hans")) return false
+    return subtags.some((subtag) => subtag === "hant" || subtag === "tw" || subtag === "hk" || subtag === "mo")
+}
+
 // The registry code a tag stands for: exact code (case-insensitive), then an
 // alias, then the base language ("de-AT" -> de, "fr-CA" -> fr; "pt-PT" -> pt-BR
 // through the alias pt), else null. Never throws.
@@ -16,6 +26,7 @@ export function matchKnownLocale(tag: unknown): AppLocale | null {
     if (!lower) return null
     const exact = BY_LOWER_CODE.get(lower) ?? BY_LOWER_ALIAS.get(lower)
     if (exact) return exact
+    if (isTraditionalChineseTag(lower)) return null
     const base = lower.split(/[-_]/)[0]
     return BY_LOWER_CODE.get(base) ?? BY_LOWER_ALIAS.get(base) ?? null
 }
@@ -31,7 +42,7 @@ export function isKnownLocale(code: unknown): code is AppLocale {
 }
 
 // a live locale (status "live", exact code): routed in every build, indexed
-// (sitemap, hreflang, no robots noindex); en, de, fr, es, pt-BR, it
+// (sitemap, hreflang, no robots noindex); en, de, fr, es, pt-BR, it, pl, ja
 export function isLiveLocale(code: unknown): code is LiveLocale {
     return typeof code === "string" && (LIVE_LOCALES as readonly string[]).includes(code)
 }

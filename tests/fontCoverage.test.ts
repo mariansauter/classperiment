@@ -4,7 +4,7 @@ import path from "node:path"
 import test from "node:test"
 
 import coverage from "../src/fonts/coverage.json"
-import { SCRIPT_FONTS, dataScriptFor, type ScriptFonts } from "../src/fonts/scripts"
+import { SCRIPT_FONTS, dataScriptFor, dataScriptSyncSnippet, type ScriptFonts } from "../src/fonts/scripts"
 import { LOCALE_REGISTRY } from "../src/lib/locale/registry"
 
 // v0.22.0 (Batch 7, module D): the self-hosted fonts cover the Latin locales'
@@ -35,23 +35,53 @@ test("coverage.json lists every font file with its current size (run scripts/fon
     }
 })
 
-test("every Latin locale's exemplar characters are in every font file or in its fontFallbackChars", () => {
+// The latin-ext files stand in front of the app's fonts for the languages the rule in globals.css names (pl, tr);
+// a letter of such a language may come from either file of a family.
+const EXT_LANGUAGES = Array.from(read("src/app/globals.css").matchAll(/html:lang\(([\w-]+)\) body/g), (match) => match[1])
+const LATIN_FILES = Object.keys(files).filter((name) => name.endsWith("-latin.woff2"))
+
+test("every Latin locale's exemplar characters are in the font files its pages use or in its fontFallbackChars", () => {
+    assert.equal(LATIN_FILES.length, 4)
     const missing: string[] = []
     for (const [code, info] of Object.entries(LOCALE_REGISTRY)) {
         if (info.script !== "latn") continue
+        const sources = LATIN_FILES.map((name) => [name, ...(EXT_LANGUAGES.includes(code) ? [name.replace("-latin.", "-latin-ext.")] : [])])
+        const lacking = (char: string) => sources.filter((names) => !names.some((name) => covers(files[name], char.codePointAt(0) as number)))
         const chars = Array.from("ABCZabcz0123456789" + info.exemplarChars)
         for (const char of chars) {
             if (info.fontFallbackChars.includes(char)) continue
-            for (const [name, entry] of Object.entries(files)) {
-                if (!covers(entry, char.codePointAt(0) as number)) missing.push(`${code}: ${char} (U+${(char.codePointAt(0) as number).toString(16).toUpperCase()}) not in ${name}`)
-            }
+            for (const names of lacking(char)) missing.push(`${code}: ${char} (U+${(char.codePointAt(0) as number).toString(16).toUpperCase()}) not in ${names.join(" or ")}`)
         }
         // a fallback character really is missing from the files (else it should not be listed)
-        for (const char of Array.from(info.fontFallbackChars)) {
-            assert.ok(Object.values(files).some((entry) => !covers(entry, char.codePointAt(0) as number)), `${code}: ${char} is covered, drop it from fontFallbackChars`)
-        }
+        for (const char of Array.from(info.fontFallbackChars)) assert.ok(lacking(char).length > 0, `${code}: ${char} is covered, drop it from fontFallbackChars`)
     }
     assert.deepEqual(missing, [])
+})
+
+test("the latin-ext files: only for languages that need them, with a unicode-range, never through next/font (which would preload them)", () => {
+    const css = read("src/app/globals.css")
+    assert.deepEqual([...EXT_LANGUAGES].sort(), ["pl", "tr"])
+    for (const code of EXT_LANGUAGES) {
+        const info = LOCALE_REGISTRY[code as keyof typeof LOCALE_REGISTRY]
+        assert.ok(Array.from(info.exemplarChars).some((char) => LATIN_FILES.some((name) => !covers(files[name], char.codePointAt(0) as number))), `${code}: the latin files have all its letters`)
+        assert.ok(css.includes(`body [lang="${code}"]`), `${code}: its material on a page in another language`)
+    }
+    const faces = Array.from(css.matchAll(/@font-face \{([^}]*)\}/g), (match) => match[1]).filter((body) => body.includes("-latin-ext.woff2"))
+    assert.equal(faces.length, LATIN_FILES.length)
+    for (const name of LATIN_FILES) {
+        const own = faces.find((body) => body.includes(`url("../fonts/${name.replace("-latin.", "-latin-ext.")}")`))
+        assert.ok(own, name)
+        const ranges = (/unicode-range: ([^;]+);/.exec(own)?.[1] ?? "").split(", ").map((range) => range.replace("U+", "").split("-").map((hex) => parseInt(hex, 16)))
+        const inRange = (codePoint: number) => ranges.some(([from, to = from]) => codePoint >= from && codePoint <= to)
+        // no letter of the basic alphabet, German or French is taken from the new files
+        for (const char of Array.from("ABCZabcz0123456789 .,;:!?%\u00e4\u00f6\u00fc\u00df\u00e9\u00e8\u00e7\u201c\u201d\u201e\u2013\u2212\u20ac")) assert.equal(inRange(char.codePointAt(0) as number), false, `${name}: ${char}`)
+        // what the latin file lacks for these languages lies in the range and in the file
+        for (const code of EXT_LANGUAGES) for (const char of Array.from(LOCALE_REGISTRY[code as keyof typeof LOCALE_REGISTRY].exemplarChars)) {
+            const codePoint = char.codePointAt(0) as number
+            if (!covers(files[name], codePoint)) assert.ok(inRange(codePoint) && covers(files[name.replace("-latin.", "-latin-ext.")], codePoint), `${name}: ${char}`)
+        }
+    }
+    assert.doesNotMatch(read("src/app/layout.tsx"), /latin-ext\.woff2/)
 })
 
 test("no font file covers Cyrillic, CJK, Devanagari or Bengali (those scripts use the system fonts of src/fonts/scripts.ts)", () => {
@@ -94,6 +124,15 @@ test("a locale in another script declares the font stack and line height its scr
     assert.deepEqual(issues, [])
 })
 
+test("the script attribute follows the page's language once a language with its own script is enabled", () => {
+    // only Latin languages enabled: the inline script stays as it was
+    assert.equal(dataScriptSyncSnippet("latn", ["latn", "latn"]), "")
+    // a Greek page sets the attribute, whatever the browser's language was
+    assert.equal(dataScriptSyncSnippet("grek", ["latn", "grek"]), ';document.documentElement.setAttribute("data-script","grek")')
+    // an English page takes it off again (a Greek browser made the root layout set it)
+    assert.equal(dataScriptSyncSnippet("latn", ["latn", "grek"]), ';document.documentElement.removeAttribute("data-script")')
+})
+
 test("the registry check is not vacuous: a Russian or Hindi entry must carry exactly the SCRIPT_FONTS values", () => {
     const ru: RegistryFonts = { script: "cyrl", fontStack: { sans: ["Segoe UI", "Roboto", "Noto Sans", "system-ui"], display: ["Segoe UI", "Roboto", "Noto Sans", "system-ui"] }, lineHeightSafe: null }
     assert.deepEqual(registryFontIssues("ru", ru), [])
@@ -103,7 +142,7 @@ test("the registry check is not vacuous: a Russian or Hindi entry must carry exa
     const hi: RegistryFonts = { script: "deva", fontStack: { sans: ["Nirmala UI", "Kohinoor Devanagari", "Noto Sans Devanagari", "Mangal", "system-ui"], display: ["Nirmala UI", "Kohinoor Devanagari", "Noto Sans Devanagari", "Mangal", "system-ui"] }, lineHeightSafe: 1.25 }
     assert.deepEqual(registryFontIssues("hi", hi), [])
     assert.equal(registryFontIssues("hi", { ...hi, lineHeightSafe: null }).length, 1)
-    assert.equal(registryFontIssues("xx", { script: "grek", fontStack: { sans: ["system-ui"] }, lineHeightSafe: null }).length, 1, "a script without SCRIPT_FONTS entry")
+    assert.equal(registryFontIssues("xx", { script: "thai", fontStack: { sans: ["system-ui"] }, lineHeightSafe: null }).length, 1, "a script without SCRIPT_FONTS entry")
 })
 
 // the innermost CSS blocks as [selector, body]
@@ -116,7 +155,7 @@ test("globals.css declares the --font-script-* variables only under [data-script
     const blocks = cssBlocks(read("src/app/globals.css"))
     for (const [selector, body] of blocks) {
         if (/--font-script-/.test(body.replace(/var\(--font-script-[a-z]+, system-ui\)/g, ""))) {
-            assert.match(selector, /^\[data-script="(cyrl|hans|deva|beng)"\]$/, selector)
+            assert.match(selector, /^\[data-script="(cyrl|grek|hans|jpan|deva|beng|arab|hebr)"\]$/, selector)
         }
     }
     for (const [script, fonts] of Object.entries(SCRIPT_FONTS)) {

@@ -104,7 +104,7 @@ export function DesignSection({ taskName, design, groups, counts }: {
                                 </p>
                                 {/* a nested factor: its counts within each level of its parent (v0.16.3) */}
                                 {factor.within && levelCount <= LIST_LEVELS_UP_TO && factor.within.byLevel.map((group) => (
-                                    <p key={group.parentLevel} className="pl-3" data-design-factor-within={`${factor.key}@${group.parentLevel}`}>
+                                    <p key={group.parentLevel} className="ps-3" data-design-factor-within={`${factor.key}@${group.parentLevel}`}>
                                         {t("nestedCounts", {
                                             factor: name,
                                             parent: levelName(group.parentLevel),

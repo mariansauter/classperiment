@@ -117,7 +117,7 @@ test("support page: the running costs in the first person, the owner's paragraph
         const { intro } = entry.content.what
         assert.deepEqual(intro.match(/\d+/g), ["45", "540", "20", "25", "90", "2026", "9", "5"], `${code}: the numbers of the paragraph`)
         assert.doesNotMatch(intro, /\d €|€ \d/, `${code}: a no-break space between the number and the euro sign`)
-        assert.match(intro, /(mindestens|at least|au moins|al menos|almeno|pelo menos) (45\u00a0€|€45|€\u00a045)/, `${code}: the month's amount is a lower bound`)
+        assert.match(intro, /(mindestens|at least|au moins|al menos|almeno|pelo menos|τουλάχιστον|co najmniej|przynajmniej|en az) (45\u00a0€|€45|€\u00a045)|(至少|不低于|少なくとも|最低でも|最低)[^\d€]{0,12}(45[\u00a0 ]?(€|欧元|ユーロ)|€\u00a0?45)|45[\u00a0 ]?(€|欧元|ユーロ)以上|((?:ما )?لا [يت]قل عن|حداقل|دست\u200c?کم|לפחות)[^\d€]{0,16}(45[\u00a0 ]?(€|يورو|یورو|אירו)|€\u00a0?45)|(45[\u00a0 ]?(€|يورو|یورو|אירו)|€\u00a0?45)[^\d€.]{0,20}(على الأقل|לפחות)/, `${code}: the month's amount is a lower bound`)
         const [month, year, server, tool, , , people, each] = (intro.match(/\d+/g) ?? []).map(Number)
         assert.equal(server + tool, month, `${code}: the two parts add up to the month`)
         assert.equal(month * 12, year, `${code}: twelve months`)
@@ -211,7 +211,7 @@ test("support page: free for lecturers and students in both languages, voluntary
 
 // The words a further language has for a donation and for tax. The French
 // page said "don" until the review of 2026-11-11.
-const TRANSLATED_DONATION_WORDING = /\bdons?\b|donateur|donaci[oó]n|donativo|donaz|doaç|\bdoar\b|\bimpôts?\b|fiscal|impuesto|imposto|déduc|deduc|desgrav/i
+const TRANSLATED_DONATION_WORDING = /\bdons?\b|donateur|donaci[oó]n|donativo|donaz|doaç|\bdoar\b|\bimpôts?\b|fiscal|impuesto|imposto|déduc|deduc|desgrav|δωρεά(?!ν)|δωρεές|δωρεών|δωρίζ|δωρητ|χορηγ|φορολογ|φόρο|φόρω|εκπίπτ|darowizn|darczy|(?<![a-z\u00e0-\u017e])dat(?:ek|k[iou\u00f3])|podat(?:ek|k)|odlicze|bağ[ıI]ş|(?<![a-z\u00e0-\u017e])h[i\u0130]be(?!r)|verg[i\u0130]|捐|税|寄付|寄附|寄贈|募金|献金|控除|تبرع|تبرّع|زكاة|ضريب|ضرائب|خصم ضريبي|(?<![\u0620-\u06d3])(?:[وبلف]?(?:ال)?)(?:هبة|صدقة|صدقات)(?![\u0620-\u06d3])|(?<![\u0620-\u06d3])(?:اهدا|اهدای|اهداء|هبه|نذری|صدقه)(?![\u0620-\u06d3])|اعانه|خیریه|دونیت|مالیات|(?<![\u05d0-\u05ea])[והבלכמש]{0,3}(?:תרומה|תרומות|תרומת|תרום|תרמו|נדבה|נדבות|צדקה|מסים|מיסים|מס הכנסה|זיכוי ממס|פטור ממס)(?![\u05d0-\u05ea])/i
 
 test("support page in every further language: no word for a donation or for tax, in the page texts and in the page description", () => {
     const dir = path.resolve(process.cwd(), "src", "content", "support")

@@ -24,7 +24,7 @@ test("English: comma delimiter and decimal points, as before", () => {
     )
 })
 
-for (const locale of ["de", "fr", "es", "it", "pt-BR"]) {
+for (const locale of ["de", "fr", "es", "it", "pt-BR", "pl"]) {
     // a decimal comma is quoted, exactly as in the class export (csv.ts)
     test(`${locale}: semicolon delimiter and decimal commas`, () => {
         const csv = studentResultCsv(ROWS, locale)
@@ -39,6 +39,11 @@ for (const locale of ["de", "fr", "es", "it", "pt-BR"]) {
         assert.equal(lines[8], "label;\"a, b; c\"")
     })
 }
+
+// v1.1.0: the one live language besides English with a decimal point
+test("ja: comma delimiter and decimal points, the same file as in English", () => {
+    assert.equal(studentResultCsv(ROWS, "ja"), studentResultCsv(ROWS, "en"))
+})
 
 test("an unknown language gets the English style", () => {
     assert.equal(studentResultCsv([["x", 1.5]], "xx"), "x,1.5\r\n")

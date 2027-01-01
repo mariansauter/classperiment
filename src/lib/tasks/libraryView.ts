@@ -1,3 +1,5 @@
+import { toHalfWidth } from "../locale/halfWidth"
+import { endsInCjk, joinSentences } from "../locale/sentences"
 import type { LocalizedTaskCatalogEntry } from "./catalog"
 import type { TaskLibraryCategoryId } from "./taskLibrary"
 import { searchKeywordText } from "./taskSearchKeywords"
@@ -54,11 +56,13 @@ export interface LibraryCounts {
 // "memoire"), "ß" becomes "ss", and only what is neither a letter nor a
 // digit splits the words. Before, every such letter turned into a space, so
 // a typed "ä" filtered nothing and "Wörter" matched no German task name.
+// The Polish l with a stroke and the Turkish i without a dot have no accent to
+// drop and are replaced; full-width Latin letters become the plain ones.
 const COMBINING_MARKS = new RegExp("\\p{M}+", "gu")
 const NOT_LETTER_OR_DIGIT = new RegExp("[^\\p{L}\\p{N}]+", "gu")
 
 export function normalizeSearchValue(value: string) {
-    return value.normalize("NFD").replace(COMBINING_MARKS, "").toLowerCase().replace(/ß/g, "ss").replace(NOT_LETTER_OR_DIGIT, " ").trim()
+    return toHalfWidth(value).normalize("NFD").replace(COMBINING_MARKS, "").toLowerCase().replace(/ß/g, "ss").replace(/\u0142/g, "l").replace(/\u0131/g, "i").replace(NOT_LETTER_OR_DIGIT, " ").trim()
 }
 
 // the search covers both names, the library texts and the category, and
@@ -174,8 +178,12 @@ export function changedSettingKeys(config: Record<string, number>, defaults: Rec
     return Object.keys(defaults).filter((key) => key in config && config[key] !== defaults[key])
 }
 
+// the same signs in full width, also inside a closing quotation mark
+const CJK_SENTENCE_END = /[\u3002\uff01\uff1f\uff1a\uff09][\u2019\u201d\u300d\u300f]*$/
+
 function withFullStop(text: string) {
-    return /[.!?…:)]$/.test(text) ? text : `${text}.`
+    if (/[.!?…:)]$/.test(text) || CJK_SENTENCE_END.test(text)) return text
+    return endsInCjk(text) ? `${text}\u3002` : `${text}.`
 }
 
 // The paragraph under the name: the catalog's one-line description and the
@@ -190,5 +198,5 @@ export function previewParagraph(task: Pick<LocalizedTaskCatalogEntry, "descript
     const normalizedPrinciple = normalizeSearchValue(principle)
     if (normalizedPrinciple.includes(normalizedDescription)) return principle
     if (normalizedDescription.includes(normalizedPrinciple)) return withFullStop(description)
-    return `${withFullStop(description)} ${principle}`
+    return joinSentences(withFullStop(description), principle)
 }

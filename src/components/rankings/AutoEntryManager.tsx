@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { INTERNATIONAL_COUNTRY_CODE } from "@/lib/autoPublishRules"
 import { COUNTRIES } from "@/lib/countries"
-import { intlTag } from "@/lib/locale"
+import { displayTag, intlTag } from "@/lib/locale"
 
 // the link the dashboard shows: /rankings#manage=<manage token>. The token
 // sits behind the "#": the browser sends it to no server with the page
@@ -199,7 +199,7 @@ export function AutoEntryManager() {
     }
     const entryName = entry ? (entry.auto ? t("auto.name") : entry.institution) : ""
     const entryDate = entry
-        ? new Intl.DateTimeFormat(intlTag(locale), entry.auto ? { month: "long", year: "numeric", timeZone: "UTC" } : { dateStyle: "medium" }).format(new Date(entry.publishedAt))
+        ? new Intl.DateTimeFormat(displayTag(intlTag(locale)), entry.auto ? { month: "long", year: "numeric", timeZone: "UTC" } : { dateStyle: "medium" }).format(new Date(entry.publishedAt))
         : ""
     const countryName = (code: string) => {
         if (code === INTERNATIONAL_COUNTRY_CODE) return t("auto.international")

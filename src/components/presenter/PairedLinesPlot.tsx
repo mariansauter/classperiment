@@ -2,6 +2,7 @@
 
 import { useLocale } from "next-intl"
 
+import { hasCjk, wrapCjkLabel } from "@/lib/cjkLabel"
 import { formatPresenterNumber } from "@/lib/tasks/instructorPresenter"
 
 // Classic within-subject "spaghetti" plot: one faint line per participant
@@ -104,12 +105,15 @@ export function PairedLinesPlot({
 
 const LABEL_LINE_HEIGHT = 14
 const LABEL_LINE_CHARS = 20
+// 128 px for 20 characters at 12 px
+const LABEL_CHAR_EM = 0.53
 const LABEL_MAX_LINES = 3
 
 // the label's words greedily packed into lines of at most LABEL_LINE_CHARS
 // (a longer single word stands alone); more than LABEL_MAX_LINES lines are
 // joined into the last one
 export function wrapLabel(label: string): string[] {
+    if (hasCjk(label)) return wrapCjkLabel(label, LABEL_LINE_CHARS, LABEL_CHAR_EM, LABEL_MAX_LINES)
     const words = label.trim().split(/\s+/).filter(Boolean)
     if (words.length === 0) return [""]
     const lines: string[] = []

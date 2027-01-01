@@ -10,9 +10,20 @@
 export interface FreeRecallLimits {
     maxEntryChars: number
     maxEntries: number
+    // December 2026: characters that part two words like a space does
+    // (CJK_WORD_SEPARATORS for Chinese and Japanese, ARABIC_WORD_SEPARATORS for the
+    // right-to-left pools); none: white space only
+    separators?: string
 }
 
 export const FREE_RECALL_LIMITS: FreeRecallLimits = { maxEntryChars: 40, maxEntries: 40 }
+
+// Chinese and Japanese put 、 ， or ・ between the words of a list, not a space
+// (with the half-width forms)
+export const CJK_WORD_SEPARATORS = "、，・,､･"
+
+// January 2027: the comma of Arabic and Persian (U+060C)
+export const ARABIC_WORD_SEPARATORS = "\u060c"
 
 // What counts as the same word: Unicode normalised, case ignored, outer
 // whitespace and every outer run of punctuation marks and symbols removed
@@ -32,7 +43,9 @@ export function checkEntry(
     previous: readonly string[],
     limits: FreeRecallLimits = FREE_RECALL_LIMITS
 ): { ok: true; normalized: string } | { ok: false; problem: FreeRecallEntryProblem } {
-    const trimmed = text.trim()
+    const separators = limits.separators ?? ""
+    const spaced = separators === "" ? text : Array.from(text, (character) => (separators.includes(character) ? " " : character)).join("")
+    const trimmed = spaced.trim()
     if (trimmed === "") return { ok: false, problem: "empty" }
     if (/\s/.test(trimmed)) return { ok: false, problem: "severalWords" }
     if (trimmed.length > limits.maxEntryChars) return { ok: false, problem: "tooLong" }
@@ -104,8 +117,10 @@ export interface FreeRecallScoringOptions {
     fuzzy?: FreeRecallFuzzyRule | null
     // v0.23: a further step after normalizeEntry for the entries, the targets
     // and the intrusion words alike (the font-size task's French, Spanish,
-    // Italian and Portuguese pools: foldDiacritics); none: the entries as
-    // normalised (every German and English list)
+    // Italian and Portuguese pools: foldDiacritics; its Greek pool: foldGreek; its Polish
+    // pool: foldPolish; its Turkish pool: foldTurkish; its Japanese pool: foldJapanese;
+    // its Arabic pool: foldArabic; its Persian pool: foldPersian; its Hebrew pool: foldHebrew);
+    // none: the entries as normalised (every German and English list, the Chinese pool)
     fold?: (value: string) => string
 }
 
@@ -115,6 +130,78 @@ export interface FreeRecallScoringOptions {
 // normalizeEntry has already turned ä, ö, ü into ae, oe, ue)
 export function foldDiacritics(value: string): string {
     return value.normalize("NFD").replace(/\p{M}+/gu, "").normalize("NFC")
+}
+
+// December 2026: the fold of a Greek pool. A typed word matches its target when
+// the tonos or the dialytika is missing or misplaced, when a final sigma is
+// typed as σ or a medial one as ς, and in capitals ("λαγος", "λαγόσ" and
+// "ΛΑΓΟΣ" = "λαγός"). Only Greek letters are lower-cased and only ς is mapped,
+// so every other input comes out as foldDiacritics gives it.
+export function foldGreek(value: string): string {
+    return foldDiacritics(value).replace(/\p{Script=Greek}+/gu, (letters) => letters.toLowerCase()).replace(/ς/g, "σ")
+}
+
+// December 2026: the fold of a Polish pool: foldDiacritics, and ł counts as l (ł
+// has no Unicode decomposition, so foldDiacritics leaves it as it is).
+export function foldPolish(value: string): string {
+    return foldDiacritics(value).replace(/ł/g, "l").replace(/Ł/g, "L")
+}
+
+// December 2026: the fold of a Turkish pool, for an entry after normalizeEntry. A
+// word typed with or without the Turkish letters, and in capitals with I or İ,
+// matches its target: foldDiacritics gives c, g, s for ç, ğ, ş and i for the
+// lower-cased İ, ı counts as i, and the German step of normalizeEntry (ö = oe,
+// ü = ue) is taken back to o and u ("köprü", "kopru" and "KÖPRÜ" = "kopru").
+export function foldTurkish(value: string): string {
+    return foldDiacritics(value).replace(/ı/g, "i").replace(/oe/g, "o").replace(/ue/g, "u")
+}
+
+// December 2026: katakana as hiragana, so the two count as the same. The voicing
+// marks stay (が is not か): a Japanese pool never gets foldDiacritics.
+export function foldKana(value: string): string {
+    return value.replace(/[\u30a1-\u30f6]/g, (character) => String.fromCharCode(character.charCodeAt(0) - 0x60))
+}
+
+// December 2026: the fold of a Japanese pool, made from its accepted written forms
+// (per shown word: kanji, hiragana, katakana). An entry that is one of them, in
+// either kana, becomes the shown word; every other entry stays as it is, so a
+// word that is not on the list never counts.
+export function foldJapanese(accepted: Readonly<Record<string, readonly string[]>>): (value: string) => string {
+    const shown = new Map<string, string>()
+    for (const [word, forms] of Object.entries(accepted)) {
+        for (const form of [word, ...forms]) shown.set(foldKana(normalizeEntry(form)), normalizeEntry(word))
+    }
+    return (value) => shown.get(foldKana(value)) ?? value
+}
+
+// January 2027: a typed word without the invisible characters that a right-to-left
+// keyboard, a paste or a careful hand puts into it: direction marks, the half-space
+// of Persian (U+200C) and the tatweel, the stroke that stretches an Arabic word
+// (U+0640). The recall field takes them out first (FreeRecallPanel.tsx, clean): with a
+// mark outside a quotation mark normalizeEntry would not find the quotation mark.
+export function withoutMarks(value: string): string {
+    return value.replace(/[\p{Cf}\u0640]/gu, "")
+}
+
+// January 2027: the fold of an Arabic pool. withoutMarks, then foldDiacritics (it
+// takes the vowel signs, and the hamza and the madda from alef, waw and ye), then
+// alef wasla counts as alef, ta marbuta as he, alef maqsura as ye, and the ye and
+// the kaf of a Persian keyboard as the Arabic ones.
+export function foldArabic(value: string): string {
+    return foldDiacritics(withoutMarks(value)).replace(/\u0671/g, "\u0627").replace(/\u0629/g, "\u0647").replace(/[\u0649\u06cc]/g, "\u064a").replace(/\u06a9/g, "\u0643")
+}
+
+// January 2027: the fold of a Persian pool: as in Arabic, but towards the Persian
+// letters, so a word typed on an Arabic keyboard counts. foldDiacritics comes first:
+// it turns the ye with hamza into the Arabic ye. Alef with madda counts as alef.
+export function foldPersian(value: string): string {
+    return foldDiacritics(withoutMarks(value)).replace(/\u0671/g, "\u0627").replace(/[\u064a\u0649]/g, "\u06cc").replace(/\u0643/g, "\u06a9").replace(/[\u0629\u06d5\u06c1]/g, "\u0647")
+}
+
+// January 2027: the fold of a Hebrew pool: without vowel points, and a final letter
+// counts as its ordinary form, the next code point (final kaf, mem, nun, pe, tsadi).
+export function foldHebrew(value: string): string {
+    return foldDiacritics(withoutMarks(value)).replace(/[\u05da\u05dd\u05df\u05e3\u05e5]/g, (letter) => String.fromCharCode(letter.charCodeAt(0) + 1))
 }
 
 export interface FreeRecallScore {

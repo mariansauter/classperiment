@@ -51,7 +51,7 @@ test("the index lists the locale folders (de first, live, 89 files and all 89 ta
     for (const code of Object.keys(manifest).filter((code) => code !== "de")) {
         assert.ok(registry[code], `${code}: a registered locale`)
         assert.equal(manifest[code].status, registry[code].status, code)
-        // v0.23: fr, es, it and pt-BR are live and still loaded on demand (only en and de are bundled)
+        // v0.23: fr, es, it and pt-BR, v1.1.0: pl and ja are live and still loaded on demand (only en and de are bundled)
         assert.ok(manifest[code].status === "live" || manifest[code].status === "preview", code)
         assert.ok(!Object.prototype.hasOwnProperty.call(STATIC_RUNTIME_COPY, code), `${code}: not bundled statically`)
         assert.ok(Object.prototype.hasOwnProperty.call(RUNTIME_COPY_LOADERS, code), `${code}: loaded on demand`)

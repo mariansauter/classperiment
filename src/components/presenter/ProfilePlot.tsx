@@ -45,7 +45,7 @@ export function ProfilePlot({ profile }: { profile: PresenterProfile }) {
                 <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>
             </div>
 
-            <div className="mt-3 flex flex-wrap gap-4 text-sm text-foreground/80" aria-hidden="true">
+            <div className="keep-ltr mt-3 flex flex-wrap gap-4 text-sm text-foreground/80" aria-hidden="true">
                 {profile.series.map((series, index) => (
                     <span key={series.id} className="inline-flex items-center gap-2">
                         <svg width="36" height="12" viewBox="0 0 36 12">
@@ -94,21 +94,21 @@ export function ProfilePlot({ profile }: { profile: PresenterProfile }) {
                 <table className="w-full border-collapse text-sm" data-profile-table="">
                     <caption className="sr-only">{title}</caption>
                     <thead>
-                        <tr className="border-b border-border/80 text-left text-xs text-muted-foreground">
-                            <th scope="col" className="py-1.5 pr-3 font-medium">{t("profileTable.bin")}</th>
+                        <tr className="border-b border-border/80 text-left rtl:text-right text-xs text-muted-foreground">
+                            <th scope="col" className="py-1.5 pe-3 font-medium">{t("profileTable.bin")}</th>
                             {profile.series.map((series, index) => (
-                                <th key={series.id} scope="col" className="py-1.5 pr-3 font-medium">{seriesLabels[index]}</th>
+                                <th key={series.id} scope="col" className="py-1.5 pe-3 font-medium">{seriesLabels[index]}</th>
                             ))}
                         </tr>
                     </thead>
                     <tbody>
                         {profile.bins.map((bin, binIndex) => (
                             <tr key={bin.id} className="border-b border-border/50">
-                                <th scope="row" className="py-1.5 pr-3 text-left font-semibold">{binLabels[binIndex]}</th>
+                                <th scope="row" className="py-1.5 pe-3 text-left rtl:text-right font-semibold">{binLabels[binIndex]}</th>
                                 {profile.series.map((series) => {
                                     const metric = series.metrics[binIndex]
                                     return (
-                                        <td key={series.id} className="py-1.5 pr-3 tabular-nums">
+                                        <td key={series.id} className="py-1.5 pe-3 tabular-nums">
                                             {metric
                                                 ? hasPresenterInterval(metric)
                                                     ? t("profileTable.valueWithInterval", { value: formatMetricNumber(metric.mean, profile.value, locale), low: formatMetricNumber(metric.ciLow, profile.value, locale), high: formatMetricNumber(metric.ciHigh, profile.value, locale), unit })
@@ -120,15 +120,15 @@ export function ProfilePlot({ profile }: { profile: PresenterProfile }) {
                             </tr>
                         ))}
                         <tr className="border-b border-border/50 text-muted-foreground">
-                            <th scope="row" className="py-1.5 pr-3 text-left font-medium">{t("profileTable.people")}</th>
+                            <th scope="row" className="py-1.5 pe-3 text-left rtl:text-right font-medium">{t("profileTable.people")}</th>
                             {profile.series.map((series) => (
-                                <td key={series.id} className="py-1.5 pr-3 tabular-nums">{profile.count}</td>
+                                <td key={series.id} className="py-1.5 pe-3 tabular-nums">{profile.count}</td>
                             ))}
                         </tr>
                         <tr className="text-muted-foreground">
-                            <th scope="row" className="py-1.5 pr-3 text-left font-medium">{t("profileTable.denominator")}</th>
+                            <th scope="row" className="py-1.5 pe-3 text-left rtl:text-right font-medium">{t("profileTable.denominator")}</th>
                             {profile.series.map((series) => (
-                                <td key={series.id} className="py-1.5 pr-3 tabular-nums">{series.denominator ?? t("noMetric")}</td>
+                                <td key={series.id} className="py-1.5 pe-3 tabular-nums">{series.denominator ?? t("noMetric")}</td>
                             ))}
                         </tr>
                     </tbody>

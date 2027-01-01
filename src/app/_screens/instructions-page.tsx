@@ -282,7 +282,7 @@ export default function InstructionsPage() {
                                     onClick={() => handleJoinSuccessor(activeConfig.successorCode as string)}
                                 >
                                     {t("status.joinNextButton")}
-                                    <ArrowRight className="ml-2 h-4 w-4" />
+                                    <ArrowRight className="ms-2 h-4 w-4" />
                                 </Button>
                             )}
                         </div>
@@ -306,7 +306,7 @@ export default function InstructionsPage() {
                             disabled={activeConfig.status === "created" || activeConfig.status === "ended"}
                         >
                             {activeConfig.status === "created" ? t("card.waitingButton") : activeConfig.status === "ended" ? t("card.unavailableButton") : t("card.beginButton")}
-                            <ArrowRight className="ml-2 h-4 w-4" />
+                            <ArrowRight className="ms-2 h-4 w-4" />
                         </Button>
                     </CardFooter>
                 </Card>
@@ -320,7 +320,7 @@ export default function InstructionsPage() {
                         {taskEntry.responseButtons && taskEntry.responseButtons.length > 0 && !taskEntry.responseButtonsFor && (
                             <div className="space-y-2">
                                 <div className="text-sm font-medium text-foreground">{t("moreInfo.responseMapping")}</div>
-                                <div className="flex flex-wrap gap-2">
+                                <div className="flex flex-wrap gap-2 rtl:flex-row-reverse rtl:justify-end">
                                     {taskEntry.responseButtons.map((button) => (
                                         <div
                                             key={`${taskEntry.taskName}_${button.key}`}

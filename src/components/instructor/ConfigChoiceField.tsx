@@ -93,7 +93,7 @@ export function ConfigChoiceField({
                         const next = choiceValueFromSelect(field, event.target.value)
                         if (next !== undefined) onCommit(next)
                     }}
-                    className={cn("h-11 truncate rounded-[10px] pl-3 text-[14.5px] shadow-none lg:h-10", changed && "border-primary bg-primary/10")}
+                    className={cn("h-11 truncate rounded-[10px] ps-3 text-[14.5px] shadow-none lg:h-10", changed && "border-primary bg-primary/10")}
                 >
                     {options.map((option) => (
                         <option key={option.value} value={String(option.value)} disabled={unavailable.has(option.value) || undefined}>{option.label}</option>

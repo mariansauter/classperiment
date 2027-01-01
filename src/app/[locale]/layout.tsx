@@ -15,7 +15,8 @@ import { LocaleSuggestion } from "@/components/brand/LocaleSuggestion"
 import { UnverifiedTranslationNotice } from "@/components/brand/UnverifiedTranslationNotice"
 import { FooterFeedbackTrigger } from "@/components/feedback/FooterFeedbackTrigger"
 import { routing } from "@/lib/i18nRouting"
-import { isEnabledLocale, isLiveLocale, localeInfo, resolveAppLocale } from "@/lib/locale"
+import { dataScriptSyncSnippet } from "@/fonts/scripts"
+import { dirSyncSnippet, enabledLocales, isEnabledLocale, isLiveLocale, localeInfo, resolveAppLocale } from "@/lib/locale"
 import { NEWS_PAGE_PATH } from "@/lib/news"
 import { SITE_ORIGIN } from "@/lib/seo"
 import { SUPPORT_PAGE_PATH } from "@/lib/supportLink"
@@ -82,7 +83,7 @@ export default async function LocaleLayout({
                 runs after hydration and covers client-side switches. */}
             <script
                 dangerouslySetInnerHTML={{
-                    __html: `document.documentElement.lang=${JSON.stringify(locale)}`
+                    __html: `document.documentElement.lang=${JSON.stringify(locale)}${dataScriptSyncSnippet(localeInfo(locale).script, enabledLocales().map((code) => localeInfo(code).script))}${dirSyncSnippet(locale, enabledLocales())}`
                 }}
             />
             {/* First focusable element on every page (WCAG 2.4.1): visually
@@ -90,7 +91,7 @@ export default async function LocaleLayout({
                 sticky header. Targets the <main> landmark below. */}
             <a
                 href="#main-content"
-                className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-primary-foreground focus:shadow-lg"
+                className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-primary-foreground focus:shadow-lg"
             >
                 {t("skipToContent")}
             </a>
@@ -114,12 +115,12 @@ export default async function LocaleLayout({
                         <BrandLockup />
                     </div>
                     {/* lg:contents dissolves this group on desktops: the nav then sits
-                        right of the logo (its lg:mr-auto takes the free space) and
+                        right of the logo (its lg:me-auto takes the free space) and
                         only the language switch stays at the right edge. Phones and
                         tablets keep nav and language switch together on the right. */}
                     <div className="flex flex-wrap items-center justify-end gap-x-1.5 gap-y-1 min-[360px]:gap-y-1.5 sm:gap-2 lg:contents">
-                        <HeaderNav className="lg:ml-3" />
-                        <div className="hidden lg:mr-auto lg:block">
+                        <HeaderNav className="lg:ms-3" />
+                        <div className="hidden lg:me-auto lg:block">
                             <HeaderMenu />
                         </div>
                         <Suspense fallback={<LocaleSwitcherFallback />}>

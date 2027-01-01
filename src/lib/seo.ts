@@ -1,11 +1,12 @@
 import { ENABLED_LOCALES, isEnabledLocale } from "./locale/enabled"
 import { isLiveLocale, localeInfo } from "./locale/info"
 import { DEFAULT_LOCALE, LIVE_LOCALES, type LiveLocale } from "./locale/registry"
+import { joinSentences } from "./locale/sentences"
 
 // What search engines read (v0.22.0, Batch 7 module E; DECISIONS-B7 §6):
 // one origin, absolute hreflang links with x-default, a canonical link per
-// page, the sitemap and robots.txt. Live locales only (v0.23: en, de, fr,
-// es, pt-BR and it; the four further ones are indexed like en and de, their
+// page, the sitemap and robots.txt. Live locales only (v1.1.0: en, de, fr,
+// es, pt-BR, it, pl and ja; the six further ones are indexed like en and de, their
 // notice of an unverified translation changes nothing here): a preview
 // locale exists only in a preview build and never appears in hreflang or the
 // sitemap (its pages carry noindex, see [locale]/layout.tsx). Relative
@@ -101,11 +102,14 @@ export const ROBOTS_DISALLOW: readonly string[] = [
 // already too long gets its name and its catalogue line.
 export const META_DESCRIPTION_LIMIT = 160
 
+// a Chinese or Japanese sentence ends without a space; closing quotation marks and brackets stay with it
+const SENTENCE_BREAK = /(?<=[.!?])\s+|(?<=[\u3002\uff01\uff1f][\u2019\u201d\u300d\u300f\uff09]*)(?![\u2019\u201d\u300d\u300f\uff09])\s*/
+
 export function taskMetaDescription(parts: { displayName: string; short: string; studentAction: string; principle: string }, limit = META_DESCRIPTION_LIMIT): string {
-    const sentences = [parts.studentAction, parts.principle].flatMap((text) => text.trim().split(/(?<=[.!?])\s+/).filter(Boolean))
+    const sentences = [parts.studentAction, parts.principle].flatMap((text) => text.trim().split(SENTENCE_BREAK).filter(Boolean))
     let description = ""
     for (const sentence of sentences) {
-        const next = description ? `${description} ${sentence}` : sentence
+        const next = description ? joinSentences(description, sentence) : sentence
         if (next.length > limit) break
         description = next
     }

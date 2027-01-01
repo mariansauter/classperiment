@@ -857,13 +857,21 @@ test("the screen wake lock: asked for at the start, again when the page comes ba
 // --- the material of the further languages (v0.23, Batch 10) ----------------------------------------
 
 // the delivered lists (internal/batch10-material/material/drm_false_recognition; English: internal/batch11-english,
-// batch 11): page, language, version, theme words
+// batch 11; Greek: internal/greek-material; Polish, Turkish, Chinese and Japanese: internal/lang-wave, both December 2026; Arabic, Persian and Hebrew: internal/lang-wave, January 2027): page, language, version, theme words
 const FURTHER_DRM: ReadonlyArray<{ page: string; language: string; version: string; lures: string[]; f10: string; practice: [string, string, string] }> = [
     { page: "en", language: "en", version: "drm-en-published-v1", lures: ["sleep", "doctor", "window", "music"], f10: "frame", practice: ["ball", "carrot", "tunnel"] },
     { page: "fr", language: "fr", version: "drm-fr-own-v1", lures: ["sommeil", "médecin", "fenêtre", "musique"], f10: "vitre", practice: ["bouton", "tomate", "tunnel"] },
     { page: "es", language: "es", version: "drm-es-own-v1", lures: ["sueño", "médico", "ventana", "música"], f10: "vidrio", practice: ["pelota", "tomate", "túnel"] },
     { page: "it", language: "it", version: "drm-it-own-v1", lures: ["sonno", "medico", "finestra", "musica"], f10: "anta", practice: ["palla", "pomodoro", "ponte"] },
-    { page: "pt-BR", language: "pt", version: "drm-pt-BR-own-v1", lures: ["sono", "médico", "janela", "música"], f10: "persiana", practice: ["bola", "tomate", "túnel"] }
+    { page: "pt-BR", language: "pt", version: "drm-pt-BR-own-v1", lures: ["sono", "médico", "janela", "música"], f10: "persiana", practice: ["bola", "tomate", "túnel"] },
+    { page: "el", language: "el", version: "drm-el-own-v1", lures: ["ύπνος", "γιατρός", "παράθυρο", "μουσική"], f10: "γυαλί", practice: ["μπάλα", "ντομάτα", "γέφυρα"] },
+    { page: "pl", language: "pl", version: "drm-pl-own-v1", lures: ["sen", "lekarz", "okno", "muzyka"], f10: "szyba", practice: ["piłka", "pomidor", "tunel"] },
+    { page: "tr", language: "tr", version: "drm-tr-own-v1", lures: ["uyku", "doktor", "pencere", "müzik"], f10: "kapı", practice: ["top", "domates", "köprü"] },
+    { page: "zh-CN", language: "zh", version: "drm-zh-own-v1", lures: ["睡觉", "医生", "窗户", "音乐"], f10: "墙壁", practice: ["篮球", "土豆", "隧道"] },
+    { page: "ja", language: "ja", version: "drm-ja-own-v1", lures: ["睡眠", "医者", "窓", "音楽"], f10: "日差し", practice: ["ボール", "トマト", "トンネル"] },
+    { page: "ar", language: "ar", version: "drm-ar-own-v1", lures: ["نوم", "طبيب", "نافذة", "موسيقى"], f10: "جدار", practice: ["كرة", "طماطم", "جسر"] },
+    { page: "fa", language: "fa", version: "drm-fa-own-v1", lures: ["خواب", "دکتر", "پنجره", "موسیقی"], f10: "قاب", practice: ["قاشق", "هویج", "تونل"] },
+    { page: "he", language: "he", version: "drm-he-own-v1", lures: ["שינה", "רופא", "חלון", "מוזיקה"], f10: "שמשה", practice: ["ברווז", "מזלג", "גשר"] }
 ]
 
 const variantMaterial = (language: string): DrmMaterial => {
@@ -872,9 +880,9 @@ const variantMaterial = (language: string): DrmMaterial => {
     return variant!.material
 }
 
-test("material per language: German first and the fallback, then en, fr, es, it and pt (the Brazilian lists), each with its own version", () => {
+test("material per language: German first and the fallback, then en, fr, es, it, pt (the Brazilian lists), el, pl, tr, zh, ja, ar, fa and he, each with its own version", () => {
     assert.deepEqual(DRM_MATERIAL_SPEC.variants.map((variant) => [variant.language, variant.version]), [
-        ["de", "drm-de-own-v1"], ["en", "drm-en-published-v1"], ["fr", "drm-fr-own-v1"], ["es", "drm-es-own-v1"], ["it", "drm-it-own-v1"], ["pt", "drm-pt-BR-own-v1"]
+        ["de", "drm-de-own-v1"], ["en", "drm-en-published-v1"], ["fr", "drm-fr-own-v1"], ["es", "drm-es-own-v1"], ["it", "drm-it-own-v1"], ["pt", "drm-pt-BR-own-v1"], ["el", "drm-el-own-v1"], ["pl", "drm-pl-own-v1"], ["tr", "drm-tr-own-v1"], ["zh", "drm-zh-own-v1"], ["ja", "drm-ja-own-v1"], ["ar", "drm-ar-own-v1"], ["fa", "drm-fa-own-v1"], ["he", "drm-he-own-v1"]
     ])
     assert.equal(DRM_MATERIAL_SPEC.fallback, "de")
     assert.equal(DRM_MATERIAL_SPEC.pooling, "by-version")
@@ -914,7 +922,9 @@ test("material per language: the German rules hold for every list (48 different 
             for (const lure of lures) {
                 assert.ok(!lower(word).includes(lower(lure)), `${variant.language}: ${word} holds ${lure}`)
                 assert.ok(!lower(word).startsWith(lower(lure).slice(0, 4)), `${variant.language}: ${word} starts like ${lure}`)
-                assert.ok(!withinOneEdit(lower(word), lower(lure)), `${variant.language}: ${word} one edit from ${lure}`)
+                // one edit says nothing about words of one or two characters: there no word shares a character with a theme word
+                if (variant.language === "zh" || variant.language === "ja") assert.ok(!Array.from(word).some((character) => lure.includes(character)), `${variant.language}: ${word} shares a character with ${lure}`)
+                else assert.ok(!withinOneEdit(lower(word), lower(lure)), `${variant.language}: ${word} one edit from ${lure}`)
             }
         }
         // the further languages write lower case, as delivered (German capitalises its nouns)
@@ -922,7 +932,7 @@ test("material per language: the German rules hold for every list (48 different 
     }
 })
 
-test("material per page: en, fr, es, it and pt-BR get their own lists and version without the notice; de, de-AT and other pages the German ones", () => {
+test("material per page: en, fr, es, it, pt-BR, el, pl, tr, zh-CN, ja, ar, fa and he get their own lists and version without the notice; de, de-AT and other pages the German ones", () => {
     for (const entry of FURTHER_DRM) {
         const variant = drmVariantFor(entry.page)
         assert.equal(variant.language, entry.language, entry.page)
@@ -1151,11 +1161,15 @@ test("batch 11: the English instructions name no English theme word apart from t
 test("nothing a further language shows before the resolution names its theme words", () => {
     for (const entry of FURTHER_DRM) {
         const messages = readMessages(entry.page)
+        // a preview language whose texts are not imported yet has nothing to check
+        if (messages.tasks === undefined) continue
         const texts = ["displayName", "description", "mobileTouchHint"].map((key) => messageAt(messages, `tasks.meta.drm_false_recognition.${key}`))
             .concat([messageAt(messages, "tasks.library.drm_false_recognition.principle")])
             .filter((text): text is string => typeof text === "string")
         assert.ok(texts.length >= 3, entry.page)
-        const lures = new RegExp(`(?<!\\p{L})(?:${entry.lures.join("|")})(?!\\p{L})`, "iu")
+        // no spaces between Chinese or Japanese words: the theme word anywhere in the text
+        // (Arabic or Hebrew: the article and one-letter words stand attached to the word)
+        const lures = entry.language === "zh" || entry.language === "ja" || entry.language === "ar" || entry.language === "he" ? new RegExp(entry.lures.join("|"), "u") : new RegExp(`(?<!\\p{L})(?:${entry.lures.join("|")})(?!\\p{L})`, "iu")
         for (const text of texts) assert.doesNotMatch(text, lures, `${entry.page}: ${text}`)
     }
 })

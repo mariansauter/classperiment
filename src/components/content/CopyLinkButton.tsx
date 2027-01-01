@@ -51,7 +51,7 @@ export function CopyLinkButton({ url, labels }: { url: string; labels: { action:
                 type="button"
                 onClick={copy}
                 data-copy-state={state}
-                className="btn-press mt-1 inline-flex min-h-11 max-w-full items-center gap-2 self-start rounded-xl border border-input bg-card px-4 py-2 text-left text-[15.5px] font-semibold leading-snug text-foreground ring-offset-background transition-colors duration-150 ease-out hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                className="btn-press mt-1 inline-flex min-h-11 max-w-full items-center gap-2 self-start rounded-xl border border-input bg-card px-4 py-2 text-left rtl:text-right text-[15.5px] font-semibold leading-snug text-foreground ring-offset-background transition-colors duration-150 ease-out hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
                 {state === "done" ? <Check aria-hidden="true" className="h-[18px] w-[18px] shrink-0" /> : <LinkIcon aria-hidden="true" className="h-[18px] w-[18px] shrink-0" />}
                 <span className="min-w-0">{label}</span>

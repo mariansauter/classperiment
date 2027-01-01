@@ -90,7 +90,7 @@ test("the class view: a further figure with the response time per contrast level
     // both texts exist in every language of the site
     for (const locale of ALL_LOCALES) {
         const presenterMessages = (loadMerged(locale) as { pages: { instructorSession: { results: { presenter: { labels: Record<string, string>; supplementaryDescriptions: Record<string, string> } } } } }).pages.instructorSession.results.presenter
-        assert.ok(presenterMessages.labels.gcRtTitle.length > 5, `${locale} title`)
+        assert.ok(presenterMessages.labels.gcRtTitle.length > (/^(zh|ja)\b/.test(locale) ? 2 : 5), `${locale} title`)
         assert.ok(presenterMessages.supplementaryDescriptions.gabor_contrast_rt.includes("{count, plural,"), `${locale} description`)
     }
 })

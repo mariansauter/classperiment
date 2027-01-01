@@ -30,9 +30,9 @@ function lookup(messages: Messages, key: string): unknown {
 
 // the field each task records its version in, and its German and English versions
 const TASKS = {
-    affective_priming: { field: "materialVersion", de: "de-1", en: "en-1", fr: "fr-1" },
-    iat_flowers_insects: { field: "materialSet", de: "de-1", en: "en-1", fr: "fr-1" },
-    font_size_jol: { field: "poolVersion", de: "font-de-own-v1", en: "font-en-own-v1", fr: "font-fr-own-v1" }
+    affective_priming: { field: "materialVersion", de: "de-1", en: "en-1", fr: "fr-1", el: "el-1", pl: "pl-1", tr: "tr-1", zh: "zh-1", ja: "ja-1", ar: "ar-1", fa: "fa-1", he: "he-1" },
+    iat_flowers_insects: { field: "materialSet", de: "de-1", en: "en-1", fr: "fr-1", el: "el-1", pl: "pl-1", tr: "tr-1", zh: "zh-1", ja: "ja-1", ar: "ar-1", fa: "fa-1", he: "he-1" },
+    font_size_jol: { field: "poolVersion", de: "font-de-own-v1", en: "font-en-own-v1", fr: "font-fr-own-v1", el: "font-el-own-v1", pl: "font-pl-own-v1", tr: "font-tr-own-v1", zh: "font-zh-own-v1", ja: "font-ja-own-v1", ar: "font-ar-own-v1", fa: "font-fa-own-v1", he: "font-he-own-v1" }
 } as const
 type TaskName = keyof typeof TASKS
 
@@ -74,6 +74,14 @@ test("material version rows: a class whose counted runs carry one version looks 
             ["German without a recorded version", [...runs(task, null, 2, 20), ...runs(task, versions.de, 2, 30)], []],
             ["English", runs(task, versions.en, 4, 40), []],
             ["French", runs(task, versions.fr, 3, 50), []],
+            ["Greek", runs(task, versions.el, 3, 55), []],
+            ["Polish", runs(task, versions.pl, 3, 56), []],
+            ["Turkish", runs(task, versions.tr, 3, 57), []],
+            ["Chinese", runs(task, versions.zh, 3, 58), []],
+            ["Japanese", runs(task, versions.ja, 3, 59), []],
+            ["Arabic", runs(task, versions.ar, 3, 80), []],
+            ["Persian", runs(task, versions.fa, 3, 81), []],
+            ["Hebrew", runs(task, versions.he, 3, 82), []],
             // a run left out by the quality rule does not make a class mixed (the figures pool only the counted runs)
             ["German with an English run left out", runs(task, versions.de, 3, 60), runs(task, versions.en, 1, 70)],
             ["nobody yet", [], []]
@@ -114,6 +122,12 @@ test("material version rows: a class with German and English runs counts the run
         // a German, an English and a French run: a row each, in the order of the material languages
         const three = buildInstructorPresenterData(task, [...runs(task, versions.fr, 1, 130), ...runs(task, versions.en, 1, 140), ...runs(task, versions.de, 1, 150)]) as InstructorPresenterSnapshot
         assert.deepEqual(three.methods?.rows.map((row) => row.id), [`runs:${versions.de}`, `runs:${versions.en}`, `runs:${versions.fr}`], task)
+        const greek = buildInstructorPresenterData(task, [...runs(task, versions.el, 2, 160), ...runs(task, versions.de, 1, 170)]) as InstructorPresenterSnapshot
+        assert.deepEqual(greek.methods?.rows.map((row) => [row.id, row.amount]), [[`runs:${versions.de}`, 1], [`runs:${versions.el}`, 2]], task)
+        for (const version of [versions.pl, versions.tr, versions.zh, versions.ja, versions.ar, versions.fa, versions.he]) {
+            const mixed = buildInstructorPresenterData(task, [...runs(task, version, 2, 180), ...runs(task, versions.de, 1, 190)]) as InstructorPresenterSnapshot
+            assert.deepEqual(mixed.methods?.rows.map((row) => [row.id, row.amount]), [[`runs:${versions.de}`, 1], [`runs:${version}`, 2]], `${task} ${version}`)
+        }
     }
 })
 
@@ -123,7 +137,7 @@ test("material version rows: one label key with the version as a parameter and o
     assert.equal(lookup(en, MIXED_WORD_SETS_WARNING_KEY), "This session mixes runs with word sets in different languages. The class figures pool them; the sets are not translations of each other, so compare with care.")
     assert.equal(lookup(de, MIXED_WORD_SETS_WARNING_KEY), "Diese Sitzung mischt Durchgänge mit Wortsätzen in verschiedenen Sprachen. Die Klassengrafiken fassen sie zusammen; die Wortsätze sind keine Übersetzungen voneinander, deshalb bitte vorsichtig vergleichen.")
     // the title is the one every methods block has, the same words as the truth effect's in every language
-    for (const locale of ["en", "de", "fr", "es", "it", "pt-BR"]) {
+    for (const locale of ["en", "de", "fr", "es", "it", "pt-BR", "pl", "ja"]) {
         const messages = readMessages(locale)
         assert.equal(lookup(messages, "pages.instructorSession.results.presenter.labels.teMethodsTitle"), lookup(messages, "pages.instructorSession.results.presenter.labels.ecMethodsTitle"), locale)
     }

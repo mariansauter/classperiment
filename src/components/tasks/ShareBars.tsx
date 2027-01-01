@@ -36,7 +36,7 @@ export function ShareBars({ items, scaleLabels, className }: {
     className?: string
 }) {
     return (
-        <div className={cn("space-y-3", className)} data-share-bars="">
+        <div className={cn("keep-ltr space-y-3", className)} data-share-bars="">
             {items.map((item) => {
                 if ("heading" in item) {
                     return <div key={item.id} className="pt-1 text-sm font-semibold text-foreground" data-share-heading={item.id}>{item.heading}</div>

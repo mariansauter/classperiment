@@ -21,6 +21,8 @@ import { useMaterialLocale } from "@/components/tasks/SessionMaterialLanguage"
 
 import { Button } from "@/components/ui/button"
 import { SummaryGrid, SummaryTile } from "@/components/tasks/SummaryTiles"
+import { cleanedFieldHandlers } from "@/lib/composition"
+import { typedDigits } from "@/lib/locale/halfWidth"
 import { cn } from "@/lib/utils"
 import {
     computeSerialPositionSummary,
@@ -385,7 +387,7 @@ const RunnerComp = ({ config, assignment, onComplete }: { config: SerialPosition
                             spellCheck={false}
                             maxLength={SP_FILLER_MAX_DIGITS}
                             value={fillerText}
-                            onChange={(event) => setFillerText(event.target.value.replace(/\D/g, "").slice(0, SP_FILLER_MAX_DIGITS))}
+                            {...cleanedFieldHandlers((text) => typedDigits(text, SP_FILLER_MAX_DIGITS), setFillerText)}
                             placeholder="Number"
                             className="h-11 min-w-0 flex-[2] rounded-md border border-input bg-background px-3 text-lg tabular-nums"
                             data-sp-filler-input=""

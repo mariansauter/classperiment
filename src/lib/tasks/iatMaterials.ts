@@ -28,6 +28,24 @@
 // our own, after the German set; no norm values. Words lower case, labels
 // capitalised, combined labels "<Target> or <evaluation>".
 //
+// Greek (language el; December 2026): an own set by the method of the German
+// one, pasted as delivered, labels included (internal/greek-material/material/
+// iat_flowers_insects/el.json and el.notes.md); no norms, no published list;
+// not yet read by a native speaker.
+//
+// Polish, Turkish, Chinese and Japanese (December 2026): own sets by the method of
+// the German one, pasted as delivered, labels included (internal/lang-wave/<locale>/material/
+// iat_flowers_insects/<code>.json and <code>.notes.md); no norms, no published list;
+// not yet read by a native speaker.
+// Chinese joins the combined labels without spaces.
+//
+// Arabic, Persian and Hebrew (January 2027): own sets by the method of the
+// German one, pasted as delivered, labels included (internal/lang-wave/<locale>/material/
+// iat_flowers_insects/<code>.json and <code>.notes.md); no norms, no published list;
+// not yet read by a native speaker.
+// The shadda of the Arabic evaluation labels belongs to them: no fold of vowel signs here.
+// The Persian plural labels hold a half-space (\u200c).
+//
 // The material is the one source of the labels: the runner, the category
 // overview, the side rails and the swap notice of section 5 read them from
 // the run's set. A page in one of these languages gets its own set (the
@@ -85,7 +103,7 @@ export const IAT_MATERIAL: IatMaterial = {
     }
 }
 
-// one set per material language: the German one, the English one of Batch 11 and the four of Batch 10, as delivered
+// one set per material language: the German one, the English one of Batch 11, the four of Batch 10, those of December 2026 (el, pl, tr, zh, ja) and those of January 2027 (ar, fa, he), as delivered
 export const IAT_MATERIALS: Readonly<Record<IatLanguage, IatMaterial>> = {
     de: IAT_MATERIAL,
     en: {
@@ -197,12 +215,188 @@ export const IAT_MATERIALS: Readonly<Record<IatLanguage, IatMaterial>> = {
             pleasant: ["alegria", "amor", "paz", "felicidade", "diversão"],
             unpleasant: ["dor", "ódio", "guerra", "sofrimento", "nojo"]
         }
+    },
+    el: {
+        version: IAT_MATERIAL_VERSIONS.el,
+        language: "el",
+        labels: {
+            flowers: "Λουλούδια",
+            insects: "Έντομα",
+            pleasant: "Ευχάριστο",
+            unpleasant: "Δυσάρεστο"
+        },
+        combinedLabels: {
+            "flowers+pleasant": "Λουλούδια ή ευχάριστο",
+            "flowers+unpleasant": "Λουλούδια ή δυσάρεστο",
+            "insects+pleasant": "Έντομα ή ευχάριστο",
+            "insects+unpleasant": "Έντομα ή δυσάρεστο"
+        },
+        words: {
+            flowers: ["τριαντάφυλλο", "τουλίπα", "παπαρούνα", "κρίνος", "ορχιδέα"],
+            insects: ["μυρμήγκι", "κατσαρίδα", "κουνούπι", "σφήκα", "σκαθάρι"],
+            pleasant: ["γέλιο", "αγάπη", "φιλία", "κέφι", "απόλαυση"],
+            unpleasant: ["πόνος", "μίσος", "πόλεμος", "θλίψη", "αηδία"]
+        }
+    },
+    pl: {
+        version: IAT_MATERIAL_VERSIONS.pl,
+        language: "pl",
+        labels: {
+            flowers: "Kwiaty",
+            insects: "Owady",
+            pleasant: "Przyjemne",
+            unpleasant: "Nieprzyjemne"
+        },
+        combinedLabels: {
+            "flowers+pleasant": "Kwiaty lub przyjemne",
+            "flowers+unpleasant": "Kwiaty lub nieprzyjemne",
+            "insects+pleasant": "Owady lub przyjemne",
+            "insects+unpleasant": "Owady lub nieprzyjemne"
+        },
+        words: {
+            flowers: ["tulipan", "żonkil", "fiołek", "konwalia", "orchidea"],
+            insects: ["mrówka", "mucha", "komar", "szerszeń", "karaluch"],
+            pleasant: ["radość", "miłość", "spokój", "szczęście", "śmiech"],
+            unpleasant: ["ból", "złość", "wojna", "cierpienie", "wstręt"]
+        }
+    },
+    tr: {
+        version: IAT_MATERIAL_VERSIONS.tr,
+        language: "tr",
+        labels: {
+            flowers: "Çiçekler",
+            insects: "Böcekler",
+            pleasant: "Hoş",
+            unpleasant: "Nahoş"
+        },
+        combinedLabels: {
+            "flowers+pleasant": "Çiçekler veya hoş",
+            "flowers+unpleasant": "Çiçekler veya nahoş",
+            "insects+pleasant": "Böcekler veya hoş",
+            "insects+unpleasant": "Böcekler veya nahoş"
+        },
+        words: {
+            flowers: ["papatya", "karanfil", "zambak", "sümbül", "orkide"],
+            insects: ["karınca", "sinek", "çekirge", "pire", "termit"],
+            pleasant: ["keyif", "aşk", "huzur", "mutluluk", "eğlence"],
+            unpleasant: ["korku", "nefret", "kavga", "üzüntü", "tiksinti"]
+        }
+    },
+    zh: {
+        version: IAT_MATERIAL_VERSIONS.zh,
+        language: "zh",
+        labels: {
+            flowers: "花卉",
+            insects: "昆虫",
+            pleasant: "愉快",
+            unpleasant: "不愉快"
+        },
+        combinedLabels: {
+            "flowers+pleasant": "花卉或愉快",
+            "flowers+unpleasant": "花卉或不愉快",
+            "insects+pleasant": "昆虫或愉快",
+            "insects+unpleasant": "昆虫或不愉快"
+        },
+        words: {
+            flowers: ["玫瑰", "牡丹", "水仙", "茉莉", "月季"],
+            insects: ["蚂蚁", "苍蝇", "蚊子", "黄蜂", "蟑螂"],
+            pleasant: ["喜悦", "爱情", "和平", "幸福", "欢乐"],
+            unpleasant: ["痛苦", "仇恨", "战争", "悲伤", "厌恶"]
+        }
+    },
+    ja: {
+        version: IAT_MATERIAL_VERSIONS.ja,
+        language: "ja",
+        labels: {
+            flowers: "花",
+            insects: "昆虫",
+            pleasant: "快い",
+            unpleasant: "不快な"
+        },
+        combinedLabels: {
+            "flowers+pleasant": "花 または 快い",
+            "flowers+unpleasant": "花 または 不快な",
+            "insects+pleasant": "昆虫 または 快い",
+            "insects+unpleasant": "昆虫 または 不快な"
+        },
+        words: {
+            flowers: ["バラ", "チューリップ", "ヒマワリ", "アサガオ", "タンポポ"],
+            insects: ["アリ", "ハエ", "カマキリ", "スズメバチ", "ゴキブリ"],
+            pleasant: ["喜び", "愛情", "平和", "幸せ", "笑顔"],
+            unpleasant: ["痛み", "憎しみ", "戦争", "恐怖", "嫌悪"]
+        }
+    },
+    ar: {
+        version: IAT_MATERIAL_VERSIONS.ar,
+        language: "ar",
+        labels: {
+            flowers: "زهور",
+            insects: "حشرات",
+            pleasant: "سارّ",
+            unpleasant: "غير سارّ"
+        },
+        combinedLabels: {
+            "flowers+pleasant": "زهور أو سارّ",
+            "flowers+unpleasant": "زهور أو غير سارّ",
+            "insects+pleasant": "حشرات أو سارّ",
+            "insects+unpleasant": "حشرات أو غير سارّ"
+        },
+        words: {
+            flowers: ["توليب", "قرنفل", "زنبق", "أوركيد", "بنفسج"],
+            insects: ["ذباب", "بعوض", "صرصور", "خنفساء", "جراد"],
+            pleasant: ["سعادة", "بهجة", "ضحك", "راحة", "تفاؤل"],
+            unpleasant: ["كراهية", "حزن", "خوف", "تقزز", "معاناة"]
+        }
+    },
+    fa: {
+        version: IAT_MATERIAL_VERSIONS.fa,
+        language: "fa",
+        labels: {
+            flowers: "گل\u200cها",
+            insects: "حشره\u200cها",
+            pleasant: "خوشایند",
+            unpleasant: "ناخوشایند"
+        },
+        combinedLabels: {
+            "flowers+pleasant": "گل\u200cها یا خوشایند",
+            "flowers+unpleasant": "گل\u200cها یا ناخوشایند",
+            "insects+pleasant": "حشره\u200cها یا خوشایند",
+            "insects+unpleasant": "حشره\u200cها یا ناخوشایند"
+        },
+        words: {
+            flowers: ["شمعدانی", "میخک", "سنبل", "اطلسی", "بابونه"],
+            insects: ["مورچه", "سوسک", "پشه", "زنبور", "موریانه"],
+            pleasant: ["عشق", "دوستی", "آرامش", "لذت", "خنده"],
+            unpleasant: ["درد", "نفرت", "خشونت", "اندوه", "ترس"]
+        }
+    },
+    he: {
+        version: IAT_MATERIAL_VERSIONS.he,
+        language: "he",
+        labels: {
+            flowers: "פרחים",
+            insects: "חרקים",
+            pleasant: "נעים",
+            unpleasant: "לא נעים"
+        },
+        combinedLabels: {
+            "flowers+pleasant": "פרחים או נעים",
+            "flowers+unpleasant": "פרחים או לא נעים",
+            "insects+pleasant": "חרקים או נעים",
+            "insects+unpleasant": "חרקים או לא נעים"
+        },
+        words: {
+            flowers: ["חמנית", "טוליפ", "סחלב", "לבנדר", "גרברה"],
+            insects: ["נמלה", "זבוב", "יתוש", "צרעה", "חרגול"],
+            pleasant: ["אהבה", "מתנה", "צחוק", "תענוג", "חיוך"],
+            unpleasant: ["כאב", "שנאה", "פחד", "עצבות", "גועל"]
+        }
     }
 }
 
 // the material registry's spec (src/lib/tasks/material): one set per
-// material language (German, the fallback, first; then English and the four of
-// Batch 10); a page in another language runs the German set with the
+// material language (German, the fallback, first; then English, the four of
+// Batch 10, Greek, Polish, Turkish, Chinese, Japanese, Arabic, Persian and Hebrew); a page in another language runs the German set with the
 // "Task language" notice
 export const IAT_MATERIAL_SPEC: TaskMaterialSpec<IatMaterial> = defineMaterialSpec<IatMaterial>({
     taskName: "iat_flowers_insects",

@@ -147,7 +147,7 @@ const PreviewComp = () => (
     <div className="flex w-full max-w-xs flex-col items-center gap-2" aria-hidden="true">
         <p className="text-sm font-semibold text-foreground"><MachineName symbol="diamond" /></p>
         <MachineBox symbol="diamond" />
-        <p className="text-sm text-foreground/85"><span>Practice points</span><span className="ml-2 font-bold tabular-nums">0</span></p>
+        <p className="text-sm text-foreground/85"><span>Practice points</span><span className="ml-2 font-bold tabular-nums rtl:ml-0 rtl:mr-2">0</span></p>
         <div className={cn(PRESS_AREA_CLASS, "border-slate-500")} style={PRESS_AREA_STYLE}>
             <span>Press</span>
         </div>

@@ -28,12 +28,12 @@ function BucketGroup({
             <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{title}</div>
             <div className="space-y-1.5">
                 {present.map((bucket) => (
-                    <div key={bucket} className="grid grid-cols-[72px_minmax(0,1fr)_28px] items-center gap-2 text-sm">
+                    <div key={bucket} className="keep-ltr grid grid-cols-[72px_minmax(0,1fr)_28px] items-center gap-2 text-sm">
                         <span className="text-xs font-medium text-foreground/80">{labelFor(bucket)}</span>
                         <div className="h-2 overflow-hidden rounded-full bg-muted">
                             <div className="h-full rounded-full bg-primary/70" style={{ width: `${Math.max((counts[bucket] / peak) * 100, 6)}%` }} />
                         </div>
-                        <span className="text-right text-xs font-semibold text-foreground">{counts[bucket]}</span>
+                        <span className="text-end text-xs font-semibold text-foreground">{counts[bucket]}</span>
                     </div>
                 ))}
             </div>

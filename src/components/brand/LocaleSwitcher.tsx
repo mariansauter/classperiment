@@ -22,7 +22,7 @@ function useCurrentHref(): string {
 }
 
 // Two routed locales keep the pill row of v0.21; three or more (production
-// since v0.23: six live locales) get a menu with the languages' own names.
+// since v0.23; eight live locales since v1.1.0) get a menu with the languages' own names.
 export function LocaleSwitcher() {
     return routing.locales.length > 2 ? <LocaleMenu locales={routing.locales} /> : <LocalePills />
 }
@@ -75,6 +75,9 @@ function LocalePills() {
 // Space on the button opens it, the arrow keys move through the entries (the
 // arrows on the button open it at the current language), Escape closes it and
 // returns to the button, Tab past the list or a click outside closes it.
+// The header is sticky, so the page cannot be scrolled to an entry below the
+// screen: a list that is too long scrolls by itself (10rem: the header in three
+// rows on the narrowest phones, and the gap under the button).
 export function LocaleMenu({ locales }: { locales: readonly AppLocale[] }) {
     const locale = useLocale()
     const href = useCurrentHref()
@@ -180,7 +183,7 @@ export function LocaleMenu({ locales }: { locales: readonly AppLocale[] }) {
                 id={panelId}
                 aria-label={t("label")}
                 hidden={!open}
-                className="absolute right-0 top-full z-50 mt-2 w-56 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-border/80 bg-card p-1.5 shadow-[0_16px_40px_-16px_rgba(15,23,42,0.35)]"
+                className="absolute end-0 top-full z-50 mt-2 w-56 max-w-[calc(100vw-1.5rem)] max-h-[calc(100dvh-10rem)] overflow-y-auto overscroll-contain rounded-2xl border border-border/80 bg-card p-1.5 shadow-[0_16px_40px_-16px_rgba(15,23,42,0.35)]"
             >
                 <ul ref={listRef} className="space-y-0.5" onKeyDown={onListKeyDown}>
                     {locales.map((nextLocale) => {

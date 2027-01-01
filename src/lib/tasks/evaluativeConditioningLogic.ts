@@ -9,7 +9,7 @@
 // adaptation transfers the principle to six made-up names and twelve own
 // German words (evaluativeConditioningMaterials.ts, material version
 // ec-word-de-v1; since v0.23 also French, Spanish, Italian and Brazilian
-// Portuguese sets with the same word ids, recorded as the run's
+// Portuguese, since December 2026 Greek, Polish, Turkish, Chinese and Japanese, since January 2027 Arabic, Persian and Hebrew sets with the same word ids, recorded as the run's
 // materialVersion; the ids and initials make the plan and the scoring the
 // same in every language). Within every person two names are paired with pleasant,
 // two with unpleasant and two with neutral words. Which names those are is

@@ -102,7 +102,7 @@ export function HeaderMenu() {
                 id={panelId}
                 aria-label={t("menu.label")}
                 hidden={!open}
-                className="absolute left-0 top-full z-50 mt-2 w-64 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-border/80 bg-card p-1.5 shadow-[0_16px_40px_-16px_rgba(15,23,42,0.35)]"
+                className="absolute start-0 top-full z-50 mt-2 w-64 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-border/80 bg-card p-1.5 shadow-[0_16px_40px_-16px_rgba(15,23,42,0.35)]"
             >
                 <ul className="space-y-0.5">
                     {links.map(({ href, label, icon: Icon }) => {
@@ -133,7 +133,7 @@ export function HeaderMenu() {
                                     setOpen(false)
                                     setFeedbackOpen(true)
                                 }}
-                                className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-medium text-foreground/85 transition-colors hover:bg-muted/60 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2 text-left rtl:text-right text-sm font-medium text-foreground/85 transition-colors hover:bg-muted/60 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                             >
                                 <MessageSquare className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                                 {t("menu.feedback")}

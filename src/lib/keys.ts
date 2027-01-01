@@ -27,8 +27,8 @@
 //    Linux and ChromeOS only through getModifierState("AltGraph")): KeyX → x, NumpadN → N, DigitN → N only
 //    without Shift (AZERTY's unshifted digit row; QWERTY Shift+7 "&" stays
 //    rejected), Space → space, Enter/NumpadEnter → enter. This covers
-//    Cyrillic, Devanagari and Bengali layouts and an active CJK input method
-//    (key "Process", code "KeyF"). A key printing ASCII punctuation (a Latin
+//    Cyrillic, Greek, Arabic, Persian, Hebrew, Devanagari and Bengali layouts
+//    and an active CJK input method (key "Process", code "KeyF"). A key printing ASCII punctuation (a Latin
 //    layout) falls back on the digit row only: AZERTY's "&" is 1, but its ","
 //    on the M key and Dvorak's "." on the E key are no letters;
 // 5. else null.
@@ -189,8 +189,15 @@ function standardToken(e: KeyLike): KeyToken | null {
     // their letters (rule 1): only the digit row falls back there (AZERTY's
     // "&" is the 1 key), never a letter key (AZERTY's "," on the M key,
     // Dvorak's "." on the E key)
-    if (token !== null && key.length === 1 && key.charCodeAt(0) < 0x80 && !isDigitCode(e.code)) return null
+    if (token !== null && key.length === 1 && key.charCodeAt(0) < 0x80 && !isDigitCode(e.code) && !isHebrewLetterKey(key, e.code)) return null
     return token
+}
+
+// The Hebrew layout prints "/" on the Q key and "'" on the W key; its other
+// letter keys print Hebrew letters. No Latin layout has these two pairs
+// (Dvorak's "'" is on Q, its "/" right of P).
+function isHebrewLetterKey(key: string, code: string | undefined): boolean {
+    return (key === "/" && code === "KeyQ") || (key === "'" && code === "KeyW")
 }
 
 function isDigitCode(code: string | undefined): boolean {
@@ -303,6 +310,12 @@ export function isModifierChord(e: { ctrlKey?: boolean; metaKey?: boolean; altKe
 // in capitals.
 export function physicalKeyId(e: KeyLike): string {
     return typeof e.code === "string" && e.code.length > 0 ? e.code : e.key.toUpperCase()
+}
+
+// The B key of a press whose key the browser does not name: the Arabic layout
+// types two letters with it (composition.ts, typeArabicB).
+export function isUnnamedKeyB(e: KeyLike): boolean {
+    return e.key === "Unidentified" && e.code === "KeyB"
 }
 
 // the English names, the fallback when no translator is passed

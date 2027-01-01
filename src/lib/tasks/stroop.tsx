@@ -11,6 +11,7 @@ import { SummaryGrid, SummaryTile } from "@/components/tasks/SummaryTiles"
 import { useTouchDevice } from "@/lib/useTouchDevice"
 import { keyToken } from "@/lib/keys"
 import { stroopSampleFit, stroopWordFit, stroopWords, type StroopWords } from "./codeCopyWords"
+import { materialLangTagFor } from "./material/resolve"
 
 export interface StroopConfig {
     trialsCount: number
@@ -98,7 +99,8 @@ const InstructionsComp = ({ config }: { config: StroopConfig }) => {
 }
 
 const PreviewComp = () => {
-    const words = stroopWords(useMaterialLocale("stroop_short"))
+    const materialLocale = useMaterialLocale("stroop_short")
+    const words = stroopWords(materialLocale)
     const sampleFit = stroopSampleFit(words)
     const copy = STROOP_COPY
     const isTouchDevice = useTouchDevice()
@@ -108,7 +110,7 @@ const PreviewComp = () => {
             <div className="flex items-center gap-4">
                 <span className="text-3xl font-black">+</span>
                 <span aria-hidden="true" className="text-xl text-muted-foreground/60">→</span>
-                <span className={`text-5xl font-black text-blue-500 uppercase tracking-widest ${sampleFit ? "stimulus-word-fit" : ""}`} style={(sampleFit ?? undefined) as CSSProperties | undefined}>{words.RED}</span>
+                <span lang={materialLangTagFor("stroop_short", materialLocale)} className={`text-5xl font-black text-blue-500 uppercase tracking-widest ${sampleFit ? "stimulus-word-fit" : ""}`} style={(sampleFit ?? undefined) as CSSProperties | undefined}>{words.RED}</span>
             </div>
             <div className="flex gap-3 font-mono text-xs">
                 <div className="flex items-center gap-2 rounded border bg-background px-2 py-1">
@@ -132,7 +134,8 @@ type RunnerPhase = "GET_READY" | "FIXATION" | "STIMULUS" | "PRACTICE_TRANSITION"
 const RESTART_PHASES: readonly RunnerPhase[] = ["GET_READY", "FIXATION", "STIMULUS", "ITI"]
 
 const RunnerComp = ({ config, onComplete }: { config: StroopConfig, onComplete: (trials: StroopTrial[]) => void }) => {
-    const words = stroopWords(useMaterialLocale("stroop_short"))
+    const materialLocale = useMaterialLocale("stroop_short")
+    const words = stroopWords(materialLocale)
     const copy = STROOP_COPY
     const [phase, setPhase] = useState<RunnerPhase>("GET_READY")
     const [trials, setTrials] = useState<StroopTrial[]>([])
@@ -286,7 +289,7 @@ const RunnerComp = ({ config, onComplete }: { config: StroopConfig, onComplete: 
             {stim?.isPractice && <PracticeBadge />}
             {phase === "FIXATION" && <div className="text-6xl font-black">+</div>}
             {phase === "STIMULUS" && stim && (
-                <div className={`text-8xl font-black ${textColorMap[stim.color]} uppercase tracking-widest ${fit ? "stimulus-word-fit" : ""}`} style={(fit ?? undefined) as CSSProperties | undefined}>{words[stim.word as keyof StroopWords]}</div>
+                <div lang={materialLangTagFor("stroop_short", materialLocale)} className={`text-8xl font-black ${textColorMap[stim.color]} uppercase tracking-widest ${fit ? "stimulus-word-fit" : ""}`} style={(fit ?? undefined) as CSSProperties | undefined}>{words[stim.word as keyof StroopWords]}</div>
             )}
         </div>
     )

@@ -50,7 +50,7 @@ export const FR_NNBSP_RULES: TypographyRule[] = [
 
 // one entry per registered locale that is not a pseudo locale; a further
 // locale without one counts as undecided (tests/messagesTypography.test.ts
-// requires the live ones, en, de, fr, es, pt-BR and it, and accepts
+// requires the live ones, en, de, fr, es, pt-BR, it, pl and ja, and accepts
 // registered codes only)
 export const LOCALE_TYPOGRAPHY: Record<string, LocaleTypography> = {
     en: { status: "settled", rules: NBSP_RULES },
@@ -58,5 +58,13 @@ export const LOCALE_TYPOGRAPHY: Record<string, LocaleTypography> = {
     fr: { status: "draft", rules: FR_NNBSP_RULES },
     es: { status: "undecided", rules: [] },
     "pt-BR": { status: "undecided", rules: [] },
-    it: { status: "undecided", rules: [] }
+    it: { status: "undecided", rules: [] },
+    el: { status: "undecided", rules: [] },
+    pl: { status: "undecided", rules: [] },
+    tr: { status: "undecided", rules: [] },
+    "zh-CN": { status: "undecided", rules: [] },
+    ja: { status: "undecided", rules: [] },
+    ar: { status: "undecided", rules: [] },
+    fa: { status: "undecided", rules: [] },
+    he: { status: "undecided", rules: [] }
 }

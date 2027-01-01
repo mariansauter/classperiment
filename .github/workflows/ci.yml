@@ -40,7 +40,7 @@ jobs:
               run: npm run build
 
             # v0.22.0: the production build routes exactly the live locales
-            # (v0.23: en, de, fr, es, pt-BR, it; no /fr-XA); the script also
+            # (v1.1: en, de, fr, es, pt-BR, it, pl, ja; no /fr-XA); the script also
             # fails when an env file of the app sets the preview variable
             - name: Production locales
               run: node scripts/i18n/assertProductionLocales.cjs

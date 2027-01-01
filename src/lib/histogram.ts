@@ -2,7 +2,7 @@
 // the projector, and the student "you vs the class" card must bin identically,
 // so the numeric core lives here (pure, import-safe on server and client).
 
-import { localeInfo, localiseDecimal } from "./locale"
+import { localeInfo, localiseDecimal, ltrNumber } from "./locale"
 
 export interface HistogramBin {
     start: number
@@ -154,7 +154,7 @@ export function formatStepValue(value: number, signed = false, locale?: string):
         const info = localeInfo(locale)
         const text = localiseDecimal(digits, info.code)
         if (Number(digits) === 0) return text
-        return value < 0 ? `${info.minus}${text}` : signed ? `+${text}` : text
+        return ltrNumber(value < 0 ? `${info.minus}${text}` : signed ? `+${text}` : text, locale)
     }
     const text = Number.isInteger(value) ? String(value) : value.toFixed(1)
     return signed && value > 0 ? `+${text}` : text

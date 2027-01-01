@@ -26,13 +26,13 @@ export function ItemOverviewCard({ overview }: { overview: PresenterItemOverview
                 <div className="overflow-x-auto">
                     <table className="w-full min-w-[560px] border-collapse text-sm">
                         <thead>
-                            <tr className="border-b border-border/80 text-left text-xs text-muted-foreground">
-                                <th scope="col" className="py-1 pr-2 font-medium">#</th>
-                                <th scope="col" className="py-1 pr-3 font-medium">{overview.itemHeader ? translateMaybe(translate, overview.itemHeader.labelKey, overview.itemHeader.label) : t("itemOverview.item")}</th>
+                            <tr className="border-b border-border/80 text-left rtl:text-right text-xs text-muted-foreground">
+                                <th scope="col" className="py-1 pe-2 font-medium">#</th>
+                                <th scope="col" className="py-1 pe-3 font-medium">{overview.itemHeader ? translateMaybe(translate, overview.itemHeader.labelKey, overview.itemHeader.label) : t("itemOverview.item")}</th>
                                 {overview.columns.map((column) => (
-                                    <th key={column.id} scope="col" className="py-1 pr-3 text-right font-medium">{translateMaybe(translate, column.labelKey, column.label)}</th>
+                                    <th key={column.id} scope="col" className="py-1 pe-3 text-end font-medium">{translateMaybe(translate, column.labelKey, column.label)}</th>
                                 ))}
-                                {overview.difference && <th scope="col" className="py-1 text-right font-medium">{translateMaybe(translate, overview.difference.labelKey, overview.difference.label)}</th>}
+                                {overview.difference && <th scope="col" className="py-1 text-end font-medium">{translateMaybe(translate, overview.difference.labelKey, overview.difference.label)}</th>}
                             </tr>
                         </thead>
                         <tbody>
@@ -42,20 +42,20 @@ export function ItemOverviewCard({ overview }: { overview: PresenterItemOverview
                                 const difference = first && last && row.cells.length > 1 ? last.mean - first.mean : null
                                 return (
                                     <tr key={row.id} className="border-b border-border/50 align-top" data-presenter-item={row.id}>
-                                        <td className="py-1.5 pr-2 font-mono text-xs text-muted-foreground">{row.id}</td>
-                                        <td className="py-1.5 pr-3">
+                                        <td className="py-1.5 pe-2 font-mono text-xs text-muted-foreground">{row.id}</td>
+                                        <td className="py-1.5 pe-3">
                                             <span lang={row.lang}>{row.label}</span>
-                                            {row.tag && <span className="ml-2 whitespace-nowrap rounded-full border border-border/80 px-1.5 py-0.5 text-[11px] font-semibold text-foreground/80" data-presenter-item-tag="">{translateMaybe(translate, row.tagKey, row.tag)}</span>}
+                                            {row.tag && <span className="ms-2 whitespace-nowrap rounded-full border border-border/80 px-1.5 py-0.5 text-[11px] font-semibold text-foreground/80" data-presenter-item-tag="">{translateMaybe(translate, row.tagKey, row.tag)}</span>}
                                         </td>
                                         {row.cells.map((cell, index) => (
-                                            <td key={overview.columns[index]?.id ?? index} className="whitespace-nowrap py-1.5 pr-3 text-right tabular-nums">
+                                            <td key={overview.columns[index]?.id ?? index} className="whitespace-nowrap py-1.5 pe-3 text-end tabular-nums">
                                                 {cell
                                                     ? <>{formatMetricNumber(cell.mean, overview.value, locale)} <span className="text-xs text-muted-foreground">({t("seriesCount", { count: cell.count })})</span></>
                                                     : <span className="text-muted-foreground">{t("noMetric")}</span>}
                                             </td>
                                         ))}
                                         {overview.difference && (
-                                            <td className="whitespace-nowrap py-1.5 text-right font-semibold tabular-nums">{difference !== null ? formatMetricNumber(difference, signed, locale) : "—"}</td>
+                                            <td className="whitespace-nowrap py-1.5 text-end font-semibold tabular-nums">{difference !== null ? formatMetricNumber(difference, signed, locale) : "—"}</td>
                                         )}
                                     </tr>
                                 )

@@ -14,7 +14,7 @@ import { pageAlternates } from "@/lib/seo"
 import { CountryMark } from "@/components/rankings/CountryMark"
 import { publicationSettingsText } from "@/components/rankings/publicationSettingsText"
 import { differingSettings, publicationSettingsStatus } from "@/lib/publicationSettings"
-import { listJoin } from "@/lib/locale/format"
+import { displayTag, listJoin } from "@/lib/locale/format"
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
@@ -53,10 +53,10 @@ export default async function RankingsComparePage(props: {
         .filter((value): value is string => typeof value === "string" && UUID_PATTERN.test(value))
 
     const rows = ids.length === 2 ? await getPublishedSessionsByIds(ids) : []
-    const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: "medium" })
+    const dateFormat = new Intl.DateTimeFormat(displayTag(locale), { dateStyle: "medium" })
     // v0.34.0: an automatic entry is "Anonymous class" with its month only
     const tRankings = await getTranslations("pages.rankings")
-    const monthFormat = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" })
+    const monthFormat = new Intl.DateTimeFormat(displayTag(locale), { month: "long", year: "numeric", timeZone: "UTC" })
     const entryName = (row: { auto: boolean; institution: string }) => row.auto ? tRankings("auto.name") : row.institution
     const rowDate = (row: { auto: boolean; publishedAt: Date | string }) => (row.auto ? monthFormat : dateFormat).format(new Date(row.publishedAt))
 
@@ -68,7 +68,7 @@ export default async function RankingsComparePage(props: {
             <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">{t("title")}</h1>
             <p className="max-w-2xl text-base leading-relaxed text-foreground/70 sm:text-lg">{t("subtitle")}</p>
             <a href={`/${locale}/rankings`} className="inline-block text-sm font-medium text-primary underline-offset-4 hover:underline">
-                ← {t("back")}
+                <span className="rtl:inline-block rtl:-scale-x-100">←</span> {t("back")}
             </a>
         </div>
     )

@@ -37,14 +37,14 @@ export function ClassGroupsCard({ snapshot, caption }: { snapshot: ClassResultsS
     const format = (value: number, outcome: NonNullable<ClassResultsSnapshot["groups"]>["outcomes"][number]) => {
         const unit = outcome.format === "percent" ? "%" : outcome.unit ? translateMaybe(translate, outcome.unitKey, outcome.unit) : ""
         // v0.21.0: a real minus sign and a no-break space before the unit
-        const text = formatClassGroupNumber(value, outcome, locale).replace(/^-/, PRESENTER_MINUS)
+        const text = formatClassGroupNumber(value, outcome, locale).replace(/^([\u200e\u200f\u061c]*)-/, `$1${PRESENTER_MINUS}`)
         return joinPresenterUnit(text, unit)
     }
     // v0.17.0 (Lane G2): a difference of two means with its sign and the
     // difference's own unit (percentage points), never "%"
     const formatDifference = (value: number, outcome: NonNullable<ClassResultsSnapshot["groups"]>["outcomes"][number]) => {
         const difference = outcome.difference
-        const signedText = formatClassGroupDifference(value, outcome, locale).replace(/^-/, PRESENTER_MINUS)
+        const signedText = formatClassGroupDifference(value, outcome, locale).replace(/^([\u200e\u200f\u061c]*)-/, `$1${PRESENTER_MINUS}`)
         const unit = difference && (difference.unit || difference.unitKey)
             ? translateMaybe(translate, difference.unitKey, difference.unit ?? "")
             : outcome.format === "percent" ? translateMaybe(translate, "pages.instructorSession.results.presenter.units.points", "pts") : ""
@@ -65,8 +65,8 @@ export function ClassGroupsCard({ snapshot, caption }: { snapshot: ClassResultsS
                     <div key={outcome.id} className="space-y-2">
                         <h3 className="text-base font-semibold tracking-tight text-foreground">
                             {translateMaybe(translate, outcome.labelKey, outcome.label)}
-                            {outcome.statistic === "median" && <span className="ml-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">{t("groupsMedian")}</span>}
-                            {descriptive && outcome.statistic === "mean" && <span className="ml-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">{t("classMean")}</span>}
+                            {outcome.statistic === "median" && <span className="ms-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">{t("groupsMedian")}</span>}
+                            {descriptive && outcome.statistic === "mean" && <span className="ms-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">{t("classMean")}</span>}
                         </h3>
                         <dl className="grid gap-3 sm:grid-cols-2">
                             {groups.levels.map((level) => {

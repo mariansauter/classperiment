@@ -26,7 +26,8 @@
 // runs per material version and a note when the versions are mixed. A
 // German session sees none of it; since Batch 11 the English names
 // (scm-en-own-v1) are a language of their own, and a stored run of an
-// English page with the German names stays a German-names run by its version. (The projector's panel takes
+// English page with the German names stays a German-names run by its version;
+// since December 2026 the Greek, Polish, Turkish, Chinese and Japanese, since January 2027 the Arabic, Persian and Hebrew names join in the same way. (The projector's panel takes
 // no class data, as for every task of v0.17.11: it names the objects in the
 // material language of the instructor's page.)
 
@@ -243,7 +244,15 @@ export const schemaSceneMemoryPresenter: PresenterTaskDefinition = {
                 fr: { id: "runsFr", label: `Runs with the French object names (${SCM_MATERIAL_VERSIONS.fr})`, labelKey: `${LABEL_PREFIX}.scmRunsFr`, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "fr") }), when: languageRow("fr") },
                 es: { id: "runsEs", label: `Runs with the Spanish object names (${SCM_MATERIAL_VERSIONS.es})`, labelKey: `${LABEL_PREFIX}.scmRunsEs`, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "es") }), when: languageRow("es") },
                 it: { id: "runsIt", label: `Runs with the Italian object names (${SCM_MATERIAL_VERSIONS.it})`, labelKey: `${LABEL_PREFIX}.scmRunsIt`, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "it") }), when: languageRow("it") },
-                pt: { id: "runsPt", label: `Runs with the Brazilian Portuguese object names (${SCM_MATERIAL_VERSIONS.pt})`, labelKey: `${LABEL_PREFIX}.scmRunsPt`, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "pt") }), when: languageRow("pt") }
+                pt: { id: "runsPt", label: `Runs with the Brazilian Portuguese object names (${SCM_MATERIAL_VERSIONS.pt})`, labelKey: `${LABEL_PREFIX}.scmRunsPt`, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "pt") }), when: languageRow("pt") },
+                el: { id: "runsEl", label: `Runs with the Greek object names (${SCM_MATERIAL_VERSIONS.el})`, labelKey: `${LABEL_PREFIX}.scmRunsEl`, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "el") }), when: languageRow("el") },
+                pl: { id: "runsPl", label: `Runs with the Polish object names (${SCM_MATERIAL_VERSIONS.pl})`, labelKey: `${LABEL_PREFIX}.scmRunsPl`, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "pl") }), when: languageRow("pl") },
+                tr: { id: "runsTr", label: `Runs with the Turkish object names (${SCM_MATERIAL_VERSIONS.tr})`, labelKey: `${LABEL_PREFIX}.scmRunsTr`, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "tr") }), when: languageRow("tr") },
+                zh: { id: "runsZh", label: `Runs with the Chinese object names (${SCM_MATERIAL_VERSIONS.zh})`, labelKey: `${LABEL_PREFIX}.scmRunsZh`, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "zh") }), when: languageRow("zh") },
+                ja: { id: "runsJa", label: `Runs with the Japanese object names (${SCM_MATERIAL_VERSIONS.ja})`, labelKey: `${LABEL_PREFIX}.scmRunsJa`, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "ja") }), when: languageRow("ja") },
+                ar: { id: "runsAr", label: `Runs with the Arabic object names (${SCM_MATERIAL_VERSIONS.ar})`, labelKey: `${LABEL_PREFIX}.scmRunsAr`, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "ar") }), when: languageRow("ar") },
+                fa: { id: "runsFa", label: `Runs with the Persian object names (${SCM_MATERIAL_VERSIONS.fa})`, labelKey: `${LABEL_PREFIX}.scmRunsFa`, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "fa") }), when: languageRow("fa") },
+                he: { id: "runsHe", label: `Runs with the Hebrew object names (${SCM_MATERIAL_VERSIONS.he})`, labelKey: `${LABEL_PREFIX}.scmRunsHe`, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "he") }), when: languageRow("he") }
             }),
             { id: "timeouts", label: "Objects without an answer within 6 s", labelKey: `${LABEL_PREFIX}.scmTimeoutsTotal`, value: countValue(), compute: (runs) => ({ amount: sum(runsWithoutRepeats(runs), "timeoutCount") }) },
             { id: "voided", label: "Objects voided by an interruption (never shown again)", labelKey: `${LABEL_PREFIX}.scmVoidedTotal`, value: countValue(), compute: (runs) => ({ amount: sum(runsWithoutRepeats(runs), "invalidCount") }) },

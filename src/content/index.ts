@@ -1,3 +1,4 @@
+import { applyBidiPageContent } from "../lib/locale/bidi"
 import { isKnownLocale, localeInfo } from "../lib/locale/info"
 import { applyPseudoPageContent } from "../lib/locale/pseudo"
 import type { AppLocale, BaseLocale } from "../lib/locale/registry"
@@ -14,6 +15,14 @@ import * as impressumDe from "./impressum/de"
 import * as impressumEn from "./impressum/en"
 import * as newsDe from "./news/de"
 import * as newsEn from "./news/en"
+import * as newsHe from "./news/he"
+import * as newsFa from "./news/fa"
+import * as newsAr from "./news/ar"
+import * as newsTr from "./news/tr"
+import * as newsPl from "./news/pl"
+import * as newsJa from "./news/ja"
+import * as newsZhCn from "./news/zh-CN"
+import * as newsEl from "./news/el"
 import * as newsPtBr from "./news/pt-BR"
 import * as newsIt from "./news/it"
 import * as newsEs from "./news/es"
@@ -22,6 +31,14 @@ import * as privacyDe from "./privacy/de"
 import * as privacyEn from "./privacy/en"
 import * as supportDe from "./support/de"
 import * as supportEn from "./support/en"
+import * as supportHe from "./support/he"
+import * as supportFa from "./support/fa"
+import * as supportAr from "./support/ar"
+import * as supportTr from "./support/tr"
+import * as supportPl from "./support/pl"
+import * as supportJa from "./support/ja"
+import * as supportZhCn from "./support/zh-CN"
+import * as supportEl from "./support/el"
 import * as supportPtBr from "./support/pt-BR"
 import * as supportIt from "./support/it"
 import * as supportEs from "./support/es"
@@ -46,8 +63,8 @@ export const PAGE_MODULES: PageModules = {
     privacy: { en: privacyEn, de: privacyDe },
     impressum: { en: impressumEn, de: impressumDe },
     accessibility: { en: accessibilityEn, de: accessibilityDe },
-    support: { en: supportEn, de: supportDe, fr: supportFr, es: supportEs, it: supportIt, "pt-BR": supportPtBr },
-    news: { en: newsEn, de: newsDe, fr: newsFr, es: newsEs, it: newsIt, "pt-BR": newsPtBr }
+    support: { en: supportEn, de: supportDe, fr: supportFr, es: supportEs, it: supportIt, "pt-BR": supportPtBr, el: supportEl, "zh-CN": supportZhCn, ja: supportJa, pl: supportPl, tr: supportTr, ar: supportAr, fa: supportFa, he: supportHe },
+    news: { en: newsEn, de: newsDe, fr: newsFr, es: newsEs, it: newsIt, "pt-BR": newsPtBr, el: newsEl, "zh-CN": newsZhCn, ja: newsJa, pl: newsPl, tr: newsTr, ar: newsAr, fa: newsFa, he: newsHe }
 }
 
 // Where a page goes when the requested language has no (usable) module:
@@ -98,7 +115,7 @@ export function getPageContent<P extends PageId>(page: P, locale: string, module
         if (usable(page, code, entry)) {
             const contentLocale = code as AppLocale
             const fallback = contentLocale !== locale
-            return { content: (entry as PageModule<PageContentMap[P]>).content, contentLocale, fallback, legalNotice: fallback && isLegalPage(page) }
+            return { content: applyBidiPageContent((entry as PageModule<PageContentMap[P]>).content, localeInfo(code)), contentLocale, fallback, legalNotice: fallback && isLegalPage(page) }
         }
     }
     // unreachable: en is required by the type and always usable

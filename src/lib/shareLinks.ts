@@ -5,7 +5,7 @@ import { DEFAULT_LOCALE, type AppLocale } from "./locale/registry"
 // (the dashboard and the projector view), the lesson preset link and the
 // publication link (v0.22.0, Batch 7 module E). The dashboard's own locale
 // when this build routes it, else English. A production build routes the
-// live locales (v0.23: en, de, fr, es, pt-BR, it), so a link keeps the
+// live locales (v1.1.0: en, de, fr, es, pt-BR, it, pl, ja), so a link keeps the
 // dashboard's language: students join in it and can switch (as en and de
 // since v0.1; a French dashboard hands on a French join link). A preview
 // build also routes its preview locales. A link never

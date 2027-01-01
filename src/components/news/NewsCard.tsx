@@ -85,7 +85,7 @@ export function NewsCard({ placement, locale }: { placement: NewsCardPlacement; 
         >
             <p className="min-w-0 flex-1 text-sm leading-relaxed text-foreground/80">
                 {/* the spaces are text, so read-out and copied text keep the words apart */}
-                <span id="news-card-title" className="mr-1 font-semibold text-foreground">
+                <span id="news-card-title" className="me-1 font-semibold text-foreground">
                     {t("title")}
                 </span>{" "}
                 {t(placement === "ended" ? "bodyEnded" : "bodyCreated")}{" "}

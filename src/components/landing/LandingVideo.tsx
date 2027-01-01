@@ -60,7 +60,7 @@ export function LandingVideo({ caption, playLabel, playName, duration, posterAlt
                     <VideoPlayer videoId="promo" mountedOnDemand {...player} />
                 </div>
             ) : (
-                <div className="relative aspect-video overflow-hidden rounded-[20px] bg-[#0B1437] [box-shadow:0_1px_2px_rgb(8_13_33/0.06),0_24px_48px_-20px_rgb(8_13_33/0.38)]">
+                <div className="keep-ltr relative aspect-video overflow-hidden rounded-[20px] bg-[#0B1437] [box-shadow:0_1px_2px_rgb(8_13_33/0.06),0_24px_48px_-20px_rgb(8_13_33/0.38)]">
                     {!posterFailed && (
                         // eslint-disable-next-line @next/next/no-img-element -- a plain lazy <img>: the poster is a self-hosted media file outside the build
                         <img

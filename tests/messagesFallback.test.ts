@@ -15,6 +15,7 @@ import {
     type MessageTree,
     type MessagesImporter
 } from "../src/lib/i18nMessages"
+import { bidiMessage } from "../src/lib/locale/bidi"
 import { BASE_LOCALES, LOCALE_REGISTRY } from "../src/lib/locale/registry"
 
 // v0.22.0 (Batch 7, S0): messages load with English underneath. A locale
@@ -64,7 +65,9 @@ test("a locale without a file gets every English leaf", async () => {
         const merged = leaves(await loadMessages(code))
         const ownLeaves = new Map(leaves(own))
         assert.deepEqual(merged.map(([key]) => key), leaves(en).map(([key]) => key), code)
-        for (const [key, value] of merged) assert.equal(value, ownLeaves.get(key) ?? english.get(key), `${code} ${key}`)
+        // Arabic, Persian, Hebrew: with direction marks and the number format of ASCII digits
+        const shown = (text: string | undefined) => (text !== undefined && (info.dir as string) === "rtl" ? bidiMessage(text) : text)
+        for (const [key, value] of merged) assert.equal(value, shown(ownLeaves.get(key) ?? english.get(key)), `${code} ${key}`)
         for (const key of ownLeaves.keys()) assert.ok(english.has(key), `${code}: ${key} is no English key`)
     }
     // the pseudo locale has no file: every English leaf, through its transform (W4, tests/pseudoLocale.test.ts)

@@ -6,7 +6,7 @@ import path from "node:path"
 import test from "node:test"
 
 // v0.26 (LANG-5): the sparse message files of the live further languages
-// (fr, es, it, pt-BR) stay in step with English. scripts/i18n/messagesDrift.cjs
+// (fr, es, it, pt-BR, pl, ja) stay in step with English. scripts/i18n/messagesDrift.cjs
 // compares each file with English and with its source record
 // (scripts/i18n/status/<code>.source.json: the English each translation was
 // made from). This test fails for a new English key a live language lacks, an
@@ -50,9 +50,9 @@ function emptyRecord(): SourceRecord {
 
 test("every live further language: no new missing key, no new changed English text, every translation recorded", () => {
     const locales = drift.liveFurtherLocales(repo)
-    // at least the four live since v0.23; a language switched on later joins
+    // at least the four live since v0.23 and the two since v1.1.0; a language switched on later joins
     // the list, and the message below says how to create its record
-    for (const code of ["es", "fr", "it", "pt-BR"]) assert.ok(locales.includes(code), `${code} is a live further language`)
+    for (const code of ["es", "fr", "it", "pt-BR", "pl", "ja"]) assert.ok(locales.includes(code), `${code} is a live further language`)
     for (const code of locales) {
         assert.ok(fs.existsSync(path.join(repo, "scripts", "i18n", "status", `${code}.source.json`)), `${code}: the source record is missing; a language that has just been switched on needs one: run ${COMMAND} --write`)
         const state = drift.driftFor(repo, code)

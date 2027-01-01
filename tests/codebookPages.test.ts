@@ -132,7 +132,7 @@ test("codebook pages: a description shows only for the version it was checked ag
 test("codebook pages: English descriptions on every page that is neither English nor German, and the page says so", () => {
     assert.equal(showsEnglishDescriptions("en"), false)
     assert.equal(showsEnglishDescriptions("de"), false)
-    for (const locale of ["fr", "es", "it", "pt-BR", "fr-XA"]) assert.equal(showsEnglishDescriptions(locale), true, locale)
+    for (const locale of ["fr", "es", "it", "pt-BR", "pl", "ja", "fr-XA"]) assert.equal(showsEnglishDescriptions(locale), true, locale)
     const screen = read("src/app/_screens/codebook-page.tsx")
     assert.match(screen, /englishDescriptions && <p[^>]*>\{t\("pages\.codebook\.englishNote"\)\}/)
     assert.match(read("src/app/_screens/codebook-task-page.tsx"), /englishDescriptions && codebook\.described > 0 && <p[^>]*>\{t\("pages\.codebook\.englishNote"\)\}/)
@@ -143,10 +143,10 @@ function leafKeys(node: Tree, prefix = ""): string[] {
     return Object.entries(node).flatMap(([key, value]) => typeof value === "string" ? [`${prefix}${key}`] : leafKeys(value as Tree, `${prefix}${key}.`))
 }
 
-test("codebook pages: the page texts exist in all six languages, and the new keys are machine drafts in the four new ones", () => {
+test("codebook pages: the page texts exist in all eight languages, and the new keys are machine drafts in the six further ones", () => {
     const en = (readMessages("en").pages as Tree).codebook as Tree
     const keys = leafKeys(en)
-    for (const locale of ["de", "fr", "es", "it", "pt-BR"]) {
+    for (const locale of ["de", "fr", "es", "it", "pt-BR", "pl", "ja"]) {
         const messages = readMessages(locale)
         assert.deepEqual(leafKeys((messages.pages as Tree).codebook as Tree), keys, locale)
         const utilities = (((messages.pages as Tree).instructorSession as Tree).overview as Tree).utilities as Tree
@@ -157,7 +157,7 @@ test("codebook pages: the page texts exist in all six languages, and the new key
     for (const unit of units) assert.ok(keys.includes(`unit.${unit}`), unit)
     for (const kind of ["number", "text", "boolean"]) assert.ok(keys.includes(`kind.${kind}`), kind)
     for (const column of GENERIC_COLUMNS) if (column.onlyIn) assert.ok(keys.includes(`onlyIn.${column.onlyIn}`), column.onlyIn)
-    for (const locale of ["fr", "es", "it", "pt-BR"]) {
+    for (const locale of ["fr", "es", "it", "pt-BR", "pl", "ja"]) {
         const status = JSON.parse(read(`scripts/i18n/status/${locale}.status.json`)) as Record<string, string>
         for (const key of [...keys.map((key) => `pages.codebook.${key}`), "pages.instructorSession.overview.utilities.codebook"]) {
             assert.equal(status[key], "machine-draft", `${locale}: ${key}`)

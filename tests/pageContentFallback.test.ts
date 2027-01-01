@@ -126,8 +126,8 @@ test("the legal notice is a hand-edited key in both base files (en, de), with th
     }
 })
 
-test("the wishlist: overlays for fr, es, it and pt-BR; an overlay falls back to English per entry and field, never overwrites en or de", () => {
-    assert.deepEqual(Object.keys(FEATURE_REQUEST_OVERLAYS).sort(), ["es", "fr", "it", "pt-BR"])
+test("the wishlist: overlays for fr, es, it, pt-BR and el; an overlay falls back to English per entry and field, never overwrites en or de", () => {
+    assert.deepEqual(Object.keys(FEATURE_REQUEST_OVERLAYS).sort(), ["ar", "el", "es", "fa", "fr", "he", "it", "ja", "pl", "pt-BR", "tr", "zh-CN"])
     for (const entry of FEATURE_REQUESTS) {
         const codes = Object.keys(entry.title)
         assert.ok(codes.includes("en") && codes.includes("de"), entry.id)

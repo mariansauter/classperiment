@@ -36,19 +36,19 @@ export function ReasonCountsCard({ data, started }: { data: PresenterReasonCount
                     <tbody>
                         {rows.map((row) => (
                             <tr key={row.id} className="border-b border-border/60" data-reason-count-row={row.id}>
-                                <th scope="row" className="py-1.5 pr-3 text-left font-medium text-foreground/80">{row.label}</th>
-                                <td className="py-1.5 text-right font-semibold tabular-nums">{row.count}</td>
+                                <th scope="row" className="py-1.5 pe-3 text-left rtl:text-right font-medium text-foreground/80">{row.label}</th>
+                                <td className="py-1.5 text-end font-semibold tabular-nums">{row.count}</td>
                             </tr>
                         ))}
                     </tbody>
                 </table>
                 <table className="w-full border-collapse text-sm">
-                    <caption className="pb-1 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("reasonsTitle")}</caption>
+                    <caption className="pb-1 text-left rtl:text-right text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("reasonsTitle")}</caption>
                     <tbody>
                         {data.reasons.map((reason) => (
                             <tr key={reason.id} className="border-b border-border/60" data-reason-count={reason.id}>
-                                <th scope="row" className="py-1.5 pr-3 text-left font-medium text-foreground/80">{translateMaybe(translate, reason.labelKey, reason.label)}</th>
-                                <td className="py-1.5 text-right font-semibold tabular-nums">{reason.count}</td>
+                                <th scope="row" className="py-1.5 pe-3 text-left rtl:text-right font-medium text-foreground/80">{translateMaybe(translate, reason.labelKey, reason.label)}</th>
+                                <td className="py-1.5 text-end font-semibold tabular-nums">{reason.count}</td>
                             </tr>
                         ))}
                     </tbody>

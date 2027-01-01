@@ -53,6 +53,9 @@ import { encodeLessonPreset } from "@/lib/presetLink"
 import { shareLocale } from "@/lib/shareLinks"
 import { participantPreviewPath } from "@/lib/tryPreview"
 import { canOfferReveal, runsLeftOutByReveal } from "@/lib/session/revealPolicy"
+import { cleanedFieldHandlers, typeArabicB } from "@/lib/composition"
+import { displayTag } from "@/lib/locale"
+import { cleanTypedCode } from "@/lib/session/typedCode"
 import { ENDED_RETENTION_HOURS, sessionDeletionAtMs } from "@/lib/sessionLifetimes"
 import { MIN_DEMOGRAPHICS_CELL, MIN_DEMOGRAPHICS_RESPONDENTS, MIN_PUBLISH_PARTICIPANTS, publishableParticipantCount } from "@/lib/publishPolicy"
 import { hasTrialFile } from "@/lib/tasks/trialFiles"
@@ -273,7 +276,7 @@ function DistributionCard({
                     <h3 className="text-lg font-semibold tracking-tight text-foreground">{label}</h3>
                     <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
                 </div>
-                <div className="rounded-2xl border border-primary/15 bg-primary/5 px-3 py-2 text-right">
+                <div className="rounded-2xl border border-primary/15 bg-primary/5 px-3 py-2 text-end">
                     <div className="text-xs font-medium text-primary">{t("median")}</div>
                     <div className="text-xl font-semibold text-primary">{median === null ? t("na") : formatValue(median)}</div>
                 </div>
@@ -281,12 +284,12 @@ function DistributionCard({
 
             <div className="space-y-3">
                 {histogram.map((bin, index) => (
-                    <div key={index} className="grid grid-cols-[112px_minmax(0,1fr)_36px] items-center gap-3 text-sm">
+                    <div key={index} className="keep-ltr grid grid-cols-[112px_minmax(0,1fr)_36px] items-center gap-3 text-sm">
                         <span className="whitespace-nowrap font-mono text-xs text-muted-foreground">{bin.label}</span>
                         <div className="h-2.5 overflow-hidden rounded-full bg-muted">
                             <div className="h-full rounded-full bg-primary" style={{ width: `${Math.max(bin.proportion * 100, 4)}%` }} />
                         </div>
-                        <span className="text-right font-medium text-foreground">{bin.count}</span>
+                        <span className="text-end font-medium text-foreground">{bin.count}</span>
                     </div>
                 ))}
             </div>
@@ -1113,7 +1116,7 @@ export default function InstructorSessionPage() {
 
     const formatTimestamp = useCallback((value?: string) => {
         if (!value) return t("overview.access.notYet")
-        return new Intl.DateTimeFormat(locale, {
+        return new Intl.DateTimeFormat(displayTag(locale), {
             dateStyle: "medium",
             timeStyle: "short"
         }).format(new Date(value))
@@ -1657,7 +1660,7 @@ export default function InstructorSessionPage() {
     const executeCoilRedeem = useCallback(async () => {
         if (!publication) return
 
-        const linkCode = coilInput.trim().toUpperCase()
+        const linkCode = cleanTypedCode(coilInput)
         if (linkCode.length !== 8) return
 
         setCoilPending("redeem")
@@ -1752,7 +1755,7 @@ export default function InstructorSessionPage() {
 
     const executeLinkSuccessor = useCallback(async (event: FormEvent) => {
         event.preventDefault()
-        const successorCode = successorInput.trim().toUpperCase()
+        const successorCode = cleanTypedCode(successorInput)
         if (!sessionCode || successorCode.length !== 6) return
 
         setPendingAction("linkSuccessor")
@@ -1914,7 +1917,7 @@ export default function InstructorSessionPage() {
     // v0.25 (LEC-2): when the server deletes this session unless it is
     // started (created) or ended (running), in the viewer's zone and language
     const formatDeadline = (atMs: number | null) => (atMs !== null && Number.isFinite(atMs)
-        ? new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" }).format(new Date(atMs))
+        ? new Intl.DateTimeFormat(displayTag(locale), { weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" }).format(new Date(atMs))
         : null)
     const deletionDeadline = formatDeadline(meta.status === "created" || meta.status === "running" ? sessionDeletionAtMs(meta) : null)
     // an ended session: the time its data are really deleted (the retention
@@ -2077,7 +2080,7 @@ export default function InstructorSessionPage() {
                                     <p className="mt-0.5 text-xs text-muted-foreground">{t("header.studentsSee", { name: taskEntry.displayName })}</p>
                                 )}
                             </div>
-                            <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
+                            <div className="flex flex-wrap items-center gap-2 sm:ms-auto">
                                 {durationText && (
                                     <Badge variant="outline" title={tDuration("hint")} className="gap-1">
                                         <Timer className="h-3 w-3" aria-hidden="true" />
@@ -2120,7 +2123,7 @@ export default function InstructorSessionPage() {
                                     type="button"
                                     onClick={() => setShowProjector(true)}
                                     title={t("overview.access.qrProjectorLabel")}
-                                    className="flex min-w-0 flex-1 cursor-pointer items-center gap-4 p-3 text-left transition hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                                    className="flex min-w-0 flex-1 cursor-pointer items-center gap-4 p-3 text-left rtl:text-right transition hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                                 >
                                     <div className="min-w-0 flex-1 space-y-1">
                                         <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
@@ -2143,7 +2146,7 @@ export default function InstructorSessionPage() {
                                         </span>
                                     )}
                                 </button>
-                                <div className="flex flex-col items-center justify-center gap-1 border-l border-primary/15 px-1.5">
+                                <div className="flex flex-col items-center justify-center gap-1 border-s border-primary/15 px-1.5">
                                     <Button
                                         variant="ghost"
                                         size="icon"
@@ -2210,7 +2213,7 @@ export default function InstructorSessionPage() {
                                         className="h-auto min-h-9 whitespace-normal py-1.5"
                                         onClick={() => setShowProjector((previous) => !previous)}
                                     >
-                                        <MonitorUp className="mr-2 h-4 w-4 shrink-0" />
+                                        <MonitorUp className="me-2 h-4 w-4 shrink-0" />
                                         {showProjector ? t("controls.exitProjector") : t("controls.projector")}
                                     </Button>
                                 </div>
@@ -2240,7 +2243,7 @@ export default function InstructorSessionPage() {
                                             aria-describedby="participant-preview-hint"
                                             data-participant-preview=""
                                         >
-                                            <Eye className="mr-2 h-4 w-4" aria-hidden="true" />
+                                            <Eye className="me-2 h-4 w-4" aria-hidden="true" />
                                             {t("participantPreview.button")}
                                         </a>
                                     </Button>
@@ -2264,28 +2267,28 @@ export default function InstructorSessionPage() {
                             <div className="space-y-4">
                                 <div className="grid gap-3 sm:grid-cols-2">
                                     <Button variant="outline" className="w-full h-auto min-h-11 whitespace-normal text-balance [&_svg]:shrink-0" onClick={() => window.open(joinUrl, "_blank", "noopener")}>
-                                        <ExternalLink className="mr-2 h-4 w-4" aria-hidden="true" />
+                                        <ExternalLink className="me-2 h-4 w-4" aria-hidden="true" />
                                         {/* v0.36.3 (interviews with lecturers): that a new tab opens */}
-                                        <span className="flex min-w-0 flex-col items-start text-left">
+                                        <span className="flex min-w-0 flex-col items-start text-left rtl:text-right">
                                             <span>{translateTask("pages.instructor.selected.previewButton")}</span>
                                             <span className="text-xs font-normal text-muted-foreground">{t("overview.utilities.opensNewTab")}</span>
                                         </span>
                                     </Button>
                                     <Button variant="outline" className="w-full h-auto min-h-11 whitespace-normal text-balance [&_svg]:shrink-0" disabled={isReadOnly || pendingAction !== null || participantCount === 0} onClick={() => void executeExportCsv()}>
-                                        <Download className="mr-2 h-4 w-4" />
+                                        <Download className="me-2 h-4 w-4" />
                                         {t("overview.utilities.exportCsv")}
                                     </Button>
                                     {/* v0.32.0: the trial file, for a task that has one */}
                                     {hasTrialFile(meta.taskName) && (
                                         <Button variant="outline" className="w-full h-auto min-h-11 whitespace-normal text-balance [&_svg]:shrink-0" disabled={isReadOnly || pendingAction !== null || participantCount === 0} onClick={() => void executeExportCsv("exportTrialCsv")} data-export-trials="">
-                                            <Download className="mr-2 h-4 w-4" />
+                                            <Download className="me-2 h-4 w-4" />
                                             {t("overview.utilities.exportTrialCsv")}
                                         </Button>
                                     )}
                                     {/* v0.25.0: the codebook of this task's class CSV, a public page */}
                                     <Button asChild variant="outline" className="w-full h-auto min-h-11 whitespace-normal text-balance [&_svg]:shrink-0">
                                         <a href={`/${locale}/codebook/${encodeURIComponent(meta.taskName)}`} target="_blank" rel="noopener" data-codebook-link="">
-                                            <BookOpen className="mr-2 h-4 w-4" aria-hidden="true" />
+                                            <BookOpen className="me-2 h-4 w-4" aria-hidden="true" />
                                             {t("overview.utilities.codebook")}
                                         </a>
                                     </Button>
@@ -2293,14 +2296,14 @@ export default function InstructorSessionPage() {
                                         {t("overview.utilities.clone")}
                                     </Button>
                                     <Button variant="outline" className="w-full h-auto min-h-11 whitespace-normal text-balance [&_svg]:shrink-0" disabled={isReadOnly || pendingAction !== null} onClick={() => setConfirmAction("reset")}>
-                                        <RotateCcw className="mr-2 h-4 w-4" />
+                                        <RotateCcw className="me-2 h-4 w-4" />
                                         {t("overview.utilities.reset")}
                                     </Button>
                                     {/* prefills the create form for a tweaked rerun ("again,
                                         but with 20 trials") — unlike Clone, nothing is created
                                         until the instructor presses Start */}
                                     <Button variant="outline" className="w-full h-auto min-h-11 whitespace-normal text-balance [&_svg]:shrink-0" onClick={() => router.push(`/instructor?template=${sessionCode}`)}>
-                                        <Settings2 className="mr-2 h-4 w-4" />
+                                        <Settings2 className="me-2 h-4 w-4" />
                                         {t("overview.utilities.rerunTweaked")}
                                     </Button>
                                     <Button
@@ -2311,7 +2314,7 @@ export default function InstructorSessionPage() {
                                             t("overview.utilities.lessonLinkLabel")
                                         )}
                                     >
-                                        <Link2 className="mr-2 h-4 w-4" />
+                                        <Link2 className="me-2 h-4 w-4" />
                                         {t("overview.utilities.copyLessonLink")}
                                     </Button>
                                     <FeedbackDialog trigger="button" audience="instructor" className="h-auto min-h-11 whitespace-normal text-balance [&_svg]:shrink-0" />
@@ -2330,7 +2333,7 @@ export default function InstructorSessionPage() {
                                     )}
                                     <div className="grid gap-3 sm:grid-cols-2">
                                         <Button variant="outline" className="w-full h-auto min-h-11 whitespace-normal text-balance [&_svg]:shrink-0" onClick={() => window.open(`${joinUrl}&test=1`, "_blank", "noopener")}>
-                                            <ExternalLink className="mr-2 h-4 w-4" />
+                                            <ExternalLink className="me-2 h-4 w-4" />
                                             {t("rehearsal.testRunButton")}
                                         </Button>
                                         <Button
@@ -2339,7 +2342,7 @@ export default function InstructorSessionPage() {
                                             disabled={isReadOnly || pendingAction !== null || meta.status === "ended" || ((liveData.testSummaryCount ?? 0) === 0 && participantCount === 0)}
                                             onClick={() => setConfirmAction("simulate")}
                                         >
-                                            <FlaskConical className="mr-2 h-4 w-4" />
+                                            <FlaskConical className="me-2 h-4 w-4" />
                                             {t("rehearsal.simulateButton", { count: 25 })}
                                         </Button>
                                     </div>
@@ -2364,7 +2367,8 @@ export default function InstructorSessionPage() {
                                                     maxLength={6}
                                                     value={successorInput}
                                                     disabled={isReadOnly}
-                                                    onChange={(event) => setSuccessorInput(event.target.value.toUpperCase().replace(/\s+/g, ""))}
+                                                    {...cleanedFieldHandlers(cleanTypedCode, setSuccessorInput)}
+                                                    onKeyDown={typeArabicB}
                                                     placeholder={t("successor.placeholder")}
                                                     className="flex-1 font-mono uppercase tracking-[0.18em]"
                                                 />
@@ -2373,7 +2377,7 @@ export default function InstructorSessionPage() {
                                                     variant="outline"
                                                     disabled={isReadOnly || pendingAction !== null || successorInput.trim().length !== 6}
                                                 >
-                                                    <Link2 className="mr-2 h-4 w-4" />
+                                                    <Link2 className="me-2 h-4 w-4" />
                                                     {t("successor.button")}
                                                 </Button>
                                             </form>
@@ -2617,7 +2621,7 @@ export default function InstructorSessionPage() {
                                                                 t("publish.coil.compareLinkLabel")
                                                             )}
                                                         >
-                                                            <Copy className="mr-2 h-3.5 w-3.5" />
+                                                            <Copy className="me-2 h-3.5 w-3.5" />
                                                             {t("publish.coil.copyCompareLink")}
                                                         </Button>
                                                     </div>
@@ -2646,7 +2650,7 @@ export default function InstructorSessionPage() {
                                                                     size="sm"
                                                                     onClick={() => void copyText(publication.coilLinkCode ?? "", t("publish.coil.codeCopyLabel"))}
                                                                 >
-                                                                    <Copy className="mr-2 h-3.5 w-3.5" />
+                                                                    <Copy className="me-2 h-3.5 w-3.5" />
                                                                     {t("publish.coil.copyCode")}
                                                                 </Button>
                                                             </div>
@@ -2660,7 +2664,7 @@ export default function InstructorSessionPage() {
                                                                 disabled={coilPending !== null}
                                                                 onClick={() => void executeCoilCreate()}
                                                             >
-                                                                <Link2 className="mr-2 h-3.5 w-3.5" />
+                                                                <Link2 className="me-2 h-3.5 w-3.5" />
                                                                 {t("publish.coil.createButton")}
                                                             </Button>
                                                             <div className="space-y-2">
@@ -2672,7 +2676,8 @@ export default function InstructorSessionPage() {
                                                                         id="coil-code"
                                                                         maxLength={8}
                                                                         value={coilInput}
-                                                                        onChange={(event) => setCoilInput(event.target.value.toUpperCase().replace(/\s+/g, ""))}
+                                                                        {...cleanedFieldHandlers(cleanTypedCode, setCoilInput)}
+                                                                        onKeyDown={typeArabicB}
                                                                         placeholder={t("publish.coil.redeemPlaceholder")}
                                                                         className="flex-1 font-mono uppercase tracking-[0.18em]"
                                                                     />
@@ -2731,7 +2736,7 @@ export default function InstructorSessionPage() {
                                         disabled={isReadOnly || pendingAction !== null}
                                         onClick={() => setConfirmAction("purge")}
                                     >
-                                        <Trash2 className="mr-2 h-4 w-4" />
+                                        <Trash2 className="me-2 h-4 w-4" />
                                         {t("overview.utilities.purge")}
                                     </Button>
                                 </div>
@@ -2769,7 +2774,7 @@ export default function InstructorSessionPage() {
                                 disabled={isReadOnly || pendingAction !== null || participantCount === 0}
                                 onClick={() => void executeExportCsv()}
                             >
-                                <Download className="mr-2 h-4 w-4" />
+                                <Download className="me-2 h-4 w-4" />
                                 {t("overview.utilities.exportCsv")}
                             </Button>
                         </div>
@@ -2810,7 +2815,7 @@ export default function InstructorSessionPage() {
                             onClick={() => setShowDiagnostics((previous) => !previous)}
                             aria-pressed={showDiagnostics}
                             className={cn(
-                                "ml-auto rounded-full border px-3 py-1 text-xs font-semibold transition-colors",
+                                "ms-auto rounded-full border px-3 py-1 text-xs font-semibold transition-colors",
                                 showDiagnostics
                                     ? "border-primary/40 bg-primary/10 text-primary"
                                     : "border-border/80 bg-card text-muted-foreground hover:text-foreground"

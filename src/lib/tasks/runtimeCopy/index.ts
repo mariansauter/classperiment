@@ -1,4 +1,5 @@
 import { isBaseLocale, localeInfo } from "../../locale/info"
+import { applyBidiRuntimeCopy } from "../../locale/bidi"
 import { applyPseudoRuntimeCopy } from "../../locale/pseudo"
 import { taskDefinitions } from "../taskMetadata"
 import { RUNTIME_COPY_LOADERS, RUNTIME_COPY_MANIFEST, STATIC_RUNTIME_COPY } from "./locales"
@@ -341,7 +342,8 @@ export function lookupRuntimeReplacementTable(
     }
 
     const taskEntry: TaskRuntimeCopyEntry | undefined = isTask && Object.prototype.hasOwnProperty.call(copy.tasks, taskName) ? copy.tasks[taskName] : undefined
-    return mergeTable(copy.shared?.[section] ?? EMPTY_SECTION, taskEntry?.[section] ?? EMPTY_SECTION)
+    // Arabic, Persian, Hebrew: with invisible direction marks; every other language the table as it is
+    return applyBidiRuntimeCopy(mergeTable(copy.shared?.[section] ?? EMPTY_SECTION, taskEntry?.[section] ?? EMPTY_SECTION), localeInfo(code))
 }
 
 export function getRuntimeReplacementTable(locale: string, taskName: string, section: RuntimeSection): RuntimeReplacementTable {

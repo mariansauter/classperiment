@@ -188,15 +188,16 @@ const SolutionRing = ({ position }: { position: number }) => {
 // "Present" / "Absent": the specification's two answers
 const AnswerWord = ({ response }: { response: "present" | "absent" }) => (response === "present" ? <span>Present</span> : <span>Absent</span>)
 
-// the assigned mapping, with the keys where a keyboard is likely
+// the assigned mapping, with the keys where a keyboard is likely; bdi: on a page
+// from right to left the left key's half stays on the left (elsewhere no effect)
 const MappingLine = ({ presentKey, keys }: { presentKey: EfsPresentKey; keys: boolean }) => {
     const left = presentKey === "F" ? "present" : "absent"
     const right = left === "present" ? "absent" : "present"
     return (
         <p className="text-base font-medium text-foreground/85" data-efs-mapping={presentKey}>
             {keys
-                ? <><AnswerWord response={left} /><span>: F (left field)</span><span aria-hidden="true"> · </span><AnswerWord response={right} /><span>: J (right field)</span></>
-                : <><AnswerWord response={left} /><span>: left field</span><span aria-hidden="true"> · </span><AnswerWord response={right} /><span>: right field</span></>}
+                ? <><bdi><AnswerWord response={left} /><span>: F (left field)</span></bdi><span aria-hidden="true"> · </span><bdi><AnswerWord response={right} /><span>: J (right field)</span></bdi></>
+                : <><bdi><AnswerWord response={left} /><span>: left field</span></bdi><span aria-hidden="true"> · </span><bdi><AnswerWord response={right} /><span>: right field</span></bdi></>}
         </p>
     )
 }

@@ -18,6 +18,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { cn } from "@/lib/utils"
+import { isComposingKey } from "@/lib/composition"
 
 export type { FeedbackType }
 type ErrorCode = "invalid" | "rate_limited" | "database_unavailable" | "network"
@@ -164,7 +165,8 @@ export function FeedbackDialog({
         if (!open) return
         firstRadioRef.current?.focus()
         const onKeyDown = (event: KeyboardEvent) => {
-            if (event.key === "Escape") close()
+            // Escape also cancels the text an input method composes: the dialog stays
+            if (event.key === "Escape" && !isComposingKey(event)) close()
             // a11y (WCAG 2.1.2): contain Tab inside the dialog — the backdrop
             // only blocks pointer events, not sequential focus.
             if (event.key === "Tab") {
@@ -267,7 +269,7 @@ export function FeedbackDialog({
                     aria-haspopup="dialog"
                     onClick={() => setOpen(true)}
                 >
-                    <MessageSquare className="mr-2 h-4 w-4" aria-hidden="true" />
+                    <MessageSquare className="me-2 h-4 w-4" aria-hidden="true" />
                     {triggerLabel}
                 </Button>
             ) : (

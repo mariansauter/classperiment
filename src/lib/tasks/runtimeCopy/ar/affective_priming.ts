@@ -1,0 +1,81 @@
+import { section, type TaskRuntimeCopyEntry } from "../types"
+
+// No entry may match a word of the material (affectivePrimingMaterials.ts):
+// the stimulus words pass through this table too (tests/affectivePriming.test.ts).
+export default {
+    instructions: section({
+        "Classifying words": "تصنيف الكلمات",
+        "You will see two words in quick succession. Classify the second word as positive or negative as quickly and accurately as possible. Ignore the first word.": "تظهر كلمتان بسرعة، واحدة بعد الأخرى. حدد هل معنى الكلمة الثانية إيجابي أم سلبي، بأقصى سرعة ودقة ممكنة. تجاهل الكلمة الأولى.",
+        "Use the keys F and J or, on a touch screen, the two side buttons. Your response keys stay the same throughout.": "استخدم المفتاحين F / J، أو الزرين الجانبيين على شاشة اللمس. لا يتغير توزيع المفاتيح طوال المهمة.",
+        "You will practise before three short sections. In a classroom session, the explanation and results appear after the instructor releases them.": "أولًا تدريب، ثم ثلاثة أقسام قصيرة. في جلسة الصف، يظهر الشرح والنتائج بعد عرضها في المحاضرة.",
+        // the example sentence around the two practice words (spans with lang="de")
+        "Example: ": "مثال: ",
+        " = positive, ": " = إيجابي، ",
+        " = negative.": " = سلبي.",
+        "Total trials: 12 practice trials, then 96 in 3 sections": "مجموع المحاولات: 12 محاولة تدريبية، ثم 96 في 3 أقسام"
+    }),
+    runner: section({
+        "F / left means positive; J / right means negative.": "المفتاح F / اليسار: إيجابي. المفتاح J / اليمين: سلبي.",
+        "F / left means negative; J / right means positive.": "المفتاح F / اليسار: سلبي. المفتاح J / اليمين: إيجابي.",
+        "First 12 practice trials with feedback, then three sections of 32 trials.": "أولًا 12 محاولة تدريبية، يظهر بعد كل منها هل كانت الإجابة صحيحة أم لا. ثم ثلاثة أقسام، في كل منها 32 محاولة.",
+        "Start practice": "بدء التدريب",
+        "Positive": "إيجابي",
+        "Negative": "سلبي",
+        "Left": "يسار",
+        "Right": "يمين",
+        "Section ": "القسم ",
+        " of 3": " من 3",
+        " of 96 done": " من 96 مكتملة",
+        "Practice": "تدريب",
+        "Trial ": "المحاولة ",
+        " of 12": " من 12",
+        "Correct": "صحيح",
+        "Other category": "الفئة الأخرى",
+        "Please answer faster": "أجب بسرعة أكبر",
+        "The task paused: please use either the keys or the side buttons within a trial. Continue when you are ready.": "توقفت المهمة مؤقتًا: استخدم في المحاولة الواحدة إما المفاتيح وإما الأزرار الجانبية. تابع متى شئت.",
+        "The task paused because the page was in the background or not in focus. Continue when you are ready.": "توقفت المهمة مؤقتًا لأن الصفحة كانت في الخلفية أو غير نشطة. تابع متى شئت.",
+        "Continue": "متابعة",
+        "The practice is over. In the sections there is no feedback after individual answers. The mapping stays the same.": "انتهى التدريب. في الأقسام التالية لا يظهر بعد كل إجابة هل كانت صحيحة أم لا. لا يتغير توزيع المفاتيح.",
+        "Section 1 of 3 – Start": "القسم 1 من 3: بدء",
+        "Please check the mapping once more.": "راجع توزيع المفاتيح مرة أخرى.",
+        "Repeat practice": "إعادة التدريب",
+        "The mapping was not yet secure enough during the practice, so the task ends here without the main part. Your participation is counted.": "لم يترسخ توزيع المفاتيح في الذاكرة بما يكفي أثناء التدريب، ولذلك تنتهي المهمة هنا دون الجزء الأساسي. تُحتسب مشاركتك.",
+        "Pause – continue with section 2 of 3": "استراحة: المتابعة إلى القسم 2 من 3",
+        "Pause – continue with section 3 of 3": "استراحة: المتابعة إلى القسم 3 من 3",
+        "Done. Thank you.": "انتهت المهمة. شكرًا لك.",
+        // the example of the preview: a practice word and its category
+        "positive": "إيجابي",
+        "negative": "سلبي"
+    }),
+    summary: section({
+        "Affective / evaluative priming": "التهيئة الوجدانية / التقييمية",
+        "Your observed difference is": "الفرق المسجل لديك هو",
+        ": mismatching minus matching word pairs.": ": أزواج الكلمات غير المتوافقة ناقص الأزواج المتوافقة.",
+        "This describes this run. A single run does not show a stable trait of yours.": "تصف هذه القيمة مشاركة واحدة. ولا تدل مشاركة واحدة على صفة ثابتة لديك.",
+        "For your run, there are not enough valid answers in at least one condition. Your participation is counted in the progress.": "لا يكفي عدد إجاباتك الصالحة في شرط واحد على الأقل. تُحتسب مشاركتك في عدد المشاركات.",
+        "Difference": "الفرق",
+        "practice not passed: no main part": "لم يُجتز التدريب: دون جزء أساسي",
+        "not all 96 trials completed": "لم تكتمل كل المحاولات (96)",
+        "fewer than 12 usable answers in a condition": "أقل من 12 إجابة قابلة للاستخدام في أحد الشروط",
+        "mismatching minus matching": "غير متوافق − متوافق",
+        "Evaluation matches": "التقييم متوافق",
+        "Evaluation does not match": "التقييم غير متوافق",
+        "mean of two medians": "متوسط الوسيطين",
+        "Accuracy": "الدقة",
+        "all valid trials": "جميع المحاولات الصالحة",
+        "First word → second word": "الكلمة الأولى ثم الكلمة الثانية",
+        "Median": "الوسيط",
+        "Correct / valid": "صحيحة / صالحة",
+        "Usable": "قابلة للاستخدام",
+        "Errors": "الأخطاء",
+        "Timeouts": "انتهاء الوقت",
+        "Under 200 ms": "أقل من 200 ms",
+        "Technical": "سبب تقني",
+        "positive → positive": "إيجابي ثم إيجابي",
+        "negative → negative": "سلبي ثم سلبي",
+        "positive → negative": "إيجابي ثم سلبي",
+        "negative → positive": "سلبي ثم إيجابي",
+        "Usable: correct answers from 200 to 1800 ms in valid trials; at least 12 per condition are needed.": "القابلة للاستخدام: إجابات صحيحة من 200 إلى 1800 ms في محاولات صالحة. يلزم 12 منها على الأقل لكل شرط.",
+        "Presses before the second word:": "عدد الضغطات قبل الكلمة الثانية:"
+    })
+} satisfies TaskRuntimeCopyEntry

@@ -2,7 +2,7 @@ import type { ClassResultsGroupOutcome, ClassResultsSnapshot } from "./apiContra
 import { buildIntegerHistogramBins, buildRoundedHistogramBins, computeMedian } from "./histogram"
 import { MIN_CLASS_RESULTS_PARTICIPANTS } from "./publishPolicy"
 import type { GroupComparisonData, PresenterSubgroupSet, PresenterSubgroups } from "./tasks/instructorPresenter"
-import { numberTag } from "./locale"
+import { ltrNumber, numberTag } from "./locale"
 
 // The student view of a between-subjects session (v0.14.0): one value per
 // version, shown only for a group at or above the participant floor (the
@@ -170,7 +170,7 @@ export function formatClassGroupNumber(value: number, outcome: Pick<ClassResults
     if (outcome.format === "percent" && !fixed) return String(Math.round(value) || 0)
     const digits = fixed ? outcome.decimals! : 1
     const shown = Number(value.toFixed(digits)) === 0 ? 0 : value
-    return new Intl.NumberFormat(numberTag(locale), fixed ? { minimumFractionDigits: digits, maximumFractionDigits: digits } : { maximumFractionDigits: 1 }).format(shown)
+    return ltrNumber(new Intl.NumberFormat(numberTag(locale), fixed ? { minimumFractionDigits: digits, maximumFractionDigits: digits } : { maximumFractionDigits: 1 }).format(shown), locale)
 }
 
 // The difference of two group means on the class card with its sign
@@ -184,7 +184,7 @@ export function formatClassGroupDifference(value: number, outcome: Pick<ClassRes
     // the ASCII hyphen-minus as in v0.21 (the class card); the registry's
     // minus sign (U+2212) is not applied here on purpose (Batch 7, module A)
     const sign = rounded > 0 ? "+" : rounded < 0 ? "-" : ""
-    return `${sign}${text}`
+    return ltrNumber(`${sign}${text}`, locale)
 }
 
 // The class's centre of a task's headline values: the arithmetic mean where

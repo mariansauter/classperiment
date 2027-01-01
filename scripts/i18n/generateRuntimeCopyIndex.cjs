@@ -3,7 +3,7 @@
 //       the locale registry, never pseudo) the files present, the manifest of
 //       complete task blocks, static imports for the base locales (BASE_LOCALES
 //       in the registry: en and de) and dynamic loaders for every other one,
-//       live or preview (v0.23: fr, es, it and pt-BR are live and still loaded
+//       live or preview (fr, es, it, pt-BR, pl and ja are live and still loaded
 //       on demand)
 //   src/lib/tasks/runtimeCopy/all.ts      the test-only eager entry (every
 //       locale statically imported, for Node tests and scripts)

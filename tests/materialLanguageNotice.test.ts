@@ -216,12 +216,12 @@ test("material notice: a preview locale without its own texts reads the English 
 // French, Spanish, Italian and Portuguese sets. A page in one of these
 // languages gets its own material: no fallback notice (the two "always" tasks name the page's own language) and
 // no badge. Batch 11: English joins them (until then the English page named German)
-test("material notice: a page in en, fr, es, it or pt-BR with the task's own material shows no fallback notice and no badge (the two tasks that always name their language name the page's own); a page without material of its own names German", () => {
+test("material notice: a page in en, fr, es, it, pt-BR, el, pl, tr, zh-CN, ja, ar, fa or he with the task's own material shows no fallback notice and no badge (the two tasks that always name their language name the page's own); a page without material of its own names German", () => {
     const sevenTasks = Object.keys(MATERIAL_NOTICES).filter((task) => task !== "semantic_priming")
     assert.equal(sevenTasks.length, 7)
     for (const task of sevenTasks) {
         const always = MATERIAL_NOTICES[task].show === "always"
-        for (const [locale, language] of [["fr", "fr"], ["es", "es"], ["it", "it"], ["pt-BR", "pt"], ["fr-XA", "fr"]]) {
+        for (const [locale, language] of [["fr", "fr"], ["es", "es"], ["it", "it"], ["pt-BR", "pt"], ["el", "el"], ["pl", "pl"], ["tr", "tr"], ["zh-CN", "zh"], ["ja", "ja"], ["ar", "ar"], ["fa", "fa"], ["he", "he"], ["fr-XA", "fr"]]) {
             assert.deepEqual(materialNoticeFor(task, locale), always ? { kind: "message", materialLanguage: language } : null, `${task} ${locale}`)
             if (always) assert.match(render("MaterialLanguageNotice", locale, en, task), /^<p>[^<]+<\/p>$/, `${task} ${locale}`)
             else assert.equal(render("MaterialLanguageNotice", locale, en, task), "", `${task} ${locale}`)
@@ -269,7 +269,7 @@ test("material notice: a tag outside the registry (zz, nl) runs the German fallb
             assert.equal(indexedMaterialLanguage(task, locale)?.materialLanguage, captured.language, `${task} ${locale}: the index`)
         }
         // registry tags and their regional forms keep their own sets
-        for (const [locale, language] of [["en", "en"], ["en-US", "en"], ["de-AT", "de"], ["fr-CA", "fr"], ["pt-BR", "pt"], ["pt", "pt"]]) {
+        for (const [locale, language] of [["en", "en"], ["en-US", "en"], ["de-AT", "de"], ["fr-CA", "fr"], ["pt-BR", "pt"], ["pt", "pt"], ["el", "el"], ["pl", "pl"], ["tr", "tr"], ["zh-CN", "zh"], ["ja", "ja"], ["ar", "ar"], ["fa", "fa"], ["he", "he"]]) {
             assert.equal(MATERIAL_CAPTURES[task](locale).language, language, `${task} ${locale}`)
             assert.equal(summaryMaterialLanguage(task, locale), language, `${task} ${locale}`)
         }

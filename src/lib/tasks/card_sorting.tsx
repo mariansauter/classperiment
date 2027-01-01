@@ -16,6 +16,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import { useLocale } from "next-intl"
+import { displayTag } from "@/lib/locale"
 import { Check, Clock, X } from "lucide-react"
 import { TaskNode } from "./registry"
 import { SummaryGrid, SummaryTile } from "@/components/tasks/SummaryTiles"
@@ -147,7 +148,7 @@ const InstructionsComp = ({ config }: { config: CardSortingConfig }) => {
     const isTouchDevice = useTouchDevice()
     const locale = useLocale()
     const settings = validateCardSortingConfig(config)
-    const seconds = (settings.timeoutMs / 1000).toLocaleString(locale)
+    const seconds = (settings.timeoutMs / 1000).toLocaleString(displayTag(locale))
 
     return (
         <div className="space-y-4">

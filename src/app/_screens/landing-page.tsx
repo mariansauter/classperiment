@@ -64,7 +64,7 @@ function JoinIllustration() {
 // Step 2: a phone with a Stroop trial, the colour word printed in red
 function TrialIllustration({ t }: { t: Translate }) {
     return (
-        <div aria-hidden="true" className={`${STEP_PANEL} flex items-end justify-center overflow-hidden`}>
+        <div aria-hidden="true" className={`${STEP_PANEL} flex items-end justify-center overflow-hidden keep-ltr`}>
             <div className="flex h-[176px] w-fit min-w-[156px] flex-col items-center rounded-t-3xl border-2 border-b-0 border-foreground bg-white px-3.5 pt-3.5">
                 <span className="h-[5px] w-11 rounded-full bg-[#C9CFDD]" />
                 <span className="mt-[30px] font-mono text-[32px] font-semibold leading-none tracking-[0.04em] text-[#DC2626]">
@@ -97,7 +97,7 @@ function ErrorBar() {
 // lightness, not only in hue
 function ResultIllustration({ t }: { t: Translate }) {
     return (
-        <div aria-hidden="true" className={`${STEP_PANEL} flex flex-col items-center justify-end gap-2 px-6 pb-4 pt-[22px]`}>
+        <div aria-hidden="true" className={`${STEP_PANEL} flex flex-col items-center justify-end gap-2 px-6 pb-4 pt-[22px] keep-ltr`}>
             <div className="flex h-[132px] items-end gap-9 border-b-2 border-input px-[22px]">
                 <div className="relative h-[74px] w-16 rounded-t-lg bg-[#9DB8F5]">
                     <ErrorBar />

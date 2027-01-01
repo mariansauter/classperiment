@@ -46,7 +46,7 @@ import {
     resolveStudentSession
 } from "@/lib/client/studentSession"
 import { countCompletedTrials } from "@/lib/trialCount"
-import { numberTag } from "@/lib/locale"
+import { displayTag, isRtlLocale, numberTag } from "@/lib/locale"
 import { studentResultCsv } from "@/lib/studentResultCsv"
 import { withSummaryLocaleFields } from "@/lib/tasks/material/summaryFields"
 import { runMaterialLanguage } from "@/lib/tasks/material/sessionLanguage"
@@ -932,7 +932,7 @@ function ResultPageContent() {
     const getSendMessage = useCallback((code?: string) => {
         switch (code) {
             case "summary_aggregated":
-                return t("submission.sentAt", { time: new Date().toLocaleTimeString(locale) })
+                return t("submission.sentAt", { time: new Date().toLocaleTimeString(displayTag(locale)) })
             case "submission_rejected_by_session_state":
                 return t("submission.sessionRejected")
             case "internal_server_error":
@@ -1597,7 +1597,8 @@ function ResultPageContent() {
         // decimal comma in German, French, Spanish, Italian and Portuguese)
         const rows: unknown[][] = [
             [taskEntry?.displayName || activeConfig.taskName],
-            [new Date().toLocaleDateString(locale)],
+            // Arabic, Persian, Hebrew: the plain date of the file name (no marks, no Persian year)
+            [isRtlLocale(locale) ? dateStamp : new Date().toLocaleDateString(locale)],
             // device-local only: the pseudonym goes into the student's own file, never the payload
             ...(pseudonym ? [[t("pseudonym.downloadLine", { name: pseudonym })]] : []),
             [],

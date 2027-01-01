@@ -14,6 +14,8 @@
 //   there (pairedStackArrangement), else under it; headers side by side (the
 //   device columns) decide together (pairedStackGroupArrangement)
 
+import { hasCjk, wrapCjkLabel } from "./cjkLabel"
+
 export type PairedMeasuresLayout = "leadFollow" | "leadStack" | "column" | "grid"
 
 export type PairedMeasuresVariant = "dashboard" | "compact" | "projector" | "projectorColumn"
@@ -115,6 +117,12 @@ function colonLabelLines(words: readonly string[], maxChars: number): string[] |
     return [...greedyLabelLines(labelUnits(words.slice(0, colon + 1)), maxChars), ...greedyLabelLines(labelUnits(words.slice(colon + 1)), maxChars)]
 }
 
+// the same for a Chinese or Japanese name, whose colon has no space after it
+function cjkColonLines(text: string, maxChars: number): string[] | null {
+    const parts = /^(.*?[\uff1a:])\s*(\S.*)$/.exec(text.trim())
+    return parts ? parts.slice(1).flatMap((part) => wrapCjkLabel(part, maxChars, DOT_PLOT_LABEL_EM)) : null
+}
+
 // v0.18.0 (Lane Q3, fixer): the columns' names in lines of at most maxChars
 // characters. A name that fits keeps one line (the renderer then draws the
 // name as before); a longer one breaks by words, never directly after a dash,
@@ -123,10 +131,10 @@ function colonLabelLines(words: readonly string[], maxChars: number): string[] |
 // more lines than the longest), so the columns read alike.
 export function dotPlotLabelLines(texts: readonly string[], maxChars: number): string[][] {
     const words = texts.map((text) => text.split(/\s+/).filter(Boolean))
-    const colon = words.map((list) => colonLabelLines(list, maxChars))
+    const colon = words.map((list, index) => (hasCjk(texts[index]) ? cjkColonLines(texts[index], maxChars) : colonLabelLines(list, maxChars)))
     const lines = words.map((list, index) => {
         if (list.length === 0) return [texts[index]]
-        const greedy = greedyLabelLines(labelUnits(list), maxChars)
+        const greedy = hasCjk(texts[index]) ? wrapCjkLabel(texts[index], maxChars, DOT_PLOT_LABEL_EM) : greedyLabelLines(labelUnits(list), maxChars)
         const atColon = colon[index]
         return greedy.length > 1 && atColon && atColon.length <= greedy.length ? atColon : greedy
     })

@@ -11,7 +11,7 @@ import { TASK_LINK_PARAM, classLinkPath, readTaskLink } from "../src/lib/taskLin
 // catalogue leads to a session, Start says what it does, the projector can
 // start, and the tools section has a name that says what is in it.
 
-const LOCALES = ["en", "de", "fr", "es", "it", "pt-BR"] as const
+const LOCALES = ["en", "de", "fr", "es", "it", "pt-BR", "pl", "ja"] as const
 const read = (file: string) => fs.readFileSync(path.join(process.cwd(), file), "utf8")
 const messagesOf = (locale: string) => JSON.parse(read(`messages/${locale}.json`).replace(/^\uFEFF/, ""))
 const isTask = (taskName: string) => Boolean(getTaskCatalogEntry(taskName))
@@ -70,7 +70,7 @@ test("the header names its three entries", () => {
     assert.match(header, /className="sr-only min-\[400px\]:not-sr-only"[^>]*>\{link\.label\}/)
 })
 
-test("the new texts stand in all six languages", () => {
+test("the new texts stand in all eight languages", () => {
     for (const locale of LOCALES) {
         const messages = messagesOf(locale)
         const session = messages.pages.instructorSession

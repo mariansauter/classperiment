@@ -689,7 +689,7 @@ export default function TaskPage() {
                         aria-valuemax={taskProgress.total}
                         aria-valuenow={taskProgress.completed}
                         aria-label={t("progressLabel", { completed: taskProgress.completed, total: taskProgress.total })}
-                        className="absolute inset-x-0 top-0 z-20 h-1 w-full rounded-none bg-muted"
+                        className="keep-ltr absolute inset-x-0 top-0 z-20 h-1 w-full rounded-none bg-muted"
                     >
                         <div
                             className="h-full bg-primary transition-[width]"
@@ -698,7 +698,7 @@ export default function TaskPage() {
                     </div>
                 )}
                 <div className={cn(
-                    "mx-auto grid w-full flex-1 gap-4",
+                    "keep-ltr mx-auto grid w-full flex-1 gap-4",
                     shouldShowSharedPad
                         ? "max-w-6xl grid-cols-[minmax(88px,11vw)_minmax(0,1fr)_minmax(88px,11vw)] items-stretch lg:grid-cols-[minmax(110px,12vw)_minmax(0,1fr)_minmax(110px,12vw)]"
                         : "max-w-6xl grid-cols-1"

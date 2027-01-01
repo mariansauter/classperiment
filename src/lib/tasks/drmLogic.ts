@@ -7,7 +7,7 @@
 // Teaching adaptation after Roediger & McDermott (1995) with lists per
 // material language (drmMaterials.ts: German drm-de-own-v1, our own and
 // unnormed; since v0.23 also French, Spanish, Italian and Brazilian Portuguese,
-// our own as well, and English with four of the published lists shortened to
+// since December 2026 Greek, Polish, Turkish, Chinese and Japanese, since January 2027 Arabic, Persian and Hebrew, our own as well, and English with four of the published lists shortened to
 // twelve words, drm-en-published-v1). The item ids,
 // logs and per-theme keys name the theme letters, never words; the words come
 // from the material the run used (its materialVersion).

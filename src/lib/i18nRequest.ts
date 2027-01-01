@@ -1,7 +1,7 @@
 import { getRequestConfig } from "next-intl/server"
 
 import { createMessageFallback, createMessagesOnError, mergeLocaleMessages, type MessageTree } from "./i18nMessages"
-import { resolveAppLocale } from "./locale"
+import { ASCII_DIGITS, isRtlLocale, resolveAppLocale } from "./locale"
 
 // a missing key is reported once per process (development only)
 const onError = createMessagesOnError()
@@ -45,6 +45,8 @@ export default getRequestConfig(async ({ requestLocale }) => {
 
     return {
         locale,
+        // Arabic, Persian, Hebrew only: the number format their messages name
+        ...(isRtlLocale(locale) ? { formats: ASCII_DIGITS } : {}),
         messages: mergeLocaleMessages(locale, own, EN ?? (await englishReady)),
         onError,
         getMessageFallback

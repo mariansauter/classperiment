@@ -4,7 +4,7 @@
 // files like this one through ts.transpileModule into a vm without `process`.
 //
 // Status: "live" locales are routed in every build (production: en, de, fr,
-// es, pt-BR and it since v0.23; the four further ones went live unverified,
+// es, pt-BR and it since v0.23, pl and ja since v1.1.0; the six further ones went live unverified,
 // see `verified`). "preview" and "pseudo" locales are routed only in a build
 // that lists them in the preview variable (see enabled.ts); production never
 // sets it, so /fr-XA is a 404 there. The shape below is complete from v0.22.0 on:
@@ -12,7 +12,7 @@
 // (v0.23 added `verified` for the notice of an unchecked translation).
 
 export type LocaleStatus = "live" | "preview" | "pseudo"
-export type LocaleScript = "latn" | "cyrl" | "hans" | "deva" | "beng"
+export type LocaleScript = "latn" | "cyrl" | "grek" | "hans" | "jpan" | "deva" | "beng" | "arab" | "hebr"
 
 export interface LocaleInfo {
     // URL segment = message file name = cookie value; at most 5 characters
@@ -60,7 +60,8 @@ export interface LocaleInfo {
     exemplarChars: string
     // characters allowed to come from a system font (not in the shipped fonts)
     fontFallbackChars: string
-    dir: "ltr"
+    // rtl: <html dir="rtl"> and direction marks when a text is loaded (bidi.ts)
+    dir: "ltr" | "rtl"
     // reviewed legal pages (privacy, legal notice, accessibility) exist in this language
     legal: boolean
     // a native speaker has read the texts of this language. false: the pages
@@ -244,6 +245,252 @@ export const LOCALE_REGISTRY = {
         verified: false,
         status: "live"
     },
+    // Greek: a preview row since 2026-12 (owner decision: translate and keep, not
+    // published). The first language in another script: the Greek letters come
+    // from system fonts (src/fonts/scripts.ts, grek). Informal address (εσύ).
+    el: {
+        code: "el",
+        bcp47: "el",
+        numberTag: "el-GR",
+        nativeName: "Ελληνικά",
+        flag: null,
+        decimal: ",",
+        pValue: "apa",
+        percentSpace: "",
+        minus: "−",
+        quotes: { open: "«", close: "»" },
+        listAnd: "και",
+        csvFlavour: "semicolon",
+        aliases: [],
+        mediaLocale: "en",
+        materialFallback: "en",
+        defaultCurrency: "EUR",
+        script: "grek",
+        fontStack: { sans: ["Segoe UI", "Roboto", "Noto Sans", "system-ui"], display: ["Segoe UI", "Roboto", "Noto Sans", "system-ui"] },
+        lineHeightSafe: null,
+        hyphenate: true,
+        exemplarChars: "αβγδεζηθικλμνξοπρσςτυφχψωάέήίόύώϊϋΐΰΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩΆΈΉΊΌΎΏ«»",
+        fontFallbackChars: "",
+        dir: "ltr",
+        legal: false,
+        verified: false,
+        status: "preview"
+    },
+    // Polish: translated in the wave of 2026-12-31, live since v1.1.0 (unverified; not
+    // read by a native speaker yet). Informal address (ty), without a form that fixes the reader's gender.
+    // Eight of its nine own letters (all but ó) come from the latin-ext font files
+    // (the rule html:lang(pl) in globals.css).
+    pl: {
+        code: "pl",
+        bcp47: "pl",
+        numberTag: "pl-PL",
+        nativeName: "Polski",
+        flag: null,
+        decimal: ",",
+        pValue: "apa",
+        percentSpace: "",
+        minus: "−",
+        quotes: { open: "„", close: "”" },
+        listAnd: "i",
+        csvFlavour: "semicolon",
+        aliases: [],
+        mediaLocale: "en",
+        materialFallback: "en",
+        defaultCurrency: "EUR",
+        script: "latn",
+        fontStack: null,
+        lineHeightSafe: null,
+        hyphenate: true,
+        exemplarChars: "ąćęłńóśźżĄĆĘŁŃÓŚŹŻ„”",
+        fontFallbackChars: "",
+        dir: "ltr",
+        legal: false,
+        verified: false,
+        status: "live"
+    },
+    // Turkish: a preview row since 2026-12-31. Address with siz. The percent sign stands
+    // before the number in Turkish (%95): the registry has no field for that yet. ğ, ş and İ
+    // come from the latin-ext font files (the rule html:lang(tr) in globals.css).
+    tr: {
+        code: "tr",
+        bcp47: "tr",
+        numberTag: "tr-TR",
+        nativeName: "Türkçe",
+        flag: null,
+        decimal: ",",
+        pValue: "apa",
+        percentSpace: "",
+        minus: "−",
+        quotes: { open: "“", close: "”" },
+        listAnd: "ve",
+        csvFlavour: "semicolon",
+        aliases: [],
+        mediaLocale: "en",
+        materialFallback: "en",
+        defaultCurrency: "EUR",
+        script: "latn",
+        fontStack: null,
+        lineHeightSafe: null,
+        hyphenate: true,
+        exemplarChars: "çğıöşüâîûÇĞİÖŞÜÂÎÛ“”",
+        fontFallbackChars: "",
+        dir: "ltr",
+        legal: false,
+        verified: false,
+        status: "preview"
+    },
+    // Mandarin Chinese in simplified characters: a preview row since 2026-12-31. System
+    // fonts only (src/fonts/scripts.ts, hans). The aliases send zh, zh-Hans and zh-SG here;
+    // tags for traditional characters (zh-TW, zh-HK, zh-MO, zh-Hant) are not matched
+    // (isTraditionalChineseTag in info.ts). Its material language is zh.
+    "zh-CN": {
+        code: "zh-CN",
+        bcp47: "zh-CN",
+        numberTag: "zh-CN",
+        nativeName: "简体中文",
+        flag: null,
+        decimal: ".",
+        pValue: "apa",
+        percentSpace: "",
+        minus: "−",
+        quotes: { open: "“", close: "”" },
+        listAnd: "和",
+        csvFlavour: "comma",
+        aliases: ["zh", "zh-Hans", "zh-SG"],
+        mediaLocale: "en",
+        materialFallback: "en",
+        defaultCurrency: "EUR",
+        script: "hans",
+        fontStack: { sans: ["PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", "system-ui", "sans-serif"], display: ["PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", "system-ui", "sans-serif"] },
+        lineHeightSafe: 1.2,
+        hyphenate: false,
+        exemplarChars: "，。、：；？！（）“”《》",
+        fontFallbackChars: "",
+        dir: "ltr",
+        legal: false,
+        verified: false,
+        status: "preview"
+    },
+    // Japanese: translated in the wave of 2026-12-31, live since v1.1.0 (unverified). Polite style. System fonts only
+    // (src/fonts/scripts.ts, jpan).
+    ja: {
+        code: "ja",
+        bcp47: "ja",
+        numberTag: "ja-JP",
+        nativeName: "日本語",
+        flag: null,
+        decimal: ".",
+        pValue: "apa",
+        percentSpace: "",
+        minus: "−",
+        quotes: { open: "「", close: "」" },
+        listAnd: "と",
+        csvFlavour: "comma",
+        aliases: [],
+        mediaLocale: "en",
+        materialFallback: "en",
+        defaultCurrency: "EUR",
+        script: "jpan",
+        fontStack: { sans: ["Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Meiryo", "Noto Sans CJK JP", "Noto Sans JP", "system-ui", "sans-serif"], display: ["Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Meiryo", "Noto Sans CJK JP", "Noto Sans JP", "system-ui", "sans-serif"] },
+        lineHeightSafe: 1.2,
+        hyphenate: false,
+        exemplarChars: "、。：；？！（）「」『』・ー",
+        fontFallbackChars: "",
+        dir: "ltr",
+        legal: false,
+        verified: false,
+        status: "live"
+    },
+    // Arabic (Modern Standard Arabic): a preview row since 2027-01-01, from right to left. ASCII
+    // digits and the Gregorian calendar through the number tag: the tasks show ASCII digits.
+    ar: {
+        code: "ar",
+        bcp47: "ar",
+        numberTag: "ar-u-ca-gregory-nu-latn",
+        nativeName: "العربية",
+        flag: null,
+        decimal: ".",
+        pValue: "apa",
+        percentSpace: "",
+        minus: "−",
+        quotes: { open: "«", close: "»" },
+        listAnd: "و",
+        csvFlavour: "comma",
+        aliases: [],
+        mediaLocale: "en",
+        materialFallback: "en",
+        defaultCurrency: "EUR",
+        script: "arab",
+        fontStack: { sans: ["Segoe UI", "Tahoma", "Geeza Pro", "SF Arabic", "Noto Sans Arabic", "Noto Naskh Arabic", "system-ui", "sans-serif"], display: ["Segoe UI", "Tahoma", "Geeza Pro", "SF Arabic", "Noto Sans Arabic", "Noto Naskh Arabic", "system-ui", "sans-serif"] },
+        lineHeightSafe: 1.25,
+        hyphenate: false,
+        exemplarChars: "ءآأؤإئابةتثجحخدذرزسشصضطظعغفقكلمنهوىي،؛؟«»",
+        fontFallbackChars: "",
+        dir: "rtl",
+        legal: false,
+        verified: false,
+        status: "preview"
+    },
+    // Persian: a preview row since 2027-01-01, from right to left. Without the number tag the
+    // digits were Persian ones and the dates those of the Persian calendar (10 Dey 1405).
+    fa: {
+        code: "fa",
+        bcp47: "fa",
+        numberTag: "fa-u-ca-gregory-nu-latn",
+        nativeName: "فارسی",
+        flag: null,
+        decimal: ".",
+        pValue: "apa",
+        percentSpace: "",
+        minus: "−",
+        quotes: { open: "«", close: "»" },
+        listAnd: "و",
+        csvFlavour: "comma",
+        aliases: [],
+        mediaLocale: "en",
+        materialFallback: "en",
+        defaultCurrency: "EUR",
+        script: "arab",
+        fontStack: { sans: ["Segoe UI", "Tahoma", "Geeza Pro", "SF Arabic", "Noto Sans Arabic", "Noto Naskh Arabic", "system-ui", "sans-serif"], display: ["Segoe UI", "Tahoma", "Geeza Pro", "SF Arabic", "Noto Sans Arabic", "Noto Naskh Arabic", "system-ui", "sans-serif"] },
+        lineHeightSafe: 1.25,
+        hyphenate: false,
+        exemplarChars: "آابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهیئءؤأ\u200c،؛؟«»",
+        fontFallbackChars: "",
+        dir: "rtl",
+        legal: false,
+        verified: false,
+        status: "preview"
+    },
+    // Hebrew: a preview row since 2027-01-01, from right to left. iw is the old code of the
+    // language, which some devices still send.
+    he: {
+        code: "he",
+        bcp47: "he",
+        numberTag: "he-IL",
+        nativeName: "עברית",
+        flag: null,
+        decimal: ".",
+        pValue: "apa",
+        percentSpace: "",
+        minus: "−",
+        quotes: { open: "״", close: "״" },
+        listAnd: "ו",
+        csvFlavour: "comma",
+        aliases: ["iw", "iw-IL"],
+        mediaLocale: "en",
+        materialFallback: "en",
+        defaultCurrency: "EUR",
+        script: "hebr",
+        fontStack: { sans: ["Segoe UI", "Arial Hebrew", "SF Hebrew", "Noto Sans Hebrew", "Arial", "system-ui", "sans-serif"], display: ["Segoe UI", "Arial Hebrew", "SF Hebrew", "Noto Sans Hebrew", "Arial", "system-ui", "sans-serif"] },
+        lineHeightSafe: null,
+        hyphenate: false,
+        exemplarChars: "אבגדהוזחטיךכלםמןנסעףפץצקרשת־׳״",
+        fontFallbackChars: "",
+        dir: "rtl",
+        legal: false,
+        verified: false,
+        status: "preview"
+    },
     // in-memory transform of English (W4), never a file, never in production;
     // a real language base, so every path that sees the raw code behaves French
     "fr-XA": {
@@ -280,7 +527,7 @@ export const LOCALE_REGISTRY = {
 export type AppLocale = keyof typeof LOCALE_REGISTRY
 
 // The live locales: status "live", in registry order (en, de, fr, es, pt-BR,
-// it). A production build routes exactly these; the sitemap, hreflang and
+// it, pl, ja). A production build routes exactly these; the sitemap, hreflang and
 // robots.txt list them (src/lib/seo.ts).
 export type LiveLocale = { [K in AppLocale]: (typeof LOCALE_REGISTRY)[K]["status"] extends "live" ? K : never }[AppLocale]
 export const LIVE_LOCALES: readonly LiveLocale[] = (Object.keys(LOCALE_REGISTRY) as AppLocale[]).filter(

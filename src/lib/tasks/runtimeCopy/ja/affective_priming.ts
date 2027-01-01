@@ -1,0 +1,81 @@
+import { section, type TaskRuntimeCopyEntry } from "../types"
+
+// No entry may match a word of the material (affectivePrimingMaterials.ts):
+// the stimulus words pass through this table too (tests/affectivePriming.test.ts).
+export default {
+    instructions: section({
+        "Classifying words": "単語の分類",
+        "You will see two words in quick succession. Classify the second word as positive or negative as quickly and accurately as possible. Ignore the first word.": "2 つの単語が、短い間隔で続けて表示されます。2 つ目の単語がポジティブかネガティブかを、できるだけ速く正確に答えてください。1 つ目の単語は無視してください。",
+        "Use the keys F and J or, on a touch screen, the two side buttons. Your response keys stay the same throughout.": "F キーと J キーを使ってください。タッチ画面では、左右のボタンを使ってください。割り当ては最後まで変わりません。",
+        "You will practise before three short sections. In a classroom session, the explanation and results appear after the instructor releases them.": "練習のあとに、短いセクションが 3 つあります。授業のセッションでは、解説と結果は、教員が表示の操作をしたあとに現れます。",
+        // the example sentence around the two practice words (spans with lang="de")
+        "Example: ": "例： ",
+        " = positive, ": " = ポジティブ、 ",
+        " = negative.": " = ネガティブ。",
+        "Total trials: 12 practice trials, then 96 in 3 sections": "総試行数：練習 12 試行、本番 96 試行（3 セクション）"
+    }),
+    runner: section({
+        "F / left means positive; J / right means negative.": "F / 左はポジティブ、J / 右はネガティブです。",
+        "F / left means negative; J / right means positive.": "F / 左はネガティブ、J / 右はポジティブです。",
+        "First 12 practice trials with feedback, then three sections of 32 trials.": "はじめに、正解か不正解かが表示される練習が 12 試行あります。そのあと、32 試行のセクションが 3 つあります。",
+        "Start practice": "練習を始める",
+        "Positive": "ポジティブ",
+        "Negative": "ネガティブ",
+        "Left": "左",
+        "Right": "右",
+        "Section ": "セクション ",
+        " of 3": " / 3",
+        " of 96 done": " / 96 試行完了",
+        "Practice": "練習",
+        "Trial ": "試行 ",
+        " of 12": " / 12",
+        "Correct": "正解",
+        "Other category": "もう一方のカテゴリーです",
+        "Please answer faster": "もっと速く答えてください",
+        "The task paused: please use either the keys or the side buttons within a trial. Continue when you are ready.": "課題を一時停止しました。1 つの試行の中では、キーか左右のボタンのどちらか一方だけを使ってください。準備ができたら続けてください。",
+        "The task paused because the page was in the background or not in focus. Continue when you are ready.": "ページが表示されていなかったか、別のウィンドウが前面にあったため、課題を一時停止しました。準備ができたら続けてください。",
+        "Continue": "続ける",
+        "The practice is over. In the sections there is no feedback after individual answers. The mapping stays the same.": "練習が終わりました。ここからは、回答ごとの正解・不正解は表示されません。割り当ては変わりません。",
+        "Section 1 of 3 – Start": "セクション 1 / 3 を始める",
+        "Please check the mapping once more.": "割り当てをもう一度確認してください。",
+        "Repeat practice": "もう一度練習する",
+        "The mapping was not yet secure enough during the practice, so the task ends here without the main part. Your participation is counted.": "練習では、割り当てがまだ十分に身についていませんでした。そのため、課題は本番に進まず、ここで終わります。参加者数には含まれます。",
+        "Pause – continue with section 2 of 3": "休憩：セクション 2 / 3 に進む",
+        "Pause – continue with section 3 of 3": "休憩：セクション 3 / 3 に進む",
+        "Done. Thank you.": "これで終わりです。ありがとうございました。",
+        // the example of the preview: a practice word and its category
+        "positive": "ポジティブ",
+        "negative": "ネガティブ"
+    }),
+    summary: section({
+        "Affective / evaluative priming": "感情プライミング（評価的プライミング）",
+        "Your observed difference is": "今回の結果に見られた差は",
+        ": mismatching minus matching word pairs.": "（評価が一致しない単語ペア − 一致する単語ペア）でした。",
+        "This describes this run. A single run does not show a stable trait of yours.": "これは今回の結果です。1 回の結果だけでは、その人の安定した特性はわかりません。",
+        "For your run, there are not enough valid answers in at least one condition. Your participation is counted in the progress.": "今回は、少なくとも 1 つの条件で有効な回答が足りませんでした。進行状況の参加者数には含まれます。",
+        "Difference": "差",
+        "practice not passed: no main part": "練習の基準に届かず、本番なし",
+        "not all 96 trials completed": "96 試行のうち未完了の試行あり",
+        "fewer than 12 usable answers in a condition": "分析に使える回答が 12 件未満の条件あり",
+        "mismatching minus matching": "不一致 − 一致",
+        "Evaluation matches": "評価が一致",
+        "Evaluation does not match": "評価が不一致",
+        "mean of two medians": "2 つの中央値の平均値",
+        "Accuracy": "正答率",
+        "all valid trials": "有効な試行すべて",
+        "First word → second word": "1 つ目の単語 → 2 つ目の単語",
+        "Median": "中央値",
+        "Correct / valid": "正答 / 有効",
+        "Usable": "分析に使える回答",
+        "Errors": "誤答",
+        "Timeouts": "時間切れ",
+        "Under 200 ms": "200 ms 未満",
+        "Technical": "技術的な除外",
+        "positive → positive": "ポジティブ → ポジティブ",
+        "negative → negative": "ネガティブ → ネガティブ",
+        "positive → negative": "ポジティブ → ネガティブ",
+        "negative → positive": "ネガティブ → ポジティブ",
+        "Usable: correct answers from 200 to 1800 ms in valid trials; at least 12 per condition are needed.": "分析に使える回答：有効な試行のうち、200〜1,800 ms の正答。1 つの条件につき 12 件以上が必要です。",
+        "Presses before the second word:": "2 つ目の単語の前に押した回数："
+    })
+} satisfies TaskRuntimeCopyEntry

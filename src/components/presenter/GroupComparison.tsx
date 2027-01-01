@@ -118,7 +118,7 @@ export function GroupTable({ groups, table, variant = "dashboard", minCount }: {
             ? (
                 <>
                     {formatMetricValue(cell.amount, row.value, translate, locale)}
-                    <span className="ml-[0.5em] text-[0.8em] font-normal text-slate-500">n = {cell.n}</span>
+                    <span className="ms-[0.5em] text-[0.8em] font-normal text-slate-500">n = {cell.n}</span>
                 </>
             )
             : (
@@ -137,9 +137,9 @@ export function GroupTable({ groups, table, variant = "dashboard", minCount }: {
                     <caption className="sr-only">{title}</caption>
                     <thead>
                         <tr className="border-b border-slate-200 align-bottom text-slate-500">
-                            <td className="py-[0.4vmin] pr-2" />
+                            <td className="py-[0.4vmin] pe-2" />
                             {groups.groups.map((group) => (
-                                <th key={group.id} scope="col" className="px-1 py-[0.4vmin] text-right text-[0.85em] font-medium leading-tight">{translateMaybe(translate, group.labelKey, group.label)}</th>
+                                <th key={group.id} scope="col" className="px-1 py-[0.4vmin] text-end text-[0.85em] font-medium leading-tight">{translateMaybe(translate, group.labelKey, group.label)}</th>
                             ))}
                         </tr>
                     </thead>
@@ -147,9 +147,9 @@ export function GroupTable({ groups, table, variant = "dashboard", minCount }: {
                         {/* v0.17.10: rows marked projector: false stay on the dashboard */}
                         {table.rows.filter((row) => row.projector !== false).map((row) => (
                             <tr key={row.id} className="border-b border-slate-100" data-group-table-row={row.id}>
-                                <th scope="row" className="py-[0.25vmin] pr-2 text-left font-medium leading-tight text-slate-700">{translateMaybe(translate, row.labelKey, row.label)}</th>
+                                <th scope="row" className="py-[0.25vmin] pe-2 text-left rtl:text-right font-medium leading-tight text-slate-700">{translateMaybe(translate, row.labelKey, row.label)}</th>
                                 {groups.groups.map((group) => (
-                                    <td key={group.id} className="whitespace-nowrap px-1 py-[0.25vmin] text-right align-top leading-tight">{cellContent(row, group.id)}</td>
+                                    <td key={group.id} className="whitespace-nowrap px-1 py-[0.25vmin] text-end align-top leading-tight">{cellContent(row, group.id)}</td>
                                 ))}
                             </tr>
                         ))}
@@ -170,19 +170,19 @@ export function GroupTable({ groups, table, variant = "dashboard", minCount }: {
                 <table className="w-full border-collapse text-sm tabular-nums">
                     <caption className="sr-only">{title}</caption>
                     <thead>
-                        <tr className="border-b border-border/80 text-left text-xs text-muted-foreground">
-                            <td className="py-1 pr-3" />
+                        <tr className="border-b border-border/80 text-left rtl:text-right text-xs text-muted-foreground">
+                            <td className="py-1 pe-3" />
                             {groups.groups.map((group) => (
-                                <th key={group.id} scope="col" className="whitespace-nowrap px-2 py-1 text-right font-medium">{translateMaybe(translate, group.labelKey, group.label)}</th>
+                                <th key={group.id} scope="col" className="whitespace-nowrap px-2 py-1 text-end font-medium">{translateMaybe(translate, group.labelKey, group.label)}</th>
                             ))}
                         </tr>
                     </thead>
                     <tbody>
                         {table.rows.map((row) => (
                             <tr key={row.id} className="border-b border-border/50" data-group-table-row={row.id}>
-                                <th scope="row" className="py-1 pr-3 text-left font-medium text-foreground/80">{translateMaybe(translate, row.labelKey, row.label)}</th>
+                                <th scope="row" className="py-1 pe-3 text-left rtl:text-right font-medium text-foreground/80">{translateMaybe(translate, row.labelKey, row.label)}</th>
                                 {groups.groups.map((group) => (
-                                    <td key={group.id} className="whitespace-nowrap px-2 py-1 text-right align-top">{cellContent(row, group.id)}</td>
+                                    <td key={group.id} className="whitespace-nowrap px-2 py-1 text-end align-top">{cellContent(row, group.id)}</td>
                                 ))}
                             </tr>
                         ))}
@@ -204,19 +204,19 @@ function CellsTable({ groups, outcome }: { groups: GroupComparisonData; outcome:
         <div className="overflow-x-auto">
             <table className="w-full border-collapse text-sm" data-group-cells={outcome.id}>
                 <thead>
-                    <tr className="border-b border-border/80 text-left">
-                        <th scope="col" className="py-2 pr-4 font-semibold" />
+                    <tr className="border-b border-border/80 text-left rtl:text-right">
+                        <th scope="col" className="py-2 pe-4 font-semibold" />
                         {columns.map((cell) => (
-                            <th key={cell.id} scope="col" className="py-2 pr-4 font-semibold">{translateMaybe(translate, cell.labelKey, cell.label)}</th>
+                            <th key={cell.id} scope="col" className="py-2 pe-4 font-semibold">{translateMaybe(translate, cell.labelKey, cell.label)}</th>
                         ))}
                     </tr>
                 </thead>
                 <tbody>
                     {groups.groups.map((group) => (
                         <tr key={group.id} className="border-b border-border/60">
-                            <th scope="row" className="py-2 pr-4 text-left font-semibold">{translateMaybe(translate, group.labelKey, group.label)}</th>
+                            <th scope="row" className="py-2 pe-4 text-left rtl:text-right font-semibold">{translateMaybe(translate, group.labelKey, group.label)}</th>
                             {cells.filter((cell) => cell.groupId === group.id).map((cell) => (
-                                <td key={cell.id} className={cn("py-2 pr-4 tabular-nums", cell.evaluable === 0 && "text-muted-foreground")}>
+                                <td key={cell.id} className={cn("py-2 pe-4 tabular-nums", cell.evaluable === 0 && "text-muted-foreground")}>
                                     {cell.metric ? formatMetricValue(cell.metric.mean, outcome.value, translate, locale) : t("noMetric")}
                                     <span className="block text-xs text-muted-foreground">{cell.evaluable} {tDesign("cellsEvaluable")}</span>
                                 </td>

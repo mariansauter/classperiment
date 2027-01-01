@@ -4,6 +4,7 @@ import React, { useEffect, useLayoutEffect, useMemo, useRef, useSyncExternalStor
 import { useLocale } from "next-intl"
 
 import type { TaskNode } from "./registry"
+import { attachRtlText } from "./rtlText"
 import { getRuntimeReplacementTable, type RuntimeSection } from "./runtimeCopy"
 import { attachRuntimeLocalization, createRuntimeMissRecorder } from "./runtimeCopy/dom"
 import {
@@ -15,6 +16,7 @@ import {
     runtimeCopyVersion,
     subscribeRuntimeCopy
 } from "./runtimeCopy/index"
+import { isRtlLocale } from "../locale/bidi"
 import { isBaseLocale } from "../locale/info"
 
 // development: untranslated texts go to window.__cpRuntimeMisses
@@ -118,11 +120,23 @@ function withLocalizedSection<Props extends object>(
     Component: React.ComponentType<Props>,
     followsLoads = true
 ) {
-    const WrappedComponent = (props: Props) => (
-        <LocalizedTaskRuntime taskName={taskName} section={section} followsLoads={followsLoads}>
-            <Component {...props} />
-        </LocalizedTaskRuntime>
-    )
+    const WrappedComponent = (props: Props) => {
+        // Arabic, Persian, Hebrew: the page is mirrored, a task never is. Left is
+        // left in every instruction, example, trial and result (.keep-ltr in
+        // globals.css, which also sets the text inside from right to left).
+        const rtl = isRtlLocale(useLocale())
+        const islandRef = useRef<HTMLDivElement | null>(null)
+        // after the runtime copy (the effect of a child runs first)
+        useLayoutEffect(() => {
+            if (rtl && islandRef.current) return attachRtlText(islandRef.current)
+        }, [rtl])
+        const view = (
+            <LocalizedTaskRuntime taskName={taskName} section={section} followsLoads={followsLoads}>
+                <Component {...props} />
+            </LocalizedTaskRuntime>
+        )
+        return rtl ? <div ref={islandRef} className="contents keep-ltr">{view}</div> : view
+    }
 
     WrappedComponent.displayName = `LocalizedTaskRuntime(${taskName}:${section})`
 

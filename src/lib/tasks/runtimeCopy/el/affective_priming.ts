@@ -1,0 +1,81 @@
+import { section, type TaskRuntimeCopyEntry } from "../types"
+
+// No entry may match a word of the material (affectivePrimingMaterials.ts):
+// the stimulus words pass through this table too (tests/affectivePriming.test.ts).
+export default {
+    instructions: section({
+        "Classifying words": "Κατηγοριοποίηση λέξεων",
+        "You will see two words in quick succession. Classify the second word as positive or negative as quickly and accurately as possible. Ignore the first word.": "Στην οθόνη εμφανίζονται δύο λέξεις, η μία αμέσως μετά την άλλη. Απάντησε αν η δεύτερη λέξη είναι θετική ή αρνητική, όσο πιο γρήγορα και σωστά μπορείς. Αγνόησε την πρώτη λέξη.",
+        "Use the keys F and J or, on a touch screen, the two side buttons. Your response keys stay the same throughout.": "Χρησιμοποίησε τα πλήκτρα F και J ή, σε οθόνη αφής, τα δύο πλαϊνά κουμπιά. Η αντιστοίχιση μένει ίδια σε όλη τη δοκιμασία.",
+        "You will practise before three short sections. In a classroom session, the explanation and results appear after the instructor releases them.": "Πρώτα γίνεται εξάσκηση και μετά ακολουθούν τρία σύντομα μέρη. Σε συνεδρία της τάξης, η εξήγηση και τα αποτελέσματα εμφανίζονται μόλις παρουσιαστούν στην τάξη.",
+        // the example sentence around the two practice words (spans with lang="de")
+        "Example: ": "Παράδειγμα: ",
+        " = positive, ": " = θετικό, ",
+        " = negative.": " = αρνητικό.",
+        "Total trials: 12 practice trials, then 96 in 3 sections": "Σύνολο δοκιμών: 12 δοκιμές εξάσκησης και μετά 96 σε 3 μέρη"
+    }),
+    runner: section({
+        "F / left means positive; J / right means negative.": "F / αριστερά σημαίνει «Θετικό», J / δεξιά σημαίνει «Αρνητικό».",
+        "F / left means negative; J / right means positive.": "F / αριστερά σημαίνει «Αρνητικό», J / δεξιά σημαίνει «Θετικό».",
+        "First 12 practice trials with feedback, then three sections of 32 trials.": "Πρώτα 12 δοκιμές εξάσκησης με ανατροφοδότηση, μετά τρία μέρη με 32 δοκιμές το καθένα.",
+        "Start practice": "Έναρξη εξάσκησης",
+        "Positive": "Θετικό",
+        "Negative": "Αρνητικό",
+        "Left": "Αριστερά",
+        "Right": "Δεξιά",
+        "Section ": "Μέρος ",
+        " of 3": " από 3",
+        " of 96 done": " από 96 δοκιμές",
+        "Practice": "Εξάσκηση",
+        "Trial ": "Δοκιμή ",
+        " of 12": " από 12",
+        "Correct": "Σωστό",
+        "Other category": "Άλλη κατηγορία",
+        "Please answer faster": "Απάντησε πιο γρήγορα",
+        "The task paused: please use either the keys or the side buttons within a trial. Continue when you are ready.": "Η δοκιμασία σταμάτησε προσωρινά. Σε κάθε δοκιμή χρησιμοποίησε ή μόνο τα πλήκτρα ή μόνο τα πλαϊνά κουμπιά. Συνέχισε όταν θέλεις.",
+        "The task paused because the page was in the background or not in focus. Continue when you are ready.": "Η δοκιμασία σταμάτησε προσωρινά, επειδή η σελίδα ήταν στο παρασκήνιο ή δεν ήταν ενεργή. Συνέχισε όταν θέλεις.",
+        "Continue": "Συνέχεια",
+        "The practice is over. In the sections there is no feedback after individual answers. The mapping stays the same.": "Η εξάσκηση ολοκληρώθηκε. Στα τρία μέρη δεν υπάρχει ανατροφοδότηση μετά από κάθε απάντηση. Η αντιστοίχιση μένει ίδια.",
+        "Section 1 of 3 – Start": "Μέρος 1 από 3 – Έναρξη",
+        "Please check the mapping once more.": "Δες ξανά την αντιστοίχιση.",
+        "Repeat practice": "Επανάληψη της εξάσκησης",
+        "The mapping was not yet secure enough during the practice, so the task ends here without the main part. Your participation is counted.": "Στην εξάσκηση η αντιστοίχιση δεν είχε εμπεδωθεί ακόμη αρκετά. Γι’ αυτό η δοκιμασία τελειώνει εδώ, χωρίς το κύριο μέρος. Η συμμετοχή σου καταμετράται.",
+        "Pause – continue with section 2 of 3": "Διάλειμμα – συνέχεια με το μέρος 2 από 3",
+        "Pause – continue with section 3 of 3": "Διάλειμμα – συνέχεια με το μέρος 3 από 3",
+        "Done. Thank you.": "Τελείωσες. Ευχαριστούμε.",
+        // the example of the preview: a practice word and its category
+        "positive": "θετικό",
+        "negative": "αρνητικό"
+    }),
+    summary: section({
+        "Affective / evaluative priming": "Συναισθηματική / αξιολογική προέγερση",
+        "Your observed difference is": "Η διαφορά που παρατηρήθηκε στις απαντήσεις σου είναι",
+        ": mismatching minus matching word pairs.": ": ζεύγη λέξεων που δεν ταιριάζουν μείον ζεύγη που ταιριάζουν.",
+        "This describes this run. A single run does not show a stable trait of yours.": "Η τιμή αυτή ισχύει για τη δοκιμασία που μόλις ολοκλήρωσες. Από μία μόνο φορά δεν προκύπτει κάποιο σταθερό χαρακτηριστικό σου.",
+        "For your run, there are not enough valid answers in at least one condition. Your participation is counted in the progress.": "Σε τουλάχιστον μία συνθήκη οι έγκυρες απαντήσεις σου δεν ήταν αρκετές. Η συμμετοχή σου καταμετράται στην πρόοδο.",
+        "Difference": "Διαφορά",
+        "practice not passed: no main part": "ανεπιτυχής εξάσκηση: χωρίς κύριο μέρος",
+        "not all 96 trials completed": "δεν ολοκληρώθηκαν και οι 96 δοκιμές",
+        "fewer than 12 usable answers in a condition": "λιγότερες από 12 αξιοποιήσιμες απαντήσεις σε μία συνθήκη",
+        "mismatching minus matching": "δεν ταιριάζουν − ταιριάζουν",
+        "Evaluation matches": "Ίδια αξιολόγηση",
+        "Evaluation does not match": "Διαφορετική αξιολόγηση",
+        "mean of two medians": "μέσος όρος δύο διαμέσων",
+        "Accuracy": "Ακρίβεια",
+        "all valid trials": "όλες οι έγκυρες δοκιμές",
+        "First word → second word": "Πρώτη λέξη → δεύτερη λέξη",
+        "Median": "Διάμεσος",
+        "Correct / valid": "Σωστές / έγκυρες",
+        "Usable": "Αξιοποιήσιμες",
+        "Errors": "Λάθη",
+        "Timeouts": "Εκτός χρόνου",
+        "Under 200 ms": "Κάτω από 200 ms",
+        "Technical": "Τεχνικοί λόγοι",
+        "positive → positive": "θετική → θετική",
+        "negative → negative": "αρνητική → αρνητική",
+        "positive → negative": "θετική → αρνητική",
+        "negative → positive": "αρνητική → θετική",
+        "Usable: correct answers from 200 to 1800 ms in valid trials; at least 12 per condition are needed.": "Αξιοποιήσιμες: σωστές απαντήσεις από 200 έως 1.800 ms σε έγκυρες δοκιμές. Χρειάζονται τουλάχιστον 12 ανά συνθήκη.",
+        "Presses before the second word:": "Πατήματα πριν από τη δεύτερη λέξη:"
+    })
+} satisfies TaskRuntimeCopyEntry

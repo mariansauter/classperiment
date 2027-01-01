@@ -27,6 +27,7 @@ import { useLocale, useTranslations } from "next-intl"
 import { formatMetricNumber, formatMetricValue, getMetricUnit, scaledFillFontSizes, translateMaybe, useFillBox, type FillBox } from "@/components/presenter/ConditionsPlot"
 import { formatLabelValue } from "@/components/presenter/labelText"
 import { AppEyebrow } from "@/components/ui/experience"
+import { halveCjkLabel, hasCjk, labelChars, wrapCjkLabel } from "@/lib/cjkLabel"
 import { hasPresenterInterval, presenterUnitSuffix, type PresenterSubgroupLevelData, type PresenterSubgroups, type PresenterSubgroupSet } from "@/lib/tasks/instructorPresenter"
 import { cn } from "@/lib/utils"
 
@@ -36,10 +37,15 @@ function jitter(index: number): number {
     return (x - Math.floor(x)) * 2 - 1
 }
 
+// em per character of the regular and the semibold UI font
+const REFERENCE_CHAR_EM = 0.55
+const NAME_CHAR_EM = 0.6
+
 // the reference line's label in lines of at most this many characters;
 // more than three lines are joined into the third, so a longer translation
 // never loses words (v0.23; no English or German label reaches a fourth line)
 function wrapWords(text: string, width: number): string[] {
+    if (hasCjk(text)) return wrapCjkLabel(text, width, REFERENCE_CHAR_EM, 3)
     const lines: string[] = []
     for (const word of text.split(/\s+/).filter(Boolean)) {
         const last = lines[lines.length - 1]
@@ -58,6 +64,7 @@ const clamp = (min: number, value: number, max: number) => Math.min(max, Math.ma
 
 // a group's name in two lines of about equal length
 function twoLines(text: string): string[] {
+    if (hasCjk(text)) return halveCjkLabel(text, NAME_CHAR_EM)
     const words = text.split(/\s+/).filter(Boolean)
     let best = [text]
     let bestLength = Infinity
@@ -168,13 +175,13 @@ function projectorGeometry(box: FillBox, names: string[], tickTexts: string[], r
     const { tickFont: font, labelFont: wantedLabelFont } = scaledFillFontSizes(box.viewportMin, textScale)
     const width = Math.max(260, box.width)
     const height = Math.max(180, box.height)
-    const referenceChars = Math.max(0, ...referenceTexts.map((line) => line.length))
+    const referenceChars = Math.max(0, ...referenceTexts.map((line) => labelChars(line, REFERENCE_CHAR_EM)))
     const right = referenceChars > 0 ? Math.round((font * 1.2) + (referenceChars * font * 0.55)) : Math.round(font)
     const left = Math.round((font * 0.7) + (Math.max(1, ...tickTexts.map((tick) => tick.length)) * font * 0.62) + (font * 0.4))
     const columnWidth = (width - left - right) / Math.max(1, columns)
     const room = columnWidth * 0.94
-    const lines = names.map((name) => (name.length * 0.6 * wantedLabelFont <= room ? [name] : twoLines(name)))
-    const longest = Math.max(1, ...lines.flat().map((line) => line.length))
+    const lines = names.map((name) => (labelChars(name, NAME_CHAR_EM) * 0.6 * wantedLabelFont <= room ? [name] : twoLines(name)))
+    const longest = Math.max(1, ...lines.flat().map((line) => labelChars(line, NAME_CHAR_EM)))
     const labelFont = clamp(12, Math.min(wantedLabelFont, room / (longest * 0.6)), 36)
     const rows = Math.max(1, ...lines.map((item) => item.length))
     const nameTop = labelFont * 1.3
@@ -614,7 +621,7 @@ export function SubgroupSetCard({ set, compact = false, minCount }: { set: Prese
                     {view.differenceText && (
                         <p className="mt-3 text-sm text-foreground/80" data-subgroup-set-difference={set.difference?.estimate ?? "none"}>
                             <span className="text-base font-semibold tabular-nums text-foreground">{view.differenceText}</span>
-                            {view.differenceDetail && <span className="ml-2 tabular-nums text-muted-foreground">{view.differenceDetail}</span>}
+                            {view.differenceDetail && <span className="ms-2 tabular-nums text-muted-foreground">{view.differenceDetail}</span>}
                         </p>
                     )}
                     {view.missingText && <p className="mt-2 text-sm leading-relaxed text-foreground/80" data-subgroup-set-missing={set.id}>{view.missingText}</p>}

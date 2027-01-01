@@ -22,7 +22,7 @@ export function TeachingNote({ teachingNote, discussionQuestions, afterRevealNot
             {discussionQuestions && discussionQuestions.length > 0 && (
                 <>
                     <h4 className="mt-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("teaching.questions")}</h4>
-                    <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm text-foreground/80">
+                    <ul className="mt-1.5 list-disc space-y-1 ps-5 text-sm text-foreground/80">
                         {discussionQuestions.map((question) => <li key={question}>{question}</li>)}
                     </ul>
                 </>

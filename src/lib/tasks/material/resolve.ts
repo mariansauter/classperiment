@@ -70,10 +70,12 @@ export function materialVersionsOf(spec: TaskMaterialSpec<unknown>): string[] {
 }
 
 // v0.23: the HTML lang tag of a material language: the material languages
-// are base languages, and the Portuguese material is the Brazilian one
-// ("pt" gives "pt-BR"); every other language is its own tag ("de" stays "de")
+// are base languages, the Portuguese material is the Brazilian one ("pt"
+// gives "pt-BR") and the Chinese one is in simplified characters ("zh" gives
+// "zh-CN"); every other language is its own tag ("de" stays "de"). The tag of
+// a language is a routed locale (materialLocaleFor in sessionLanguage.ts).
 export function materialLangTag(language: string): string {
-    return language === "pt" ? "pt-BR" : language
+    return language === "pt" ? "pt-BR" : language === "zh" ? "zh-CN" : language
 }
 
 // a version validator derived from the variants: exactly their version strings

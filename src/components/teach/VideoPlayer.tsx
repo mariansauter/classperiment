@@ -259,7 +259,7 @@ function VideoPlayerInstance({ videoId, lang, src, poster, captionsSrc, chapters
                                         aria-current={active ? "true" : undefined}
                                         onClick={() => seekToChapter(index)}
                                         className={cn(
-                                            "flex min-h-[44px] w-full items-center gap-3 rounded-xl border px-3 py-2 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                                            "flex min-h-[44px] w-full items-center gap-3 rounded-xl border px-3 py-2 text-left rtl:text-right text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                                             active
                                                 ? "border-primary/40 bg-primary/5 font-semibold text-foreground"
                                                 : "border-transparent text-foreground/80 hover:bg-muted/40"

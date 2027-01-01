@@ -95,7 +95,7 @@ export default async function CodebookPage({ locale }: { locale: AppLocale }) {
 
                 <CodebookSection id="codebook-order" title={t("pages.codebook.orderTitle")}>
                     <p className="text-sm leading-relaxed text-foreground/80 sm:text-[15px]">{t("pages.codebook.orderIntro")}</p>
-                    <ol className="list-decimal space-y-2 pl-6 text-sm leading-relaxed text-foreground/80 sm:text-[15px]">
+                    <ol className="list-decimal space-y-2 ps-6 text-sm leading-relaxed text-foreground/80 sm:text-[15px]">
                         {ORDER.map(([key, columns]) => (
                             <li key={key}>
                                 <span>{t(`pages.codebook.order.${key}`)}</span>

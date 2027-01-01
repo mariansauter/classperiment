@@ -8,7 +8,7 @@
 // A screen adaptation after Brewer and Treyens (1981) with our own two
 // office pictures (schemaSceneArt.ts) and the specification's 16 objects
 // (schemaSceneMaterials.ts, material version scm-de-own-v1; since v0.23
-// also French, Spanish, Italian and Brazilian Portuguese names of the same
+// also French, Spanish, Italian and Brazilian Portuguese (December 2026: Greek, Polish, Turkish, Chinese and Japanese; January 2027: Arabic, Persian and Hebrew) names of the same
 // objects, recorded as the run's materialVersion; the object ids keep the
 // form, the log and the scoring the same in every language). Every person
 // sees one form's picture for 30 s, judges ten digits as even or odd, and

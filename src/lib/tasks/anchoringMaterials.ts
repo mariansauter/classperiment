@@ -1,4 +1,5 @@
 import { materialLanguage, numberTag } from "../locale"
+import { toHalfWidth } from "../locale/halfWidth"
 import { defineMaterialSpec, variantOf } from "./material/resolve"
 import GERMAN_COPY from "./runtimeCopy/de/anchoring"
 import { germanCopy } from "./runtimeCopy/german"
@@ -213,7 +214,7 @@ export function itemsInOrder(order: AnchoringItemOrder): AnchoringItemId[] {
 // (thousands separators) are removed; a decimal separator, a sign, zero,
 // letters or more than nine digits are refused, with no plausibility check.
 export function parseEstimate(raw: string): number | null {
-    const compact = raw.replace(/[\s  ]/g, "")
+    const compact = toHalfWidth(raw).replace(/[\s  ]/g, "")
     if (!/^\d{1,9}$/.test(compact)) return null
     const value = Number(compact)
     return value >= 1 && value <= ANCHORING_MAX_ESTIMATE ? value : null

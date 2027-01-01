@@ -19,6 +19,7 @@ import {
     type FreeRecallEntryProblem
 } from "./freeRecallLogic"
 import { materialLanguage } from "../locale"
+import { toHalfWidth } from "../locale/halfWidth"
 import { defineMaterialSpec, variantOf } from "./material/resolve"
 
 export type SpListId = "A" | "B"
@@ -138,7 +139,7 @@ export function fillerGroupOf(fillerTask: number, assignment?: Record<string, st
 
 // a typed entry as a whole number of at most four digits, or null
 export function parseFillerEntry(text: string): number | null {
-    const trimmed = text.trim()
+    const trimmed = toHalfWidth(text).trim()
     if (!/^\d{1,4}$/.test(trimmed)) return null
     return Number(trimmed)
 }

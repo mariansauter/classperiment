@@ -442,8 +442,8 @@ const TRUTH_EFFECT: TaskColumnDescriptions = {
             de: "Der Startwert, aus dem die Reihenfolge der Darbietung und des Tests gezogen wurden. Leer, wenn der Durchlauf keinen aufgezeichnet hat."
         },
         materialVersion: {
-            en: "The statement set of the run: \"Astronomie DE 1\", \"Astronomy EN 1\", \"Astronomie FR 1\", \"Astronomía ES 1\", \"Astronomia IT 1\" or \"Astronomia PT-BR 1\". All sets have the same statements, lists and truth values.",
-            de: "Der Aussagensatz des Durchlaufs: \"Astronomie DE 1\", \"Astronomy EN 1\", \"Astronomie FR 1\", \"Astronomía ES 1\", \"Astronomia IT 1\" oder \"Astronomia PT-BR 1\". Alle Sätze haben dieselben Aussagen, Listen und Wahrheitswerte."
+            en: "The statement set of the run: \"Astronomie DE 1\", \"Astronomy EN 1\", \"Astronomie FR 1\", \"Astronomía ES 1\", \"Astronomia IT 1\", \"Astronomia PT-BR 1\", \"Αστρονομία EL 1\", \"Astronomia PL 1\", \"Astronomi TR 1\", \"天文学 ZH 1\", \"天文学 JA 1\", \"علم الفلك AR 1\", \"نجوم FA 1\" or \"אסטרונומיה HE 1\". All sets have the same statements, lists and truth values.",
+            de: "Der Aussagensatz des Durchlaufs: \"Astronomie DE 1\", \"Astronomy EN 1\", \"Astronomie FR 1\", \"Astronomía ES 1\", \"Astronomia IT 1\", \"Astronomia PT-BR 1\", \"Αστρονομία EL 1\", \"Astronomia PL 1\", \"Astronomi TR 1\", \"天文学 ZH 1\", \"天文学 JA 1\", \"علم الفلك AR 1\", \"نجوم FA 1\" oder \"אסטרונומיה HE 1\". Alle Sätze haben dieselben Aussagen, Listen und Wahrheitswerte."
         },
         uiLanguage: {
             en: "The language code of the interface during the run (for example \"en\", \"de\"). Empty when the run recorded none.",

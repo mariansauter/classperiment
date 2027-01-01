@@ -39,8 +39,10 @@ import {
     buildRecallRecord,
     computeFontSizeJolSummary,
     formForAssignment,
+    isRightToLeftPool,
     parseItems,
     sizePx,
+    usesInputMethod,
     type FsjEndRecord,
     type FsjInterruptReason,
     type FsjItem,
@@ -50,6 +52,7 @@ import {
     type FsjSummary
 } from "./fontSizeJolLogic"
 import { fsjMaterialOfVersion, fsjVariantFor, type FsjMaterial } from "./fontSizeJolMaterials"
+import { ARABIC_WORD_SEPARATORS, CJK_WORD_SEPARATORS, withoutMarks } from "./freeRecallLogic"
 import { materialLangTag } from "./material/resolve"
 import { PracticeBadge } from "./practice"
 import { TaskNode } from "./registry"
@@ -75,7 +78,7 @@ import { useKeyPressGuard } from "./useKeyPressGuard"
 import { useStageFit } from "./useStageFit"
 import { useStageGuard } from "./useStageGuard"
 import { useTrialPhases } from "./useTrialPhases"
-import { percentSuffix } from "../locale"
+import { ltrNumber, percentSuffix } from "../locale"
 import { MaterialLanguageNotice } from "@/components/tasks/MaterialLanguageNotice"
 
 // --- shared pieces -----------------------------------------------------------------
@@ -104,6 +107,10 @@ const practiceItemsOf = (material: FsjMaterial): FsjItem[] => material.practice.
 // the limits of one recall, one object for the whole life of the module
 // (useFreeRecall keeps its callbacks stable with it)
 const FSJ_RECALL_LIMITS = { maxEntryChars: FSJ_STRUCTURE.MAX_ENTRY_CHARS, maxEntries: FSJ_STRUCTURE.MAX_ENTRIES } as const
+// a Chinese or Japanese pool: 、 ， and ・ part two words like a space
+const FSJ_RECALL_LIMITS_CJK = { ...FSJ_RECALL_LIMITS, separators: CJK_WORD_SEPARATORS } as const
+// a right-to-left pool: so does the Arabic comma
+const FSJ_RECALL_LIMITS_RTL = { ...FSJ_RECALL_LIMITS, separators: ARABIC_WORD_SEPARATORS } as const
 
 // the values as the page's language writes a percentage ("40 %" / "40%")
 const ValueLabel = ({ value, locale }: { value: number; locale: string }) => (
@@ -326,7 +333,16 @@ const RunnerComp = ({ config, assignment, runContext, onComplete }: {
         }
         go("RECALL_END")
     }, [endRecord, go, material, releaseWakeLock, settings.recallSeconds, stageGuard])
-    const recall = useFreeRecall({ limits: FSJ_RECALL_LIMITS, onTimeUp: finishRecall })
+    const inputMethod = usesInputMethod(material.language)
+    const rightToLeft = isRightToLeftPool(material.language)
+    const recall = useFreeRecall({
+        limits: inputMethod ? FSJ_RECALL_LIMITS_CJK : rightToLeft ? FSJ_RECALL_LIMITS_RTL : FSJ_RECALL_LIMITS,
+        // direction marks, the half-space and the tatweel are no part of a word
+        clean: rightToLeft ? withoutMarks : undefined,
+        // Japanese typed but not yet converted is a word in kana; Chinese is still pinyin
+        inputMethod: !inputMethod ? undefined : material.language === "zh" ? "spelling" : "words",
+        onTimeUp: finishRecall
+    })
     const resetRecall = recall.reset
     const beginRecall = recall.begin
 
@@ -554,6 +570,7 @@ const RunnerComp = ({ config, assignment, runContext, onComplete }: {
             {(phase === "RECALL" || phase === "RECALL_END") && (
                 <FreeRecallPanel
                     recall={recall}
+                    wordLang={inputMethod || rightToLeft ? materialLangTag(material.language) : undefined}
                     className="max-w-xl"
                     // the time left on its own line, then the instruction: on a phone with
                     // its keyboard open the field stays close to the top
@@ -644,7 +661,7 @@ const SummaryComp = ({ summary }: { summary: FsjSummary }) => {
             </SummaryGrid>
             {summary.jolQualifies && (
                 <p className="text-sm leading-relaxed text-foreground/85" data-fsj-calibration="">
-                    <span>Rating minus recall on the words you rated (over- or underestimation): small print</span> {signedPoints(summary.calibSmall)} <span>pts</span><span>, large print</span> {signedPoints(summary.calibLarge)} <span>pts</span>
+                    <span>Rating minus recall on the words you rated (over- or underestimation): small print</span> {ltrNumber(signedPoints(summary.calibSmall), locale)} <span>pts</span><span>, large print</span> {ltrNumber(signedPoints(summary.calibLarge), locale)} <span>pts</span>
                 </p>
             )}
             {summary.complete && <p className="text-sm leading-relaxed text-foreground/85">This describes your run. A short run of 24 words varies a lot; the class comparison says more.</p>}

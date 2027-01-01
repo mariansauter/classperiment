@@ -29,7 +29,7 @@ export function NewsActions({
                 data-news-action="mail"
                 onClick={() => track(ANALYTICS_EVENTS.newsUpdateMail)}
             >
-                <Mail className="mr-2 h-4 w-4" aria-hidden="true" />
+                <Mail className="me-2 h-4 w-4" aria-hidden="true" />
                 {mailLabel}
             </a>
             <a
@@ -39,7 +39,7 @@ export function NewsActions({
                 data-news-action="feed"
                 onClick={() => track(ANALYTICS_EVENTS.newsFeedOpen)}
             >
-                <Rss className="mr-2 h-4 w-4" aria-hidden="true" />
+                <Rss className="me-2 h-4 w-4" aria-hidden="true" />
                 {feedLabel}
             </a>
         </div>

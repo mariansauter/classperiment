@@ -24,7 +24,15 @@ export const STROOP_WORDS: Readonly<Record<string, StroopWords | null>> = {
     fr: { RED: "ROUGE", BLUE: "BLEU" },
     es: { RED: "ROJO", BLUE: "AZUL" },
     it: { RED: "ROSSO", BLUE: "BLU" },
-    pt: { RED: "VERMELHO", BLUE: "AZUL" }
+    pt: { RED: "VERMELHO", BLUE: "AZUL" },
+    el: { RED: "ΚΟΚΚΙΝΟ", BLUE: "ΜΠΛΕ" },
+    pl: { RED: "CZERWONY", BLUE: "NIEBIESKI" },
+    tr: { RED: "KIRMIZI", BLUE: "MAVİ" },
+    zh: { RED: "红", BLUE: "蓝" },
+    ja: { RED: "赤", BLUE: "青" },
+    ar: { RED: "أحمر", BLUE: "أزرق" },
+    fa: { RED: "قرمز", BLUE: "آبی" },
+    he: { RED: "אדום", BLUE: "כחול" }
 }
 
 export function stroopWords(locale: string): StroopWords {
@@ -45,7 +53,15 @@ export const LEFT_RIGHT_WORDS: Readonly<Record<string, LeftRightWords | null>> =
     fr: { left: "GAUCHE", right: "DROITE" },
     es: { left: "IZQUIERDA", right: "DERECHA" },
     it: { left: "SINISTRA", right: "DESTRA" },
-    pt: { left: "ESQUERDA", right: "DIREITA" }
+    pt: { left: "ESQUERDA", right: "DIREITA" },
+    el: { left: "ΑΡΙΣΤΕΡΑ", right: "ΔΕΞΙΑ" },
+    pl: { left: "LEWO", right: "PRAWO" },
+    tr: { left: "SOL", right: "SAĞ" },
+    zh: { left: "左", right: "右" },
+    ja: { left: "左", right: "右" },
+    ar: { left: "يسار", right: "يمين" },
+    fa: { left: "چپ", right: "راست" },
+    he: { left: "שמאל", right: "ימין" }
 }
 
 export function leftRightWords(locale: string): LeftRightWords {
@@ -67,7 +83,15 @@ export const HEARTS_WORDS: Readonly<Record<string, HeartsWords | null>> = {
     fr: { heart: "cœur", flower: "fleur", ruleHeart: "CŒUR", ruleFlower: "FLEUR" },
     es: { heart: "corazón", flower: "flor", ruleHeart: "CORAZÓN", ruleFlower: "FLOR" },
     it: { heart: "cuore", flower: "fiore", ruleHeart: "CUORE", ruleFlower: "FIORE" },
-    pt: { heart: "coração", flower: "flor", ruleHeart: "CORAÇÃO", ruleFlower: "FLOR" }
+    pt: { heart: "coração", flower: "flor", ruleHeart: "CORAÇÃO", ruleFlower: "FLOR" },
+    el: { heart: "καρδιά", flower: "λουλούδι", ruleHeart: "ΚΑΡΔΙΑ", ruleFlower: "ΛΟΥΛΟΥΔΙ" },
+    pl: { heart: "serce", flower: "kwiat", ruleHeart: "SERCE", ruleFlower: "KWIAT" },
+    tr: { heart: "kalp", flower: "çiçek", ruleHeart: "KALP", ruleFlower: "ÇİÇEK" },
+    zh: { heart: "心", flower: "花", ruleHeart: "心", ruleFlower: "花" },
+    ja: { heart: "ハート", flower: "花", ruleHeart: "ハート", ruleFlower: "花" },
+    ar: { heart: "قلب", flower: "زهرة", ruleHeart: "قلب", ruleFlower: "زهرة" },
+    fa: { heart: "قلب", flower: "گل", ruleHeart: "قلب", ruleFlower: "گل" },
+    he: { heart: "לב", flower: "פרח", ruleHeart: "לב", ruleFlower: "פרח" }
 }
 
 export function heartsWords(locale: string): HeartsWords {

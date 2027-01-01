@@ -18,6 +18,7 @@
 // compile without path aliases); no material is loaded here, the generated
 // index answers.
 
+import { ENABLED_LOCALES } from "../../locale/enabled"
 import { isKnownLocale } from "../../locale/info"
 import { indexedMaterialLanguage, materialLangTag, materialSpecOf } from "./resolve"
 import { NO_LINGUISTIC_CONTENT } from "./types"
@@ -37,6 +38,26 @@ export function sessionMaterialLanguagesOf(taskName: string): readonly string[] 
     return languages.length > 1 ? languages : []
 }
 
+// January 2027: the index lists the material of preview languages too, and no
+// reader has checked it. Offered on the create page and accepted by the create
+// route is only material of a language whose pages this build routes: the live
+// ones in every build, a preview one only with the preview variable
+// (../../locale/enabled.ts). Reading a stored session does not ask this
+// (readSessionMaterialLanguage): a class keeps the material it began with.
+export function isOfferedMaterialLanguage(language: string, enabled: readonly string[] = ENABLED_LOCALES): boolean {
+    return enabled.includes(materialLangTag(language))
+}
+
+export function offeredMaterialLanguagesOf(taskName: string, enabled: readonly string[] = ENABLED_LOCALES): readonly string[] {
+    return sessionMaterialLanguagesOf(taskName).filter((language) => isOfferedMaterialLanguage(language, enabled))
+}
+
+// a choice on the create page or in a create request: an offered language, else undefined (each device's own)
+export function readOfferedMaterialLanguage(taskName: string, value: unknown, enabled: readonly string[] = ENABLED_LOCALES): string | undefined {
+    const language = readSessionMaterialLanguage(taskName, value)
+    return language !== undefined && isOfferedMaterialLanguage(language, enabled) ? language : undefined
+}
+
 // whether the create page offers the "Material language" setting for this task
 export function hasSessionMaterialLanguage(taskName: string): boolean {
     return sessionMaterialLanguagesOf(taskName).length > 0
@@ -44,7 +65,7 @@ export function hasSessionMaterialLanguage(taskName: string): boolean {
 
 // A stored or requested material language, checked against the task: one of
 // its languages, else undefined (each device's own language). Used by the
-// create route, the clone and every page that reads a session's language, so
+// clone and every page that reads a session's language, so
 // an old session (no field), a value for another task or a language a later
 // version no longer has all fall back to the behaviour until v0.24.
 export function readSessionMaterialLanguage(taskName: string, value: unknown): string | undefined {

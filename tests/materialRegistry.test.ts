@@ -26,7 +26,8 @@ import { taskDefinitions } from "../src/lib/tasks/taskMetadata"
 // so a page in any other language still gets the German material with
 // "Task language: German"
 const GERMAN_FALLBACK = ["affective_priming", "drm_false_recognition", "evaluative_conditioning", "font_size_jol", "iat_flowers_insects", "schema_scene_memory", "truth_effect"]
-const BATCH11_LANGUAGES = ["de", "en", "fr", "es", "it", "pt"]
+// December 2026: Greek, Polish, Turkish, Chinese and Japanese join them, January 2027: Arabic, Persian and Hebrew
+const GERMAN_FALLBACK_LANGUAGES = ["de", "en", "fr", "es", "it", "pt", "el", "pl", "tr", "zh", "ja", "ar", "fa", "he"]
 
 // the class-T tests that iterate materialLanguagesOf (they must see de and en)
 const ITERATED = ["counting_bounces", "emotional_attentional_blink", "emotional_dot_probe", "ease_of_retrieval", "emotional_stroop", "emotional_word_memory", "framing", "endowment_hypothetical", "paired_associate_interference", "representativeness", "retrieval_induced_forgetting", "risky_lotteries", "wason_selection"]
@@ -56,14 +57,14 @@ test("material registry: every entry is consistent (fallback among the languages
 // v0.23 (batch 10): those seven carry de, fr, es, it and pt, German first and
 // as the fallback; their versions are kept apart (one version per language).
 // Batch 11: English joins them (de, en, fr, es, it, pt), German stays the fallback.
-test("material registry: every task has English or neutral material (batch 11: the seven German-fallback tasks too, de, en, fr, es, it, pt with German as the fallback); further languages are additive", () => {
+test("material registry: every task has English or neutral material (batch 11: the seven German-fallback tasks too, de, en, fr, es, it, pt, el, pl, tr, zh, ja, ar, fa, he with German as the fallback); further languages are additive", () => {
     const withoutEnglish = Object.entries(MATERIAL_INDEX).filter(([, entry]) => entry.languages.includes("de") && !entry.languages.includes("en")).map(([taskName]) => taskName).sort()
     assert.deepEqual(withoutEnglish, [])
     for (const taskName of GERMAN_FALLBACK) {
         const entry = MATERIAL_INDEX[taskName]
         assert.equal(entry.fallback, "de", taskName)
-        assert.deepEqual([...entry.languages], BATCH11_LANGUAGES, taskName)
-        assert.equal(entry.versions.length, BATCH11_LANGUAGES.length, taskName)
+        assert.deepEqual([...entry.languages], GERMAN_FALLBACK_LANGUAGES, taskName)
+        assert.equal(entry.versions.length, GERMAN_FALLBACK_LANGUAGES.length, taskName)
         assert.equal(new Set(entry.versions).size, entry.versions.length, taskName)
         assert.equal(entry.pooling, "by-version", taskName)
     }
@@ -97,7 +98,7 @@ test("material registry: the resolution chain (exact, base language, fallback wi
     // German fallback (v0.23: German, French, Spanish, Italian and Portuguese
     // material; batch 11: English too): a page in one of these languages gets
     // its own set (pt-BR the base language pt), every other page the German one
-    for (const [locale, language] of [["de", "de"], ["de-AT", "de"], ["en", "en"], ["en-US", "en"], ["fr", "fr"], ["es", "es"], ["it", "it"], ["pt-BR", "pt"]]) {
+    for (const [locale, language] of [["de", "de"], ["de-AT", "de"], ["en", "en"], ["en-US", "en"], ["fr", "fr"], ["es", "es"], ["it", "it"], ["pt-BR", "pt"], ["el", "el"], ["pl", "pl"], ["tr", "tr"], ["zh-CN", "zh"], ["ja", "ja"], ["ar", "ar"], ["fa", "fa"], ["he", "he"]]) {
         const resolved = resolveMaterial(DRM_MATERIAL_SPEC, locale)
         assert.equal(resolved.materialLanguage, language, locale)
         assert.equal(resolved.isFallback, false, locale)
@@ -114,6 +115,14 @@ test("material registry: the resolution chain (exact, base language, fallback wi
         assert.deepEqual(indexedMaterialLanguage(taskName, "nl"), { materialLanguage: "de", isFallback: true }, taskName)
         assert.deepEqual(indexedMaterialLanguage(taskName, "fr"), { materialLanguage: "fr", isFallback: false }, taskName)
         assert.deepEqual(indexedMaterialLanguage(taskName, "pt-BR"), { materialLanguage: "pt", isFallback: false }, taskName)
+        assert.deepEqual(indexedMaterialLanguage(taskName, "el"), { materialLanguage: "el", isFallback: false }, taskName)
+        assert.deepEqual(indexedMaterialLanguage(taskName, "pl"), { materialLanguage: "pl", isFallback: false }, taskName)
+        assert.deepEqual(indexedMaterialLanguage(taskName, "tr"), { materialLanguage: "tr", isFallback: false }, taskName)
+        assert.deepEqual(indexedMaterialLanguage(taskName, "zh-CN"), { materialLanguage: "zh", isFallback: false }, taskName)
+        assert.deepEqual(indexedMaterialLanguage(taskName, "ja"), { materialLanguage: "ja", isFallback: false }, taskName)
+        assert.deepEqual(indexedMaterialLanguage(taskName, "ar"), { materialLanguage: "ar", isFallback: false }, taskName)
+        assert.deepEqual(indexedMaterialLanguage(taskName, "fa"), { materialLanguage: "fa", isFallback: false }, taskName)
+        assert.deepEqual(indexedMaterialLanguage(taskName, "he"), { materialLanguage: "he", isFallback: false }, taskName)
     }
     // material without language: never a fallback
     for (const locale of ["en", "de", "fr", "zz"]) {
@@ -142,8 +151,8 @@ test("material registry: version sets and the language check of a spec", () => {
 
 // 29 two-language blocks as in v0.21, plus the tasks of batch 10 whose dashboard counts runs per material language
 // (evaluative_conditioning, schema_scene_memory and, since the fixer pass, truth_effect); since batch 11 those
-// three count six languages (English joined)
-const PINNED_ROW_BLOCKS = { blocks: 33, six: 3 }
+// three count six languages (English joined), since December 2026 eleven (Greek, Polish, Turkish, Chinese and Japanese joined), since January 2027 fourteen (Arabic, Persian and Hebrew joined)
+const PINNED_ROW_BLOCKS = { blocks: 33, fourteen: 3 }
 
 test("material registry: language rows in the order of the material languages (de, en: the v0.21 rows)", () => {
     assert.deepEqual(materialLanguageRows("allais_choices", { en: "E", de: "D" }), ["D", "E"])
@@ -151,10 +160,10 @@ test("material registry: language rows in the order of the material languages (d
     assert.deepEqual(materialLanguageRows("no_such_task", { de: "D", en: "E" }), ["D", "E"])
     // every presenter that counts runs per language keeps the rows of its material languages next to
     // each other, in the registry's order, German first (two rows until v0.23; five in the tasks that
-    // got French, Spanish, Italian and Portuguese material in batch 10; six since English joined in batch 11)
-    const RUN_ROW: Record<string, string> = { de: "runsDe", en: "runsEn", fr: "runsFr", es: "runsEs", it: "runsIt", pt: "runsPt" }
+    // got French, Spanish, Italian and Portuguese material in batch 10; six since English joined in batch 11, eleven since December 2026, fourteen since January 2027)
+    const RUN_ROW: Record<string, string> = { de: "runsDe", en: "runsEn", fr: "runsFr", es: "runsEs", it: "runsIt", pt: "runsPt", el: "runsEl", pl: "runsPl", tr: "runsTr", zh: "runsZh", ja: "runsJa", ar: "runsAr", fa: "runsFa", he: "runsHe" }
     let blocks = 0
-    let six = 0
+    let fourteen = 0
     for (const taskName of Object.keys(taskDefinitions)) {
         const rows = getPresenterDefinition(taskName)?.methods?.rows ?? []
         const ids = rows.map((row) => row.id)
@@ -164,7 +173,7 @@ test("material registry: language rows in the order of the material languages (d
             assert.ok(expected.length >= 2 && expected.every(Boolean), `${taskName}: ${expected.join(",")}`)
             assert.deepEqual(ids.slice(runs, runs + expected.length), expected, `${taskName}: ${ids.join(",")}`)
             blocks += 1
-            if (expected.length === 6) six += 1
+            if (expected.length === 14) fourteen += 1
         }
         const german = ids.indexOf("german")
         if (german >= 0) {
@@ -172,16 +181,17 @@ test("material registry: language rows in the order of the material languages (d
             blocks += 1
         }
     }
-    assert.deepEqual({ blocks, six }, PINNED_ROW_BLOCKS)
+    assert.deepEqual({ blocks, fourteen }, PINNED_ROW_BLOCKS)
 })
 
 // v0.23: the HTML lang tag of a material language (the dashboard rows, the runners and the result pages)
 test("material registry: the lang tag of a material language (pt is the Brazilian material, every other language its own tag)", () => {
     assert.equal(materialLangTag("pt"), "pt-BR")
-    for (const language of ["de", "en", "fr", "es", "it", "zxx"]) assert.equal(materialLangTag(language), language)
-    // every material language of every task gets a tag; only pt changes
+    assert.equal(materialLangTag("zh"), "zh-CN")
+    for (const language of ["de", "en", "fr", "es", "it", "el", "pl", "tr", "ja", "ar", "fa", "he", "zxx"]) assert.equal(materialLangTag(language), language)
+    // every material language of every task gets a tag; only pt and zh change
     for (const entry of Object.values(MATERIAL_INDEX)) {
-        for (const language of entry.languages) assert.equal(materialLangTag(language), language === "pt" ? "pt-BR" : language, language)
+        for (const language of entry.languages) assert.equal(materialLangTag(language), language === "pt" ? "pt-BR" : language === "zh" ? "zh-CN" : language, language)
     }
     // the runners and result pages of the batch 10 word tasks tag their material through it (never the bare language)
     for (const file of ["drm_false_recognition", "font_size_jol", "affective_priming", "iat_flowers_insects", "evaluative_conditioning", "schema_scene_memory"]) {
@@ -199,14 +209,31 @@ test("material registry: the lang tag of the material a locale gets (LANG-8: the
     const tasks = ["anchoring", "framing", "serial_position", "semantic_priming", "wason_selection", "risky_lotteries"]
     for (const taskName of tasks) {
         assert.equal(materialLangTagFor(taskName, "de"), "de", taskName)
-        for (const locale of ["en", "fr", "es", "it", "pt-BR", "fr-XA", undefined]) assert.equal(materialLangTagFor(taskName, locale), "en", `${taskName} ${locale}`)
+        for (const locale of ["en", "fr", "es", "it", "pt-BR", "el", "pl", "tr", "zh-CN", "ja", "ar", "fa", "he", "fr-XA", undefined]) assert.equal(materialLangTagFor(taskName, locale), "en", `${taskName} ${locale}`)
         const source = fs.readFileSync(path.resolve(process.cwd(), `src/lib/tasks/${taskName}.tsx`), "utf8")
         assert.ok(source.includes("materialLangTagFor("), taskName)
     }
     // a task with material in the page's language gets that language (Portuguese: the Brazilian tag)
     assert.equal(materialLangTagFor("drm_false_recognition", "fr"), "fr")
     assert.equal(materialLangTagFor("drm_false_recognition", "pt-BR"), "pt-BR")
+    assert.equal(materialLangTagFor("drm_false_recognition", "el"), "el")
+    assert.equal(materialLangTagFor("drm_false_recognition", "pl"), "pl")
+    assert.equal(materialLangTagFor("drm_false_recognition", "tr"), "tr")
+    assert.equal(materialLangTagFor("drm_false_recognition", "zh-CN"), "zh-CN")
+    assert.equal(materialLangTagFor("drm_false_recognition", "ja"), "ja")
+    assert.equal(materialLangTagFor("drm_false_recognition", "ar"), "ar")
+    assert.equal(materialLangTagFor("drm_false_recognition", "fa"), "fa")
+    assert.equal(materialLangTagFor("drm_false_recognition", "he"), "he")
     // neutral material and an unknown task carry no tag
     assert.equal(materialLangTagFor("flanker", "fr"), undefined)
+    // December 2026: the words of these two tasks follow the session's material language and are tagged with it
+    for (const [taskName, file] of [["stroop_short", "stroop"], ["left_right", "left_right"]]) {
+        const source = fs.readFileSync(path.resolve(process.cwd(), `src/lib/tasks/${file}.tsx`), "utf8")
+        assert.ok(source.includes(`lang={materialLangTagFor("${taskName}", materialLocale)}`), file)
+        assert.equal(materialLangTagFor(taskName, "zh-CN"), "zh-CN", taskName)
+    }
+    // January 2027: hearts_and_flowers follows the page; the tag takes the letter-spacing off a joined word (globals.css)
+    assert.ok(fs.readFileSync(path.resolve(process.cwd(), "src/lib/tasks/hearts_and_flowers.tsx"), "utf8").includes('<div lang={materialLangTagFor("hearts_and_flowers", locale)} className={`absolute'))
+    for (const locale of ["ar", "fa", "he"]) assert.equal(materialLangTagFor("hearts_and_flowers", locale), locale)
     assert.equal(materialLangTagFor("no_such_task", "fr"), undefined)
 })

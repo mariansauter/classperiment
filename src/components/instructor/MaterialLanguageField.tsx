@@ -15,15 +15,16 @@ import { Select } from "@/components/ui/select"
 import { localeInfo } from "@/lib/locale/info"
 import { languageName } from "@/lib/tasks/material/notices"
 import { materialLangTag } from "@/lib/tasks/material/resolve"
-import { DEVICE_MATERIAL_LANGUAGE, sessionMaterialLanguagesOf } from "@/lib/tasks/material/sessionLanguage"
+import { DEVICE_MATERIAL_LANGUAGE, offeredMaterialLanguagesOf } from "@/lib/tasks/material/sessionLanguage"
 import { cn } from "@/lib/utils"
 
 // A language's name for the list, in the page's language: the Portuguese
-// material is the Brazilian one (materialLangTag), and a name Intl writes in
+// material is the Brazilian one (materialLangTag), the Chinese one is written in
+// simplified characters (named by script, not by country), and a name Intl writes in
 // lower case (French, Spanish, Italian, Portuguese) starts with a capital,
 // as a list entry does
 function optionName(language: string, displayLocale: string): string {
-    const name = languageName(materialLangTag(language), displayLocale)
+    const name = languageName(language === "zh" ? "zh-Hans" : materialLangTag(language), displayLocale)
     return name.charAt(0).toLocaleUpperCase(displayLocale) + name.slice(1)
 }
 
@@ -31,7 +32,7 @@ function optionName(language: string, displayLocale: string): string {
 export function MaterialLanguageField({ taskName, value, changed = false, changedLabel, onChange }: { taskName: string; value: string; changed?: boolean; changedLabel?: string; onChange: (next: string) => void }) {
     const t = useTranslations("pages.instructor.selected.materialLanguage")
     const locale = useLocale()
-    const languages = sessionMaterialLanguagesOf(taskName)
+    const languages = offeredMaterialLanguagesOf(taskName)
     if (languages.length === 0) return null
     const displayLocale = localeInfo(locale).bcp47
     return (
@@ -46,7 +47,7 @@ export function MaterialLanguageField({ taskName, value, changed = false, change
                     id="material-language"
                     value={value}
                     onChange={(event) => onChange(event.target.value)}
-                    className={cn("h-11 truncate rounded-[10px] pl-3 text-[14.5px] shadow-none lg:h-10", changed && "border-primary bg-primary/10")}
+                    className={cn("h-11 truncate rounded-[10px] ps-3 text-[14.5px] shadow-none lg:h-10", changed && "border-primary bg-primary/10")}
                 >
                     {languages.map((language) => (
                         <option key={language} value={language}>{optionName(language, displayLocale)}</option>

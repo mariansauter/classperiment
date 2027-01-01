@@ -17,6 +17,7 @@ import { useLocale, useTranslations } from "next-intl"
 
 import { formatMetricNumber, scaledFillFontSizes, translateMaybe, useFillBox, type FillBox } from "@/components/presenter/ConditionsPlot"
 import { GroupDotPlot } from "@/components/presenter/GroupDotPlot"
+import { axisEndText } from "@/lib/locale/bidi"
 import { buildHeroDotsStripAxis, hasPresenterInterval, type GroupOutcomeData, type PresenterHeroDots, type PresenterMetric, type PresenterValueSpec } from "@/lib/tasks/instructorPresenter"
 
 const COLUMN_ID = "heroDots"
@@ -199,12 +200,12 @@ export function HeroDotsStrip({ dots, value, metric, fill = false, fillScale = 1
                 {/* what the two ends of the axis mean */}
                 {negative && (
                     <text x={margin.left} y={bandTop - (g.labelFont * 0.45)} textAnchor="start" className="fill-muted-foreground font-medium" style={{ fontSize: g.tickFont }} data-hero-dots-end="negative">
-                        {`← ${negative}`}
+                        {axisEndText(negative, "left", locale)}
                     </text>
                 )}
                 {positive && (
                     <text x={width - margin.right} y={bandTop - (g.labelFont * 0.45)} textAnchor="end" className="fill-muted-foreground font-medium" style={{ fontSize: g.tickFont }} data-hero-dots-end="positive">
-                        {`${positive} →`}
+                        {axisEndText(positive, "right", locale)}
                     </text>
                 )}
 

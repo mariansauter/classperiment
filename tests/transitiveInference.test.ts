@@ -50,7 +50,7 @@ import {
     type TiTestItem,
     type TiTrialRecord
 } from "../src/lib/tasks/transitiveInferenceLogic"
-import { TI_ENDPOINT_PAIRS, TI_INNER_PAIRS, TI_NAMES, TI_NEIGHBOUR_PAIRS, tiPairById } from "../src/lib/tasks/transitiveInferenceMaterials"
+import { TI_ENDPOINT_PAIRS, TI_INNER_PAIRS, TI_NAMES, TI_NEIGHBOUR_PAIRS, TI_PRACTICE_JA, tiPairById, tiPracticeFor } from "../src/lib/tasks/transitiveInferenceMaterials"
 
 // --- helpers ----------------------------------------------------------------------------
 
@@ -155,6 +155,13 @@ test("the rank draw: a permutation of the six names, every name equally often at
     assert.deepEqual(namesOfPair(ORDER, "BD"), { higher: "Naro", lower: "Tumo" })
     assert.deepEqual(namesOfPair(ORDER, "AF"), { higher: "Pali", lower: "Veku" })
     assert.deepEqual(namesOfPair(ORDER, "ZM"), { higher: "Zavi", lower: "Meko" })
+    // Japanese pages: Mupe for the lower practice name, every other language keeps Meko
+    assert.deepEqual(namesOfPair(ORDER, "ZM", tiPracticeFor("ja")), { higher: "Zavi", lower: "Mupe" })
+    for (const locale of ["en", "de", "fr", "es", "it", "pt-BR", "pl", "zh-CN"]) {
+        assert.deepEqual(namesOfPair(ORDER, "ZM", tiPracticeFor(locale)), { higher: "Zavi", lower: "Meko" })
+    }
+    assert.deepEqual(namesOfPair(ORDER, "BD", tiPracticeFor("ja")), { higher: "Naro", lower: "Tumo" })
+    assert.equal((TI_NAMES as readonly string[]).includes(TI_PRACTICE_JA.lower), false)
 })
 
 test("the pairs: five trained neighbours, three inner pairs without an endpoint, seven endpoint pairs", () => {

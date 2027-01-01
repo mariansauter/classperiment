@@ -234,7 +234,7 @@ export function RequestsWishlist({
                     {t("searchLabel")}
                 </label>
                 <div className="relative min-w-0 max-w-[480px] flex-[1_1_100%] sm:flex-[1_1_300px]">
-                    <Search aria-hidden="true" className="pointer-events-none absolute left-[15px] top-4 h-5 w-5 text-muted-foreground" />
+                    <Search aria-hidden="true" className="pointer-events-none absolute start-[15px] top-4 h-5 w-5 text-muted-foreground" />
                     <input
                         ref={searchRef}
                         id="wishlist-search"
@@ -243,10 +243,10 @@ export function RequestsWishlist({
                         onChange={(event) => changeQuery(event.target.value)}
                         placeholder={t("searchPlaceholder")}
                         autoComplete="off"
-                        className="h-[52px] w-full rounded-[14px] border border-input bg-card pl-[46px] pr-3.5 text-base text-foreground ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                        className="h-[52px] w-full rounded-[14px] border border-input bg-card ps-[46px] pe-3.5 text-base text-foreground ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     />
                 </div>
-                <p aria-live="polite" className="text-[14.5px] font-medium text-foreground/70 sm:ml-auto">
+                <p aria-live="polite" className="text-[14.5px] font-medium text-foreground/70 sm:ms-auto">
                     {searching ? t("countFiltered", { shown: shownTotal, total: counts.total }) : t("count", { total: counts.total })}
                 </p>
             </div>
@@ -420,7 +420,7 @@ function OpenCard({ wish }: { wish: WishlistWish }) {
             </p>
             {showsRequestCount(wish) && (
                 <div className="mt-auto flex min-h-11 items-center">
-                    <span className="ml-auto text-[13.5px] text-muted-foreground [font-variant-numeric:tabular-nums]">{t("requestCount", { count: wish.requests })}</span>
+                    <span className="ms-auto text-[13.5px] text-muted-foreground [font-variant-numeric:tabular-nums]">{t("requestCount", { count: wish.requests })}</span>
                 </div>
             )}
         </li>
@@ -453,7 +453,7 @@ function AreaBlock({
                     {area.label.text}
                 </h3>
                 <span className={cn(COUNT_PILL, "shrink-0")}>{wishes.length}</span>
-                <ChevronDown aria-hidden="true" className="ml-auto mt-0.5 h-5 w-5 shrink-0 text-foreground/70 motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-out group-open/area:rotate-180" />
+                <ChevronDown aria-hidden="true" className="ms-auto mt-0.5 h-5 w-5 shrink-0 text-foreground/70 motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-out group-open/area:rotate-180" />
             </summary>
             <div className={cn("flex flex-col gap-2.5 pb-3.5", HEAD_PADDING)}>
                 {area.note && (
@@ -513,7 +513,7 @@ function WishRow({ wish, noteOpen, onNoteToggle }: { wish: WishlistWish; noteOpe
                     </button>
                 )}
                 {wish.builtIn && (
-                    <span className={cn("ml-auto inline-flex items-center gap-[5px] font-mono text-[12.5px]", SUCCESS_INK)}>
+                    <span className={cn("ms-auto inline-flex items-center gap-[5px] font-mono text-[12.5px]", SUCCESS_INK)}>
                         <Check aria-hidden="true" className="h-3.5 w-3.5 shrink-0" strokeWidth={2.6} />
                         <span className="sr-only">{t("builtIn", { version: wish.builtIn })}</span>
                         <span aria-hidden="true">{wish.builtIn}</span>

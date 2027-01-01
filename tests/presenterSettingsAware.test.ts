@@ -364,7 +364,7 @@ test("the setup pane's preview gets the form's effective settings (withEffective
     // box wants; where the two columns do not fit side by side they stack, and below lg the card comes first
     assert.match(source, /const previewBox = activeTaskDef \? setupPreviewBox\(activeTaskDef\.taskName\) : null/)
     assert.match(source, /className="order-first flex min-w-0 flex-\[1_1_100%\] flex-col gap-3\.5 lg:order-none lg:flex-\[0_1_var\(--side-basis\)\]"/)
-    assert.match(source, /<Timer className="mr-\[7px\] inline-block h-4 w-4 shrink-0 align-\[-2\.5px\] text-primary"/)
+    assert.match(source, /<Timer className="me-\[7px\] inline-block h-4 w-4 shrink-0 align-\[-2\.5px\] text-primary"/)
     for (const messages of [en, de]) {
         assert.ok(lookup(messages, "pages.instructor.selected.preview.title"))
         assert.ok(lookup(messages, "pages.instructor.selected.preview.hint"))

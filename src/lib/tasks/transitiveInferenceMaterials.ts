@@ -21,6 +21,14 @@ export type TiName = (typeof TI_NAMES)[number]
 // the practice pair: Zavi ranks higher than Meko (never a name of the ranking)
 export const TI_PRACTICE = { higher: "Zavi", lower: "Meko" } as const
 
+// Japanese pages show Mupe for the lower name: Meko is close to a coarse word
+// there. The pair id ZM, the records and the six names of the ranking stay.
+export const TI_PRACTICE_JA = { higher: "Zavi", lower: "Mupe" } as const
+
+export function tiPracticeFor(locale: string): { higher: string; lower: string } {
+    return locale === "ja" ? TI_PRACTICE_JA : TI_PRACTICE
+}
+
 // the six ranks, A the highest
 export const TI_RANKS = ["A", "B", "C", "D", "E", "F"] as const
 export type TiRank = (typeof TI_RANKS)[number]

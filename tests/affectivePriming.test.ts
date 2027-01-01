@@ -636,21 +636,29 @@ test("a whole run as the runner records it: practice, 96 trials, the end record"
 
 // --- the further material languages (Batch 10) ---------------------------------------------------------
 
-// the delivered sets beside the German one (English: batch 11; fr, es, it, pt: batch 10): the material
+// the delivered sets beside the German one (English: batch 11; fr, es, it, pt: batch 10; el, pl, tr, zh, ja: December 2026; ar, fa, he: January 2027): the material
 // language (pt: the Brazilian set, the material of a pt-BR page) and the version id as delivered
 const AFP_FURTHER: ReadonlyArray<{ locale: string; language: AfpLanguage; version: string }> = [
     { locale: "en", language: "en", version: "en-1" },
     { locale: "fr", language: "fr", version: "fr-1" },
     { locale: "es", language: "es", version: "es-1" },
     { locale: "it", language: "it", version: "it-1" },
-    { locale: "pt-BR", language: "pt", version: "pt-BR-1" }
+    { locale: "pt-BR", language: "pt", version: "pt-BR-1" },
+    { locale: "el", language: "el", version: "el-1" },
+    { locale: "pl", language: "pl", version: "pl-1" },
+    { locale: "tr", language: "tr", version: "tr-1" },
+    { locale: "zh-CN", language: "zh", version: "zh-1" },
+    { locale: "ja", language: "ja", version: "ja-1" },
+    { locale: "ar", language: "ar", version: "ar-1" },
+    { locale: "fa", language: "fa", version: "fa-1" },
+    { locale: "he", language: "he", version: "he-1" }
 ]
 
 const afpMainWords = (material: typeof AFP_MATERIAL) => [...material.primes.positive, ...material.primes.negative, ...material.targets.positive, ...material.targets.negative]
 const afpPracticeWords = (material: typeof AFP_MATERIAL) => [...material.practice.primes.positive, ...material.practice.primes.negative, ...material.practice.targets.positive, ...material.practice.targets.negative]
 
-test("material languages: a page in en, fr, es, it or pt-BR gets its own set and version, de and every other locale the German one", () => {
-    assert.deepEqual(AFP_MATERIAL_SPEC.variants.map((variant) => [variant.language, variant.version]), [["de", "de-1"], ["en", "en-1"], ["fr", "fr-1"], ["es", "es-1"], ["it", "it-1"], ["pt", "pt-BR-1"]])
+test("material languages: a page in en, fr, es, it, pt-BR, el, pl, tr, zh-CN, ja, ar, fa or he gets its own set and version, de and every other locale the German one", () => {
+    assert.deepEqual(AFP_MATERIAL_SPEC.variants.map((variant) => [variant.language, variant.version]), [["de", "de-1"], ["en", "en-1"], ["fr", "fr-1"], ["es", "es-1"], ["it", "it-1"], ["pt", "pt-BR-1"], ["el", "el-1"], ["pl", "pl-1"], ["tr", "tr-1"], ["zh", "zh-1"], ["ja", "ja-1"], ["ar", "ar-1"], ["fa", "fa-1"], ["he", "he-1"]])
     assert.equal(AFP_MATERIAL_SPEC.fallback, "de")
     for (const variant of AFP_MATERIAL_SPEC.variants) {
         assert.equal(variant.material.version, variant.version)
@@ -707,9 +715,10 @@ test("material languages: every set has the German set's shape (8 + 8 primes, 8 
             assert.equal(word, word.toLocaleLowerCase(language), `${language}: ${word}`)
         }
     }
-    // the Italian authors' rule: no word sits inside another word of the set
-    const italian = allMaterialWords(AFP_MATERIALS.it)
-    for (const word of italian) assert.deepEqual(italian.filter((other) => other !== word && other.includes(word)), [], word)
+    // the Italian authors' rule, kept by the Greek, Polish, Turkish, Arabic, Persian and Hebrew sets: no word sits inside another word of the set
+    for (const own of [allMaterialWords(AFP_MATERIALS.it), allMaterialWords(AFP_MATERIALS.el), allMaterialWords(AFP_MATERIALS.pl), allMaterialWords(AFP_MATERIALS.tr), allMaterialWords(AFP_MATERIALS.ar), allMaterialWords(AFP_MATERIALS.fa), allMaterialWords(AFP_MATERIALS.he)]) {
+        for (const word of own) assert.deepEqual(own.filter((other) => other !== word && other.includes(word)), [], word)
+    }
 })
 
 test("material languages: pairing, practice and order work the same with every set (each target 3 times matching and 3 times mismatching, constraints over 300 seeds)", () => {
@@ -781,4 +790,6 @@ test("material languages: the runner takes its words from the page's set, never 
     assert.match(source, /useState\(\(\) => afpMaterialFor\(materialLocale\)\)/)
     assert.match(source, /buildRunPlan\(seed, material\)/)
     assert.match(source, /materialVersion: material\.version/)
+    // December 2026: the word itself is tagged too, or a device draws Japanese characters in their Chinese shapes
+    assert.match(source, /lang=\{materialLangTag\(material\.language\)\} className=\{WORD_CLASS\} data-afp-word=""/)
 })

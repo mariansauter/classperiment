@@ -33,6 +33,7 @@
 
 import type { TaskRunContext } from "./runContext"
 import { TI_STRUCTURE, TI_THRESHOLDS } from "./taskMetadata"
+import { TI_PRACTICE } from "./transitiveInferenceMaterials"
 import { medianOrNull } from "./taskMath"
 import { arrangeSequence, drawSeed, seededRandom, type SequenceConstraints } from "./taskSequence"
 import {
@@ -88,9 +89,14 @@ export function nameOfRank(order: readonly string[], rank: TiRank): string {
     return order[TI_RANKS.indexOf(rank)] ?? ""
 }
 
-// the two names of a pair (the higher first), or the practice pair
-export function namesOfPair(order: readonly string[], pairId: string): { higher: string; lower: string } {
-    if (pairId === TI_PRACTICE_PAIR_ID) return { higher: "Zavi", lower: "Meko" }
+// the two names of a pair (the higher first), or the practice pair (Japanese
+// pages hand in their own, tiPracticeFor)
+export function namesOfPair(
+    order: readonly string[],
+    pairId: string,
+    practice: { higher: string; lower: string } = TI_PRACTICE
+): { higher: string; lower: string } {
+    if (pairId === TI_PRACTICE_PAIR_ID) return { higher: practice.higher, lower: practice.lower }
     const pair = tiPairById(pairId)
     if (!pair) return { higher: "", lower: "" }
     return { higher: nameOfRank(order, pair.higher), lower: nameOfRank(order, pair.lower) }

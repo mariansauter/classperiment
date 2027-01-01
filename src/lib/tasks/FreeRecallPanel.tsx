@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 import { checkEntry, FREE_RECALL_LIMITS, type FreeRecallEntryProblem, type FreeRecallLimits } from "./freeRecallLogic"
+import { dirAttribute } from "../locale/bidi"
 
 // a typed entry as it is kept during the recall: normalised, with the time
 // since the recall began
@@ -32,6 +33,13 @@ export interface FreeRecallOutcome {
 }
 
 export type FreeRecallStatus = "idle" | "running" | "ended"
+
+// December 2026: the words are typed with an input method, which holds the text
+// until the student confirms it. "words" (Japanese): the held text is a word in
+// kana and counts as it stands. "spelling" (Chinese): it is pinyin and no word
+// yet, so Add waits for the confirmation and the end of the time drops it.
+// Undefined (every other language): the panel does what it always did.
+export type FreeRecallInputMethod = "words" | "spelling"
 
 export interface FreeRecallControls {
     status: FreeRecallStatus
@@ -51,6 +59,9 @@ export interface FreeRecallControls {
     // the field's text as an entry (Enter or Add)
     submit: () => void
     remove: (normalized: string) => void
+    inputMethod?: FreeRecallInputMethod
+    // the input method holds text that is not confirmed yet
+    setComposing?: (composing: boolean) => void
 }
 
 // The state of one recall at a time. At the end of the time the field's text
@@ -64,7 +75,11 @@ export interface FreeRecallControls {
 // field takes the focus once when the recall begins, never again while the
 // student tabs to Add or to a chip's Remove (as Remembering Words did before
 // the panel was shared).
-export function useFreeRecall({ limits = FREE_RECALL_LIMITS, onTimeUp }: { limits?: FreeRecallLimits; onTimeUp: (outcome: FreeRecallOutcome) => void }): FreeRecallControls {
+//
+// January 2027: clean is a step before the rule for one entry (withoutMarks for the
+// Arabic, Persian and Hebrew pools; a module-level function, as the limits are).
+// Undefined (every other caller): the text as typed.
+export function useFreeRecall({ limits = FREE_RECALL_LIMITS, inputMethod, clean, onTimeUp }: { limits?: FreeRecallLimits; inputMethod?: FreeRecallInputMethod; clean?: (text: string) => string; onTimeUp: (outcome: FreeRecallOutcome) => void }): FreeRecallControls {
     const [status, setStatus] = useState<FreeRecallStatus>("idle")
     const [chips, setChips] = useState<{ text: string; normalized: string }[]>([])
     const [input, setInputState] = useState("")
@@ -92,6 +107,21 @@ export function useFreeRecall({ limits = FREE_RECALL_LIMITS, onTimeUp }: { limit
     useEffect(() => {
         limitsRef.current = limits
     }, [limits])
+    const cleanRef = useRef(clean)
+    useEffect(() => {
+        cleanRef.current = clean
+    }, [clean])
+    // pinyin that the input method still holds (only ever true for "spelling")
+    const unconfirmedRef = useRef(false)
+    // kana that the input method still holds (only ever true for "words")
+    const heldRef = useRef(false)
+    // the held text that Add has taken over, until the next composition begins
+    const takenRef = useRef<string | null>(null)
+    const setComposing = useCallback((composing: boolean) => {
+        unconfirmedRef.current = composing && inputMethod === "spelling"
+        heldRef.current = composing && inputMethod === "words"
+        if (composing) takenRef.current = null
+    }, [inputMethod])
 
     const clearField = () => {
         setInputState("")
@@ -100,6 +130,7 @@ export function useFreeRecall({ limits = FREE_RECALL_LIMITS, onTimeUp }: { limit
 
     const reset = useCallback(() => {
         typedRef.current = []
+        takenRef.current = null
         setChips([])
         clearField()
         setProblem(null)
@@ -117,6 +148,12 @@ export function useFreeRecall({ limits = FREE_RECALL_LIMITS, onTimeUp }: { limit
     }, [])
 
     const setInput = useCallback((value: string) => {
+        // a browser that hands over the held text only after Add took it: the
+        // word is in the list already, the field stays empty
+        if (takenRef.current !== null && value === takenRef.current) {
+            clearField()
+            return
+        }
         setInputState(value)
         inputValueRef.current = value
         setProblem(null)
@@ -124,7 +161,7 @@ export function useFreeRecall({ limits = FREE_RECALL_LIMITS, onTimeUp }: { limit
 
     // one entry: trimmed, one word, not yet entered
     const addEntry = useCallback((text: string) => {
-        const verdict = checkEntry(text, typedRef.current.map((entry) => entry.normalized), limitsRef.current)
+        const verdict = checkEntry(cleanRef.current ? cleanRef.current(text) : text, typedRef.current.map((entry) => entry.normalized), limitsRef.current)
         if (!verdict.ok) {
             if (verdict.problem !== "empty") setProblem(verdict.problem)
             return
@@ -137,10 +174,20 @@ export function useFreeRecall({ limits = FREE_RECALL_LIMITS, onTimeUp }: { limit
     }, [])
 
     const submit = useCallback(() => {
-        addEntry(inputValueRef.current)
+        if (unconfirmedRef.current) return
+        const text = inputValueRef.current
+        const held = heldRef.current
+        // Add in the middle of a composition: a field emptied now could keep the
+        // held text and glue it to the next word. Losing the focus ends the
+        // composition; the field gets the focus back below, in the same press.
+        if (held) document.getElementById(inputId)?.blur()
+        heldRef.current = false
+        addEntry(text)
+        // emptied: the entry was taken over
+        if (held && inputValueRef.current === "") takenRef.current = text
         // the field keeps the focus (and a phone its keyboard)
         focusInput()
-    }, [addEntry, focusInput])
+    }, [addEntry, focusInput, inputId])
 
     const remove = useCallback((normalized: string) => {
         typedRef.current = typedRef.current.filter((entry) => entry.normalized !== normalized)
@@ -154,9 +201,11 @@ export function useFreeRecall({ limits = FREE_RECALL_LIMITS, onTimeUp }: { limit
         if (endedRoundRef.current === roundRef.current) return
         endedRoundRef.current = roundRef.current
         let invalidRemainder = 0
-        const pending = inputValueRef.current.trim()
+        const pending = unconfirmedRef.current ? "" : inputValueRef.current.trim()
+        unconfirmedRef.current = false
+        heldRef.current = false
         if (pending !== "") {
-            const verdict = checkEntry(pending, typedRef.current.map((entry) => entry.normalized), limitsRef.current)
+            const verdict = checkEntry(cleanRef.current ? cleanRef.current(pending) : pending, typedRef.current.map((entry) => entry.normalized), limitsRef.current)
             if (verdict.ok) {
                 typedRef.current = [...typedRef.current, { normalized: verdict.normalized, atMs: durationRef.current }]
                 setChips((current) => [...current, { text: pending, normalized: verdict.normalized }])
@@ -195,7 +244,7 @@ export function useFreeRecall({ limits = FREE_RECALL_LIMITS, onTimeUp }: { limit
         return () => clearInterval(tick)
     }, [finish, status])
 
-    return { status, chips, input, problem, lastAdded, remainingMs, limits, inputId, reset, begin, setInput, submit, remove }
+    return { status, chips, input, problem, lastAdded, remainingMs, limits, inputId, reset, begin, setInput, submit, remove, inputMethod, setComposing }
 }
 
 export interface FreeRecallPanelProps {
@@ -219,6 +268,9 @@ export interface FreeRecallPanelProps {
     tooLongText: string
     duplicateText: string
     limitText: string
+    // the HTML lang of the typed words where it decides their shapes (Chinese, Japanese)
+    // or their direction (Arabic, Persian, Hebrew)
+    wordLang?: string
     className?: string
 }
 
@@ -239,6 +291,7 @@ export function FreeRecallPanel({
     tooLongText,
     duplicateText,
     limitText,
+    wordLang,
     className
 }: FreeRecallPanelProps) {
     const idPrefix = useId()
@@ -274,7 +327,15 @@ export function FreeRecallPanel({
                 <Input
                     id={recall.inputId}
                     value={recall.input}
+                    lang={wordLang}
+                    dir={dirAttribute(wordLang) ?? undefined}
                     onChange={(event) => recall.setInput(event.target.value)}
+                    // the Enter that confirms the input method's text adds nothing (Safari: keyCode 229)
+                    onKeyDown={recall.inputMethod && ((event) => {
+                        if (event.key === "Enter" && (event.nativeEvent.isComposing || event.keyCode === 229)) event.preventDefault()
+                    })}
+                    onCompositionStart={recall.inputMethod && (() => recall.setComposing?.(true))}
+                    onCompositionEnd={recall.inputMethod && (() => recall.setComposing?.(false))}
                     disabled={!running || limitReached}
                     placeholder={placeholder}
                     aria-label={showInputLabel ? undefined : inputLabel}
@@ -298,7 +359,7 @@ export function FreeRecallPanel({
                         : recall.problem
                             ? <span>{problemText[recall.problem]}</span>
                             : recall.lastAdded
-                                ? <><span>{addedText}</span><span>{recall.lastAdded}</span></>
+                                ? <><span>{addedText}</span><span lang={wordLang}>{recall.lastAdded}</span></>
                                 : null}
             </p>
             {/* a long list scrolls in its own area: the field and "Add" stay in view (v0.15.1).
@@ -307,7 +368,7 @@ export function FreeRecallPanel({
             <ul className="-mx-1 -my-2 flex max-h-[40vh] flex-wrap content-start gap-2 overflow-y-auto overscroll-contain px-1 py-2" aria-label={listLabel}>
                 {recall.chips.map((chip, index) => (
                     <li key={chip.normalized} className="flex max-w-full items-center gap-1 rounded-full border border-border bg-muted px-3 py-1 text-sm font-medium">
-                        <span id={`${idPrefix}-${index}`} className="min-w-0 break-all">{chip.text}</span>
+                        <span id={`${idPrefix}-${index}`} lang={wordLang} className="min-w-0 break-all">{chip.text}</span>
                         {running && (
                             // the icon stays small; an invisible 44 x 44 px area centred
                             // on it takes the tap (a mistyped word on a phone)

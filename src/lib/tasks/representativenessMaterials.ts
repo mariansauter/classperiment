@@ -1,4 +1,5 @@
 import { materialLanguage } from "../locale"
+import { toHalfWidth } from "../locale/halfWidth"
 import { defineMaterialSpec, variantOf } from "./material/resolve"
 import GERMAN_COPY from "./runtimeCopy/de/representativeness"
 import { germanCopy } from "./runtimeCopy/german"
@@ -199,7 +200,7 @@ export function casesInOrder(order: RepresentativenessItemOrder): Representative
 // a typed probability: a whole number from 0 to 100; spaces around it are
 // ignored, a decimal separator or a sign is refused
 export function parsePercent(raw: string): number | null {
-    const compact = raw.trim()
+    const compact = toHalfWidth(raw).trim()
     if (!/^\d{1,3}$/.test(compact)) return null
     const value = Number(compact)
     return value >= 0 && value <= 100 ? value : null

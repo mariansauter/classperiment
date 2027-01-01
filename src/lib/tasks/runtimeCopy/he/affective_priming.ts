@@ -1,0 +1,81 @@
+import { section, type TaskRuntimeCopyEntry } from "../types"
+
+// No entry may match a word of the material (affectivePrimingMaterials.ts):
+// the stimulus words pass through this table too (tests/affectivePriming.test.ts).
+export default {
+    instructions: section({
+        "Classifying words": "סיווג מילים",
+        "You will see two words in quick succession. Classify the second word as positive or negative as quickly and accurately as possible. Ignore the first word.": "בכל צעד יופיעו שתי מילים ברצף מהיר. החליטו מהר ובדיוק ככל האפשר אם המילה השנייה חיובית או שלילית. התעלמו מהמילה הראשונה.",
+        "Use the keys F and J or, on a touch screen, the two side buttons. Your response keys stay the same throughout.": "השתמשו במקשים F ו־J, או במסך מגע בשני הכפתורים שבצדי המסך. מקשי התגובה לא משתנים לאורך המטלה.",
+        "You will practise before three short sections. In a classroom session, the explanation and results appear after the instructor releases them.": "קודם תרגול, ואחריו שלושה שלבים קצרים. במפגש בכיתה, ההסבר והתוצאות יופיעו אחרי אישור המרצה.",
+        // the example sentence around the two practice words (spans with lang="de")
+        "Example: ": "לדוגמה: ",
+        " = positive, ": " = חיובי, ",
+        " = negative.": " = שלילי.",
+        "Total trials: 12 practice trials, then 96 in 3 sections": "סך כל הצעדים: 12 צעדי תרגול, ואחריהם 96 צעדים ב־3 שלבים"
+    }),
+    runner: section({
+        "F / left means positive; J / right means negative.": "המקש F או הכפתור השמאלי: חיובי. המקש J או הכפתור הימני: שלילי.",
+        "F / left means negative; J / right means positive.": "המקש F או הכפתור השמאלי: שלילי. המקש J או הכפתור הימני: חיובי.",
+        "First 12 practice trials with feedback, then three sections of 32 trials.": "בתחילה 12 צעדי תרגול עם משוב, ואחריהם שלושה שלבים של 32 צעדים.",
+        "Start practice": "התחלת התרגול",
+        "Positive": "חיובי",
+        "Negative": "שלילי",
+        "Left": "שמאל",
+        "Right": "ימין",
+        "Section ": "שלב ",
+        " of 3": " מתוך 3",
+        " of 96 done": " מתוך 96 הושלמו",
+        "Practice": "תרגול",
+        "Trial ": "צעד ",
+        " of 12": " מתוך 12",
+        "Correct": "נכון",
+        "Other category": "הקטגוריה השנייה",
+        "Please answer faster": "ענו מהר יותר",
+        "The task paused: please use either the keys or the side buttons within a trial. Continue when you are ready.": "המטלה נעצרה. באותו צעד השתמשו רק במקשים או רק בכפתורים שבצדי המסך. המשיכו כשתהיו מוכנים.",
+        "The task paused because the page was in the background or not in focus. Continue when you are ready.": "המטלה נעצרה כי הדף היה ברקע או שהחלון שלו לא היה פעיל. המשיכו כשתהיו מוכנים.",
+        "Continue": "המשך",
+        "The practice is over. In the sections there is no feedback after individual answers. The mapping stays the same.": "התרגול הסתיים. מכאן והלאה אין משוב אחרי כל תשובה. המקשים והכפתורים לא משתנים.",
+        "Section 1 of 3 – Start": "התחלת שלב 1 מתוך 3",
+        "Please check the mapping once more.": "בדקו שוב את התאמת המקשים לתשובות.",
+        "Repeat practice": "תרגול חוזר",
+        "The mapping was not yet secure enough during the practice, so the task ends here without the main part. Your participation is counted.": "בתרגול היו עדיין יותר מדי טעויות בהתאמת המקשים לתשובות, ולכן המטלה מסתיימת כאן, בלי החלק העיקרי. ההשתתפות שלכם נספרה.",
+        "Pause – continue with section 2 of 3": "הפסקה – המשך לשלב 2 מתוך 3",
+        "Pause – continue with section 3 of 3": "הפסקה – המשך לשלב 3 מתוך 3",
+        "Done. Thank you.": "סיימתם. תודה.",
+        // the example of the preview: a practice word and its category
+        "positive": "חיובי",
+        "negative": "שלילי"
+    }),
+    summary: section({
+        "Affective / evaluative priming": "הטרמה רגשית / הערכתית",
+        "Your observed difference is": "ההפרש שנמדד אצלכם הוא",
+        ": mismatching minus matching word pairs.": ": זוגות מילים לא תואמים פחות זוגות תואמים.",
+        "This describes this run. A single run does not show a stable trait of yours.": "הערך מתאר את הפעם הזאת בלבד. פעם אחת לא מלמדת על תכונה יציבה שלכם.",
+        "For your run, there are not enough valid answers in at least one condition. Your participation is counted in the progress.": "לפחות באחד התנאים אין מספיק תשובות תקינות שלכם. ההשתתפות שלכם נספרת בהתקדמות הכיתה.",
+        "Difference": "הפרש",
+        "practice not passed: no main part": "התרגול לא הושלם בהצלחה: בלי החלק העיקרי",
+        "not all 96 trials completed": "לא הושלמו כל 96 הצעדים",
+        "fewer than 12 usable answers in a condition": "פחות מ־12 תשובות שמישות באחד התנאים",
+        "mismatching minus matching": "לא תואם − תואם",
+        "Evaluation matches": "ערכיות תואמת",
+        "Evaluation does not match": "ערכיות לא תואמת",
+        "mean of two medians": "ממוצע של שני חציונים",
+        "Accuracy": "דיוק",
+        "all valid trials": "כל הצעדים התקינים",
+        "First word → second word": "המילה הראשונה ואז השנייה",
+        "Median": "חציון",
+        "Correct / valid": "נכונות / תקינות",
+        "Usable": "שמישות",
+        "Errors": "טעויות",
+        "Timeouts": "חריגות מהזמן",
+        "Under 200 ms": "פחות מ־200 ms",
+        "Technical": "טכני",
+        "positive → positive": "חיובי ואז חיובי",
+        "negative → negative": "שלילי ואז שלילי",
+        "positive → negative": "חיובי ואז שלילי",
+        "negative → positive": "שלילי ואז חיובי",
+        "Usable: correct answers from 200 to 1800 ms in valid trials; at least 12 per condition are needed.": "שמישות: תשובות נכונות מ־200 עד 1800 ms בצעדים תקינים; בכל תנאי דרושות לפחות 12.",
+        "Presses before the second word:": "לחיצות לפני המילה השנייה:"
+    })
+} satisfies TaskRuntimeCopyEntry

@@ -17,7 +17,7 @@ export function MaterialCredits({ taskName, className }: { taskName: string; cla
     const credits = getTaskMaterialCredits(taskName)
     if (!credits) return null
     return (
-        <InfoDisclosure title={t("title")} className={cn("text-left", className)}>
+        <InfoDisclosure title={t("title")} className={cn("text-left rtl:text-right", className)}>
             <div className="space-y-2" data-material-credits={taskName}>
                 <p>{t("oasisIntro")}</p>
                 <p className="text-xs text-muted-foreground">{credits.citation}</p>

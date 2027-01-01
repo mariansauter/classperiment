@@ -23,6 +23,7 @@ import {
     type PresenterValueSpec
 } from "@/lib/tasks/instructorPresenter"
 import { getSeriesCountsToShow } from "@/lib/presenterPlotCounts"
+import { hasCjk, labelChars, wrapCjkLabel } from "@/lib/cjkLabel"
 import { bandLabelRow, bandSpan, dashArray, DEFAULT_MARKER, markerTopReach, overlayGroupOffset, overlayLayoutOf, overlayLegendEntries, overlayOffsetStep, overlaySlotX, type OverlayLegendEntry } from "@/lib/presenterOverlay"
 import { axisTickLabelGrid } from "@/lib/projectorLayout"
 import type { PresenterLineStyle, PresenterMarker } from "@/lib/tasks/instructorPresenter"
@@ -156,6 +157,7 @@ function referenceStrokeWidth(g: Pick<PlotGeometry, "ciStroke">): number {
 }
 
 export function wrapReferenceLabel(text: string, maxChars: number = REFERENCE_LABEL_CHARS): string[] {
+    if (hasCjk(text)) return wrapCjkLabel(text, maxChars, REFERENCE_CHAR_EM)
     const lines: string[] = []
     let line = ""
     for (const word of text.split(/\s+/).filter(Boolean)) {
@@ -353,8 +355,8 @@ function PlotLegend({ entries, fill, fillScale }: { entries: OverlayLegendEntry[
             aria-label={t("plotLegend")}
             data-plot-legend=""
             className={fill
-                ? "flex min-w-0 max-w-full flex-wrap items-center gap-x-[2.4vmin] gap-y-[0.3vmin] leading-snug text-foreground"
-                : "mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-foreground"}
+                ? "keep-ltr flex min-w-0 max-w-full flex-wrap items-center gap-x-[2.4vmin] gap-y-[0.3vmin] leading-snug text-foreground"
+                : "keep-ltr mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-foreground"}
             style={fill ? { fontSize: legendFontSize(fillScale) } : undefined}
         >
             {entries.map((entry) => (
@@ -472,7 +474,7 @@ export function ConditionsPlot({
     const values = [...availableSeries.flatMap((item) => [item.metric!.ciLow, item.metric!.ciHigh]), ...references.map((reference) => reference.value).filter((value) => Number.isFinite(value)), ...individualValues]
     const xAxisTitle = plot.xAxisLabel ? translateMaybe(translate, plot.xAxisLabelKey, plot.xAxisLabel) : null
     const referenceTexts = references.map((reference) => wrapReferenceLabel(translateMaybe(translate, reference.labelKey, reference.label)))
-    const referenceChars = Math.max(0, ...referenceTexts.flat().map((line) => line.length))
+    const referenceChars = Math.max(0, ...referenceTexts.flat().map((line) => labelChars(line, REFERENCE_CHAR_EM)))
     // own CI bounds stay included so a stale/partial shared extent can widen
     // the domain but never clip this plot's data
     const rawMin = sharedExtent ? Math.min(sharedExtent.min, ...values) : Math.min(...values)
@@ -518,7 +520,7 @@ export function ConditionsPlot({
     const bandLabels = bands.map((band) => translateMaybe(translate, band.labelKey, band.label))
     // the plot width (in tick-font ems) at which every band label stands on one line
     const bandLabelEms = bands.length > 0
-        ? Math.max(...bands.map((band, index) => ((bandLabels[index].length * 0.62) / 0.92) * (bandSlots / (band.toIndex - band.fromIndex + 1))))
+        ? Math.max(...bands.map((band, index) => ((labelChars(bandLabels[index], 0.62) * 0.62) / 0.92) * (bandSlots / (band.toIndex - band.fromIndex + 1))))
         : 0
     const overlayAria = overlay
         ? [
@@ -577,7 +579,7 @@ export function ConditionsPlot({
                 fillBox,
                 // v0.18.0: an overlay counts its category slots
                 overlay ? overlay.slots : series.length,
-                Math.max(...(overlay ? categoryLabels : seriesLabels).map((label) => label.length)),
+                Math.max(...(overlay ? categoryLabels : seriesLabels).map((label) => labelChars(label, 0.6))),
                 Math.max(...tickLabels.map((label) => label.length)),
                 seriesCounts !== null,
                 referenceChars,
@@ -1044,7 +1046,7 @@ export function ConditionsPlot({
                 {/* v0.18.0 (Lane P): an overlay's category labels, once per
                     slot (shrunk only as far as needed to fit the slot) */}
                 {overlay && categoryLabels.map((label, slot) => {
-                    const longest = Math.max(1, ...categoryLabels.map((entry) => entry.length))
+                    const longest = Math.max(1, ...categoryLabels.map((entry) => labelChars(entry, 0.6)))
                     const font = Math.min(g.labelFont, Math.max(9, (overlaySlotWidth * 0.94) / (longest * 0.6)))
                     const hasValue = overlay.members.some((block) => Boolean(series[block[slot]]?.metric))
                     return (

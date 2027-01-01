@@ -49,6 +49,8 @@ import { publishBlock } from "@/lib/publishEligibility"
 import { setupPreviewBox } from "@/lib/tasks/previewSizes"
 import { shareLocale } from "@/lib/shareLinks"
 import { CREATED_MAX_AGE_HOURS } from "@/lib/sessionLifetimes"
+import { cleanedFieldHandlers, typeArabicB } from "@/lib/composition"
+import { cleanTypedCode } from "@/lib/session/typedCode"
 import { getTaskIcon } from "@/lib/tasks/taskIcons"
 import { cn } from "@/lib/utils"
 import { newsPagePath } from "@/lib/news"
@@ -61,7 +63,7 @@ import { MaterialLanguageBadge } from "@/components/tasks/MaterialLanguageNotice
 import { ConfigChoiceField, unavailableChoiceValues } from "@/components/instructor/ConfigChoiceField"
 import { MaterialLanguageField } from "@/components/instructor/MaterialLanguageField"
 import { SessionMaterialLanguageProvider } from "@/components/tasks/SessionMaterialLanguage"
-import { DEVICE_MATERIAL_LANGUAGE, defaultSessionMaterialLanguage, readSessionMaterialLanguage, sessionMaterialLanguagesOf } from "@/lib/tasks/material/sessionLanguage"
+import { DEVICE_MATERIAL_LANGUAGE, defaultSessionMaterialLanguage, readOfferedMaterialLanguage, readSessionMaterialLanguage, sessionMaterialLanguagesOf } from "@/lib/tasks/material/sessionLanguage"
 import { SetupPreviewCard } from "@/components/tasks/SetupPreviewCard"
 
 // distinct color per category (mock idea): icon tiles, the category select's
@@ -193,7 +195,7 @@ function WhatsNewNote({ className, onDismissed }: { className?: string; onDismis
             aria-labelledby="whats-new-title"
             data-whats-new=""
             data-route-focus=""
-            className={cn("flex-wrap items-center gap-x-2.5 gap-y-1 rounded-xl bg-primary/[0.06] py-[5px] pl-3 pr-1.5 text-sm leading-snug text-foreground/85", className ?? "flex")}
+            className={cn("flex-wrap items-center gap-x-2.5 gap-y-1 rounded-xl bg-primary/[0.06] py-[5px] ps-3 pe-1.5 text-sm leading-snug text-foreground/85", className ?? "flex")}
         >
             <span aria-hidden="true" className="shrink-0 rounded-full bg-primary px-2 py-px text-[11.5px] font-semibold uppercase tracking-[0.04em] text-primary-foreground">
                 {t("whatsNew.badge")}
@@ -203,7 +205,7 @@ function WhatsNewNote({ className, onDismissed }: { className?: string; onDismis
                 <span id="whats-new-title" className={WHATS_NEW_TITLE_VISIBLE ? "font-semibold text-foreground" : "sr-only"}>{WHATS_NEW_TITLE_VISIBLE ? t("whatsNew.title") : formatLabelColon(translate, t("whatsNew.title"))} </span>
                 {t("whatsNew.body")}
                 {/* v1.0.1: a note in the first person names who speaks */}
-                {WHATS_NEW_SIGNED && <span className="ml-1.5 whitespace-nowrap text-xs text-muted-foreground" data-whats-new-signature="">{SUPPORT_SIGNATURE}</span>}
+                {WHATS_NEW_SIGNED && <span className="ms-1.5 whitespace-nowrap text-xs text-muted-foreground" data-whats-new-signature="">{SUPPORT_SIGNATURE}</span>}
             </p>
             {WHATS_NEW_SUPPORT_LINK && (
                 <a href={`/${locale}/${SUPPORT_PAGE_PATH}`} className="inline-flex min-h-11 shrink-0 items-center rounded-sm font-semibold text-primary underline underline-offset-[3px] transition-colors hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:min-h-0">
@@ -287,10 +289,10 @@ function TaskRow({
             className={cn(
                 // relative: the row's sr-only text stays inside the scrolling
                 // list instead of stretching the page below it
-                "relative flex min-h-12 w-full items-center gap-2.5 border-l-[3px] py-1.5 pl-[11px] pr-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+                "relative flex min-h-12 w-full items-center gap-2.5 border-s-[3px] py-1.5 ps-[11px] pe-3 text-left rtl:text-right transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
                 selected
-                    ? "border-l-primary bg-primary/10"
-                    : "border-l-transparent hover:border-l-primary hover:bg-primary/[0.05] focus-visible:border-l-primary focus-visible:bg-primary/[0.07]"
+                    ? "border-s-primary bg-primary/10"
+                    : "border-s-transparent hover:border-s-primary hover:bg-primary/[0.05] focus-visible:border-s-primary focus-visible:bg-primary/[0.07]"
             )}
         >
             <TaskIconTile taskName={task.taskName} categoryId={task.categoryId} className="h-[30px] w-[30px] rounded-lg" iconClassName="h-4 w-4" />
@@ -781,7 +783,7 @@ function InstructorPageContent() {
     const hasMaterialSetting = selectedTask ? sessionMaterialLanguagesOf(selectedTask).length > 0 : false
     const materialDefault = selectedTask && hasMaterialSetting ? defaultSessionMaterialLanguage(selectedTask, locale) : undefined
     const materialChoiceValue = selectedTask && hasMaterialSetting
-        ? (materialChoice === DEVICE_MATERIAL_LANGUAGE ? DEVICE_MATERIAL_LANGUAGE : readSessionMaterialLanguage(selectedTask, materialChoice) ?? materialDefault)
+        ? (materialChoice === DEVICE_MATERIAL_LANGUAGE ? DEVICE_MATERIAL_LANGUAGE : readOfferedMaterialLanguage(selectedTask, materialChoice) ?? materialDefault)
         : undefined
     const selectedMaterialLanguage = materialChoiceValue === DEVICE_MATERIAL_LANGUAGE ? undefined : materialChoiceValue
     const materialChanged = materialChoiceValue !== undefined && materialChoiceValue !== materialDefault
@@ -1184,8 +1186,9 @@ function InstructorPageContent() {
 
     const handleJoinSession = (event: FormEvent) => {
         event.preventDefault()
-        if (joinCode.length === 6) {
-            router.push(`/instructor/session/${joinCode}`)
+        const code = cleanTypedCode(joinCode)
+        if (code.length === 6) {
+            router.push(`/instructor/session/${code}`)
         }
     }
 
@@ -1264,7 +1267,7 @@ function InstructorPageContent() {
                     field (and the stored sessions beyond the strip) in a popover */}
                 <div
                     ref={resumeRef}
-                    className={cn("relative ml-auto", taskOnly ? "hidden lg:block" : "block")}
+                    className={cn("relative ms-auto", taskOnly ? "hidden lg:block" : "block")}
                     onBlur={(event) => {
                         // the focus moved on to something outside (Tab): the popover closes.
                         // Without a new focus target (a click, which some browsers do not
@@ -1294,7 +1297,7 @@ function InstructorPageContent() {
                     {resumeOpen && (
                         <div
                             id="resume-popover"
-                            className="absolute right-0 top-[calc(100%+6px)] z-20 flex w-[min(330px,calc(100vw-2rem))] flex-col gap-2.5 rounded-[14px] border border-border bg-card p-3.5 shadow-[0_18px_40px_-22px_rgba(8,13,33,0.45)]"
+                            className="absolute end-0 top-[calc(100%+6px)] z-20 flex w-[min(330px,calc(100vw-2rem))] flex-col gap-2.5 rounded-[14px] border border-border bg-card p-3.5 shadow-[0_18px_40px_-22px_rgba(8,13,33,0.45)]"
                         >
                             <p className="text-sm leading-snug text-foreground/70">{t("resume.description")}</p>
                             <form onSubmit={handleJoinSession} className="flex gap-2">
@@ -1304,7 +1307,8 @@ function InstructorPageContent() {
                                     aria-label={t("resume.placeholder")}
                                     maxLength={6}
                                     value={joinCode}
-                                    onChange={(event) => setJoinCode(event.target.value.toUpperCase().replace(/\s+/g, ""))}
+                                    {...cleanedFieldHandlers(cleanTypedCode, setJoinCode)}
+                                    onKeyDown={typeArabicB}
                                     // the placeholder drops the code's wide tracking, or
                                     // "6-stelligen Code eingeben" is cut off
                                     className="h-11 min-w-0 flex-1 rounded-[10px] bg-card px-2.5 text-center font-mono text-base uppercase tracking-[0.22em] shadow-none placeholder:font-sans placeholder:text-xs placeholder:normal-case placeholder:tracking-normal"
@@ -1340,14 +1344,14 @@ function InstructorPageContent() {
                 <section
                     aria-labelledby="stored-sessions-title"
                     data-stored-sessions=""
-                    className={cn("flex-wrap items-center gap-x-2.5 gap-y-2 rounded-[14px] border border-border/80 bg-card py-2 pl-3.5 pr-2", listOnlyClass)}
+                    className={cn("flex-wrap items-center gap-x-2.5 gap-y-2 rounded-[14px] border border-border/80 bg-card py-2 ps-3.5 pe-2", listOnlyClass)}
                 >
-                    <h2 id="stored-sessions-title" className="mr-1 text-[13.5px] font-semibold leading-snug text-foreground/70">{t("resume.storedTitle")}</h2>
+                    <h2 id="stored-sessions-title" className="me-1 text-[13.5px] font-semibold leading-snug text-foreground/70">{t("resume.storedTitle")}</h2>
                     {stripSessions.map((session) => (
                         <Link
                             key={session.sessionCode}
                             href={`/instructor/session/${session.sessionCode}`}
-                            className="inline-flex min-h-11 min-w-0 flex-wrap items-center gap-x-2.5 rounded-[10px] border border-border/60 bg-muted/40 py-1 pl-3 pr-2.5 text-[13.5px] leading-snug text-foreground/85 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:min-h-10"
+                            className="inline-flex min-h-11 min-w-0 flex-wrap items-center gap-x-2.5 rounded-[10px] border border-border/60 bg-muted/40 py-1 ps-3 pe-2.5 text-[13.5px] leading-snug text-foreground/85 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:min-h-10"
                         >
                             <span className="font-mono text-sm font-semibold tracking-[0.16em] text-foreground">{session.sessionCode}</span>
                             {sessionTaskLabel(session) && <span className="min-w-0 break-words">{sessionTaskLabel(session)}</span>}
@@ -1372,7 +1376,7 @@ function InstructorPageContent() {
                             {t("library.title")}
                         </h2>
                         <div className="relative">
-                            <Search className="pointer-events-none absolute left-[13px] top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+                            <Search className="pointer-events-none absolute start-[13px] top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
                             <Input
                                 ref={searchInputRef}
                                 type="search"
@@ -1380,7 +1384,7 @@ function InstructorPageContent() {
                                 onChange={(event) => handleSearchChange(event.target.value)}
                                 placeholder={t("library.searchPlaceholder")}
                                 aria-label={t("library.searchPlaceholder")}
-                                className="h-11 rounded-xl bg-card pl-10 pr-3 text-[15.5px] shadow-none"
+                                className="h-11 rounded-xl bg-card ps-10 pe-3 text-[15.5px] shadow-none"
                             />
                         </div>
                         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -1408,7 +1412,7 @@ function InstructorPageContent() {
                                 <div
                                     aria-hidden="true"
                                     className={cn(
-                                        "flex h-11 items-center gap-2 rounded-[10px] border pl-3 pr-2.5 text-[14.5px] font-medium text-foreground transition-colors peer-hover:bg-muted/60 peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 lg:h-10",
+                                        "flex h-11 items-center gap-2 rounded-[10px] border ps-3 pe-2.5 text-[14.5px] font-medium text-foreground transition-colors peer-hover:bg-muted/60 peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 lg:h-10",
                                         libraryFilter.category ? "border-primary bg-primary/10" : "border-input bg-card"
                                     )}
                                 >
@@ -1426,7 +1430,7 @@ function InstructorPageContent() {
                                 className="group inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md text-[14.5px] font-medium text-foreground/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:min-h-10"
                             >
                                 <span aria-hidden="true" className={cn("relative h-[22px] w-[38px] shrink-0 rounded-full transition-colors", libraryFilter.onlyTested ? "bg-primary" : "bg-[#7C86A2]")}>
-                                    <span className={cn("absolute left-[3px] top-[3px] h-4 w-4 rounded-full bg-white motion-safe:transition-transform", libraryFilter.onlyTested && "translate-x-4")} />
+                                    <span className={cn("absolute start-[3px] top-[3px] h-4 w-4 rounded-full bg-white motion-safe:transition-transform", libraryFilter.onlyTested && "translate-x-4 rtl:-translate-x-4")} />
                                 </span>
                                 {t("library.onlyTested")}
                             </button>
@@ -1468,7 +1472,7 @@ function InstructorPageContent() {
                                         type="button"
                                         onClick={() => handleTaskChange(task.taskName, "starter")}
                                         data-starter-row={task.taskName}
-                                        className="flex min-h-12 w-full items-center gap-2.5 py-1.5 pl-3.5 pr-3.5 text-left transition-colors hover:bg-primary/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                                        className="flex min-h-12 w-full items-center gap-2.5 py-1.5 ps-3.5 pe-3.5 text-left rtl:text-right transition-colors hover:bg-primary/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                                     >
                                         <TaskIconTile taskName={task.taskName} categoryId={task.categoryId} className="h-[30px] w-[30px] rounded-lg" iconClassName="h-4 w-4" />
                                         <span className="min-w-0 flex-1 hyphens-auto break-words text-[14.5px] font-medium leading-[1.3] text-foreground">{task.instructorName}</span>
@@ -1515,7 +1519,7 @@ function InstructorPageContent() {
                                                     onClick={() => setGroupToggles((previous) => ({ ...previous, [group.categoryId]: !open }))}
                                                     aria-expanded={open}
                                                     className={cn(
-                                                        "flex min-h-12 w-full items-center gap-2 pb-1.5 pl-3.5 pr-3 pt-2 text-left transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring lg:min-h-9",
+                                                        "flex min-h-12 w-full items-center gap-2 pb-1.5 ps-3.5 pe-3 pt-2 text-left rtl:text-right transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring lg:min-h-9",
                                                         groupIndex > 0 && "border-t border-border/60"
                                                     )}
                                                 >
@@ -1550,17 +1554,17 @@ function InstructorPageContent() {
                             100 px and left 36 px for the rows of a search */}
                         <div className="shrink-0 space-y-0.5 border-t border-border/60 px-3.5 pb-[11px] pt-[9px] text-[12.5px] leading-normal text-muted-foreground lg:mt-auto" data-library-legend="">
                             <p>
-                                <span className="mr-[5px] inline-block rounded-full bg-blue-50 px-[7px] text-[11.5px] font-semibold text-blue-700">{t("library.coreBadge")}</span>
+                                <span className="me-[5px] inline-block rounded-full bg-blue-50 px-[7px] text-[11.5px] font-semibold text-blue-700">{t("library.coreBadge")}</span>
                                 {t("library.legendCore")}
                             </p>
                             <p>
-                                <InTestingIcon className="mr-1 inline-block h-3.5 w-3.5 align-[-2px] text-amber-700" />
+                                <InTestingIcon className="me-1 inline-block h-3.5 w-3.5 align-[-2px] text-amber-700" />
                                 {formatLabelColon(translateTask, inTestingLabel)} {inTestingTitle}
                             </p>
                             {/* v0.36.3 (interviews with lecturers, 2026-12): what the colours
                                 of the icons and dots stand for */}
                             <p data-library-legend-colours="">
-                                <span aria-hidden="true" className="mr-[5px] inline-flex items-center gap-[3px] align-[1px]">
+                                <span aria-hidden="true" className="me-[5px] inline-flex items-center gap-[3px] align-[1px]">
                                     {Object.entries(CATEGORY_STYLES).map(([categoryId, style]) => (
                                         <span key={categoryId} className={`h-[7px] w-[7px] rounded-full ${style.dot}`} />
                                     ))}
@@ -1592,7 +1596,7 @@ function InstructorPageContent() {
                                             type="button"
                                             onClick={() => handleTaskChange(task.taskName, "tile")}
                                             data-starter-tile={task.taskName}
-                                            className="flex min-h-[60px] min-w-0 flex-1 items-center gap-[11px] rounded-[14px] border border-border/80 bg-card px-3 py-[9px] text-left transition-colors hover:border-primary/60 hover:bg-primary/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                                            className="flex min-h-[60px] min-w-0 flex-1 items-center gap-[11px] rounded-[14px] border border-border/80 bg-card px-3 py-[9px] text-left rtl:text-right transition-colors hover:border-primary/60 hover:bg-primary/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                                         >
                                             <TaskIconTile taskName={task.taskName} categoryId={task.categoryId} className="h-9 w-9 rounded-[10px]" iconClassName="h-[19px] w-[19px]" />
                                             <span className="flex min-w-0 flex-1 flex-col gap-px">
@@ -1628,7 +1632,7 @@ function InstructorPageContent() {
                                     type="button"
                                     onClick={handleBackToList}
                                     data-back-to-list=""
-                                    className="-mb-1 -ml-1 -mt-2 inline-flex min-h-11 items-center gap-1.5 self-start rounded-md pl-1 pr-2 text-[15px] font-semibold text-primary transition-colors hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
+                                    className="-mb-1 -ms-1 -mt-2 inline-flex min-h-11 items-center gap-1.5 self-start rounded-md ps-1 pe-2 text-[15px] font-semibold text-primary transition-colors hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
                                 >
                                     <ArrowLeft className="h-[17px] w-[17px]" aria-hidden="true" />
                                     {t("library.backToList")}
@@ -1855,7 +1859,7 @@ function InstructorPageContent() {
                                                     onClick={() => setNotesOpen((open) => !open)}
                                                     aria-expanded={notesOpen}
                                                     aria-controls="teaching-notes-body"
-                                                    className="flex min-h-[46px] w-full items-center gap-2.5 bg-card pl-3.5 pr-3 text-left text-[14.5px] font-semibold text-foreground transition-colors hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                                                    className="flex min-h-[46px] w-full items-center gap-2.5 bg-card ps-3.5 pe-3 text-left rtl:text-right text-[14.5px] font-semibold text-foreground transition-colors hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                                                 >
                                                     <span className="min-w-0 flex-1">{t("selected.teachingNotes")}</span>
                                                     <ChevronDown className={cn("h-[17px] w-[17px] shrink-0 text-foreground/70 motion-safe:transition-transform", notesOpen && "rotate-180")} aria-hidden="true" />
@@ -1962,7 +1966,7 @@ function InstructorPageContent() {
                                                 explanation is not repeated */}
                                             {selectedDurationText && (
                                                 <p title={tDuration("hint")} className="text-[14.5px] leading-snug text-foreground/85">
-                                                    <Timer className="mr-[7px] inline-block h-4 w-4 shrink-0 align-[-2.5px] text-primary" aria-hidden="true" />
+                                                    <Timer className="me-[7px] inline-block h-4 w-4 shrink-0 align-[-2.5px] text-primary" aria-hidden="true" />
                                                     {tDuration("labelColon")}{" "}
                                                     <strong aria-live="polite" className="font-semibold tabular-nums text-foreground">{selectedDurationText}</strong>
                                                     <span className="sr-only"> — {tDuration("hint")}</span>
@@ -1993,7 +1997,7 @@ function InstructorPageContent() {
                                                 disabled={loading}
                                                 data-create-session=""
                                             >
-                                                <PlayCircle className="mr-2 h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+                                                <PlayCircle className="me-2 h-[18px] w-[18px] shrink-0" aria-hidden="true" />
                                                 {loading ? t("selected.creatingButton") : t("selected.createButton")}
                                             </Button>
                                         </div>

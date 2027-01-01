@@ -10,7 +10,7 @@ import { getCoilInfoByPublicationIds, type CoilListingInfo } from "@/lib/server/
 import { countPublishedSessionsByTaskAndCountry, DEFAULT_LISTING_LIMIT, listPublishedSessions } from "@/lib/server/publish"
 import { isExperimentalConfig, taskDefinitions } from "@/lib/tasks/taskMetadata"
 import { createDelayFormatter } from "@/lib/delayDisplay"
-import { intlTag, localiseDecimal, resolveAppLocale } from "@/lib/locale"
+import { displayTag, intlTag, localiseDecimal, resolveAppLocale } from "@/lib/locale"
 import { pageAlternates } from "@/lib/seo"
 import { AutoEntryManager } from "@/components/rankings/AutoEntryManager"
 import { CountryMark } from "@/components/rankings/CountryMark"
@@ -162,7 +162,7 @@ function DotPlot({ plot, label, format }: { plot: RankingsPlot; label: string; f
     const size = plot.small ? "h-2.5 w-2.5 border" : "h-[26px] w-[26px] border-2"
     const style = { "--plot-h": `${plot.height}px`, "--plot-h-narrow": `${plot.heightNarrow}px` } as CSSProperties
     return (
-        <div role="img" aria-label={label} className="relative mx-3.5 h-[var(--plot-h-narrow)] md:h-[var(--plot-h)]" style={style}>
+        <div role="img" aria-label={label} className="keep-ltr relative mx-3.5 h-[var(--plot-h-narrow)] md:h-[var(--plot-h)]" style={style}>
             {plot.band && (
                 <span
                     aria-hidden="true"
@@ -239,10 +239,10 @@ export default async function RankingsPage(props: {
         const key = task.instructorName ? task.instructorNameKey ?? `tasks.meta.${name}.instructorName` : `tasks.meta.${name}.displayName`
         return translate.has(key as never) ? translate(key as never) : task.instructorName ?? task.displayName
     }
-    const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: "medium" })
+    const dateFormat = new Intl.DateTimeFormat(displayTag(locale), { dateStyle: "medium" })
     // v0.34.0: an automatic entry shows its month only (stored as the first
     // of the month, UTC)
-    const monthFormat = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" })
+    const monthFormat = new Intl.DateTimeFormat(displayTag(locale), { month: "long", year: "numeric", timeZone: "UTC" })
     const rowDate = (row: { auto: boolean; publishedAt: Date | string }) => (row.auto ? monthFormat : dateFormat).format(new Date(row.publishedAt))
     // an automatic entry names no institution
     const entryName = (row: { auto: boolean; institution: string }) => row.auto ? t("auto.name") : row.institution
@@ -357,7 +357,7 @@ export default async function RankingsPage(props: {
                                     key={tab.taskName}
                                     href={taskHref(tab.taskName)}
                                     aria-current={active ? "page" : undefined}
-                                    className={`inline-flex min-h-[46px] min-w-0 max-w-full items-center gap-2.5 rounded-full border py-1.5 pl-4 pr-2 text-[15px] font-semibold leading-[1.25] no-underline transition-colors duration-150 ease-out ${active ? "border-foreground bg-foreground text-white" : "border-border bg-card text-foreground hover:border-input hover:bg-muted/50"}`}
+                                    className={`inline-flex min-h-[46px] min-w-0 max-w-full items-center gap-2.5 rounded-full border py-1.5 ps-4 pe-2 text-[15px] font-semibold leading-[1.25] no-underline transition-colors duration-150 ease-out ${active ? "border-foreground bg-foreground text-white" : "border-border bg-card text-foreground hover:border-input hover:bg-muted/50"}`}
                                 >
                                     <span className="min-w-0 break-words">{taskTitle(tab.taskName)}</span>
                                     <span className={`min-w-[26px] shrink-0 rounded-full px-2 py-0.5 text-center font-mono text-[12.5px] font-medium ${active ? "bg-[#2A3147] text-white" : "bg-muted text-foreground/80"}`}>{tab.count}</span>
@@ -366,12 +366,12 @@ export default async function RankingsPage(props: {
                         })}
                         <details id={TASK_MENU_ID} className="group relative min-w-[min(100%,220px)] flex-[0_1_280px]">
                             <summary
-                                className={`flex min-h-[46px] cursor-pointer list-none items-center gap-2 rounded-full border py-1.5 pl-4 pr-3 text-[15px] font-medium transition-colors duration-150 ease-out [&::-webkit-details-marker]:hidden ${switcher.currentInMenu ? "border-foreground bg-foreground text-white" : "border-input bg-card text-foreground hover:bg-muted/50"}`}
+                                className={`flex min-h-[46px] cursor-pointer list-none items-center gap-2 rounded-full border py-1.5 ps-4 pe-3 text-[15px] font-medium transition-colors duration-150 ease-out [&::-webkit-details-marker]:hidden ${switcher.currentInMenu ? "border-foreground bg-foreground text-white" : "border-input bg-card text-foreground hover:bg-muted/50"}`}
                             >
                                 <span className="min-w-0 flex-1 truncate">{switcher.currentInMenu ? taskTitle(taskName) : t("otherTask")}</span>
                                 <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-150 ease-out group-open:rotate-180" aria-hidden="true" />
                             </summary>
-                            <div className="absolute left-0 top-[50px] z-20 max-h-[340px] w-[min(380px,calc(100vw-2rem))] overflow-y-auto rounded-[14px] border border-border bg-card p-1.5 shadow-[0_18px_40px_-22px_rgba(8,13,33,0.45)]">
+                            <div className="absolute start-0 top-[50px] z-20 max-h-[340px] w-[min(380px,calc(100vw-2rem))] overflow-y-auto rounded-[14px] border border-border bg-card p-1.5 shadow-[0_18px_40px_-22px_rgba(8,13,33,0.45)]">
                                 {switcher.moreWithEntries.length > 0 && (
                                     <>
                                         <p className="px-2.5 pb-1 pt-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">{t("withEntries")}</p>
@@ -485,7 +485,7 @@ export default async function RankingsPage(props: {
                                 <select
                                     name="country"
                                     defaultValue={country ?? ""}
-                                    className={`h-11 w-full min-w-0 appearance-none rounded-xl border bg-[length:15px] bg-[right_10px_center] bg-no-repeat py-0 pl-3.5 pr-8 text-[15px] font-medium text-foreground ${country ? "border-primary bg-primary/10" : "border-input bg-card"}`}
+                                    className={`h-11 w-full min-w-0 appearance-none rounded-xl border bg-[length:15px] bg-[right_10px_center] rtl:bg-[left_10px_center] bg-no-repeat py-0 ps-3.5 pe-8 text-[15px] font-medium text-foreground ${country ? "border-primary bg-primary/10" : "border-input bg-card"}`}
                                     style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233A4257' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")" }}
                                 >
                                     <option value="">{`${t("filters.allCountries")} (${taskStats.count})`}</option>
@@ -496,14 +496,14 @@ export default async function RankingsPage(props: {
                             </label>
                             <label className="relative min-w-0 flex-[1_1_100%] sm:max-w-[320px] sm:flex-[1_1_220px]">
                                 <span className="sr-only">{t("filters.institutionPlaceholder")}</span>
-                                <Search className="pointer-events-none absolute left-[13px] top-[13px] h-[18px] w-[18px] text-muted-foreground" aria-hidden="true" />
+                                <Search className="pointer-events-none absolute start-[13px] top-[13px] h-[18px] w-[18px] text-muted-foreground" aria-hidden="true" />
                                 <input
                                     type="search"
                                     name="institution"
                                     defaultValue={institution ?? ""}
                                     placeholder={t("filters.institutionPlaceholder")}
                                     autoComplete="off"
-                                    className={`h-11 w-full rounded-xl border bg-card pl-10 pr-3 text-[15px] text-foreground placeholder:text-muted-foreground ${institution ? "border-primary" : "border-input"}`}
+                                    className={`h-11 w-full rounded-xl border bg-card ps-10 pe-3 text-[15px] text-foreground placeholder:text-muted-foreground ${institution ? "border-primary" : "border-input"}`}
                                 />
                             </label>
                             {/* the label wraps next to the switch (long translations at 320 px) */}
@@ -519,7 +519,7 @@ export default async function RankingsPage(props: {
                                 />
                                 <span
                                     aria-hidden="true"
-                                    className="relative h-[22px] w-[38px] shrink-0 rounded-full bg-input transition-colors duration-150 ease-out after:absolute after:left-[3px] after:top-[3px] after:h-4 after:w-4 after:rounded-full after:bg-white after:content-[''] peer-checked:bg-primary peer-checked:after:translate-x-4 peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 motion-safe:after:transition-transform motion-safe:after:duration-150"
+                                    className="relative h-[22px] w-[38px] shrink-0 rounded-full bg-input transition-colors duration-150 ease-out after:absolute after:start-[3px] after:top-[3px] after:h-4 after:w-4 after:rounded-full after:bg-white after:content-[''] peer-checked:bg-primary peer-checked:after:translate-x-4 rtl:peer-checked:after:-translate-x-4 peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 motion-safe:after:transition-transform motion-safe:after:duration-150"
                                 />
                                 <span className="min-w-0 break-words">{t("settings.filterLabel")}</span>
                             </label>
@@ -529,7 +529,7 @@ export default async function RankingsPage(props: {
                                 </button>
                             </noscript>
                             {/* the count while a filter is set, and when the listing stopped at its row limit (section 10) */}
-                            <p role="status" className="ml-auto flex flex-wrap items-center gap-x-2.5 text-sm leading-[1.4] text-muted-foreground empty:hidden">
+                            <p role="status" className="ms-auto flex flex-wrap items-center gap-x-2.5 text-sm leading-[1.4] text-muted-foreground empty:hidden">
                                 {showRankingsCount({ filtersActive, listed: listedRows?.length ?? 0, limit: listingLimit, shown: rows.length, total: taskStats.count }) && (
                                     <span className="tabular-nums">{t("filters.shown", { shown: rows.length, total: taskStats.count })}</span>
                                 )}
@@ -604,24 +604,24 @@ export default async function RankingsPage(props: {
                                 </ol>
 
                                 {/* wide screens: a real table with column heads */}
-                                <table className="hidden w-full table-fixed border-collapse text-left lg:table">
+                                <table className="hidden w-full table-fixed border-collapse text-left rtl:text-right lg:table">
                                     <thead>
                                         <tr className="border-t border-border/40 text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">
-                                            <th scope="col" className="w-[82px] py-[9px] pl-6 pr-[18px] font-semibold">{t("table.rank")}</th>
-                                            <th scope="col" className="py-[9px] pr-[18px] font-semibold">{t("table.institution")}</th>
-                                            <th scope="col" className="w-[168px] hyphens-auto break-words py-[9px] pr-[18px] font-semibold">{metricLabel}</th>
-                                            <th scope="col" className="w-[134px] py-[9px] pr-[18px] font-semibold">{t("table.participants")}</th>
-                                            <th scope="col" className="w-[136px] py-[9px] pr-[18px] font-semibold">{t("table.published")}</th>
-                                            <th scope="col" className="w-[220px] py-[9px] pr-6 font-semibold">{t("table.compare")}</th>
+                                            <th scope="col" className="w-[82px] py-[9px] ps-6 pe-[18px] font-semibold">{t("table.rank")}</th>
+                                            <th scope="col" className="py-[9px] pe-[18px] font-semibold">{t("table.institution")}</th>
+                                            <th scope="col" className="w-[168px] hyphens-auto break-words py-[9px] pe-[18px] font-semibold">{metricLabel}</th>
+                                            <th scope="col" className="w-[134px] py-[9px] pe-[18px] font-semibold">{t("table.participants")}</th>
+                                            <th scope="col" className="w-[136px] py-[9px] pe-[18px] font-semibold">{t("table.published")}</th>
+                                            <th scope="col" className="w-[220px] py-[9px] pe-6 font-semibold">{t("table.compare")}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         {rows.map((row, index) => (
                                             <tr key={row.id} className={`border-t border-border/40 align-middle ${row.id === selectedId ? "bg-[#F3F5FA]" : ""}`}>
-                                                <td className="py-3.5 pl-6 pr-[18px]">
+                                                <td className="py-3.5 ps-6 pe-[18px]">
                                                     <RankBadge rank={index + 1} label={t("table.rank")} plain={preference} />
                                                 </td>
-                                                <td className="py-3.5 pr-[18px]">
+                                                <td className="py-3.5 pe-[18px]">
                                                     <div className="flex min-w-0 flex-col gap-[3px]">
                                                         <div className="flex flex-wrap items-center gap-x-[9px] gap-y-1">
                                                             <CountryMark code={row.country} name={countryName(row.country)} />
@@ -636,10 +636,10 @@ export default async function RankingsPage(props: {
                                                         </MetaLine>
                                                     </div>
                                                 </td>
-                                                <td className="py-3.5 pr-[18px] font-mono text-xl font-semibold leading-[1.2] text-foreground">{formatHeadline(row.headlineMetric)}</td>
-                                                <td className="py-3.5 pr-[18px] text-[15px] tabular-nums text-foreground/90">{row.participantCount}</td>
-                                                <td className="py-3.5 pr-[18px] text-[14.5px] tabular-nums text-muted-foreground">{rowDate(row)}</td>
-                                                <td className="py-3.5 pr-6">
+                                                <td className="py-3.5 pe-[18px] font-mono text-xl font-semibold leading-[1.2] text-foreground">{formatHeadline(row.headlineMetric)}</td>
+                                                <td className="py-3.5 pe-[18px] text-[15px] tabular-nums text-foreground/90">{row.participantCount}</td>
+                                                <td className="py-3.5 pe-[18px] text-[14.5px] tabular-nums text-muted-foreground">{rowDate(row)}</td>
+                                                <td className="py-3.5 pe-6">
                                                     {row.id === selectedId ? (
                                                         <SelectedPill label={t("compare.selected")} />
                                                     ) : selectedId ? (

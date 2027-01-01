@@ -151,7 +151,7 @@ export function TryCatalogBrowser({ locale, sections, starters }: { locale: stri
             <div role="search" data-try-js-only="" className="flex flex-wrap items-center gap-x-3.5 gap-y-2.5">
                 <label htmlFor={searchId} className="sr-only">{t("searchLabel")}</label>
                 <div className="relative min-w-0 max-w-[480px] flex-[1_1_300px]">
-                    <Search className="pointer-events-none absolute left-[15px] top-4 h-5 w-5 text-muted-foreground" aria-hidden="true" />
+                    <Search className="pointer-events-none absolute start-[15px] top-4 h-5 w-5 text-muted-foreground" aria-hidden="true" />
                     <Input
                         id={searchId}
                         ref={searchRef}
@@ -161,7 +161,7 @@ export function TryCatalogBrowser({ locale, sections, starters }: { locale: stri
                         spellCheck={false}
                         placeholder={t("searchPlaceholder")}
                         onChange={(event) => changeQuery(event.target.value)}
-                        className="h-[52px] rounded-[14px] bg-card pl-[46px] pr-3.5 text-base text-foreground shadow-none"
+                        className="h-[52px] rounded-[14px] bg-card ps-[46px] pe-3.5 text-base text-foreground shadow-none"
                     />
                 </div>
                 <button
@@ -179,7 +179,7 @@ export function TryCatalogBrowser({ locale, sections, starters }: { locale: stri
                 >
                     {t("onlyTested")}
                 </button>
-                <p aria-live="polite" className="ml-auto text-[14.5px] font-medium tabular-nums text-foreground/70" data-try-count="">
+                <p aria-live="polite" className="ms-auto text-[14.5px] font-medium tabular-nums text-foreground/70" data-try-count="">
                     {counts.shown === counts.total
                         ? t("count", { total: counts.total })
                         : t("countFiltered", { shown: counts.shown, total: counts.total })}
@@ -234,7 +234,7 @@ export function TryCatalogBrowser({ locale, sections, starters }: { locale: stri
                                             onClick={toggle}
                                             aria-expanded={expanded}
                                             aria-controls={panelId}
-                                            className="flex min-h-11 w-full items-center gap-3 rounded-md py-1.5 text-left font-display text-[17px] font-semibold leading-[1.25] tracking-[-0.015em] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:text-[19px]"
+                                            className="flex min-h-11 w-full items-center gap-3 rounded-md py-1.5 text-left rtl:text-right font-display text-[17px] font-semibold leading-[1.25] tracking-[-0.015em] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:text-[19px]"
                                         >
                                             <span className="min-w-0">{section.label}</span>
                                             <span className="shrink-0 rounded-full bg-muted px-[9px] py-0.5 font-mono text-[12.5px] font-medium tracking-normal text-foreground/70">
@@ -243,7 +243,7 @@ export function TryCatalogBrowser({ locale, sections, starters }: { locale: stri
                                             <ChevronDown
                                                 data-try-chevron=""
                                                 aria-hidden="true"
-                                                className={cn("ml-auto h-5 w-5 shrink-0 text-foreground/70 motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-out", chevronClass(mode))}
+                                                className={cn("ms-auto h-5 w-5 shrink-0 text-foreground/70 motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-out", chevronClass(mode))}
                                             />
                                         </button>
                                     </h3>
