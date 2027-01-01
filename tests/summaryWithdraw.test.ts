@@ -171,7 +171,7 @@ test("the route answers with a success whether a summary was stored or not, and 
     assert.match(page, /open=\{showEndSharingConfirm\}/)
     assert.match(page, /signal: abortController\.signal/)
     // every language carries the texts
-    for (const code of ["de", "en", "fr", "es", "it", "pt-BR", "pl", "ja"]) {
+    for (const code of ["de", "en", "fr", "es", "it", "pt-BR", "pl", "tr", "ja"]) {
         const messages = JSON.parse(fs.readFileSync(path.join(originalCwd, `messages/${code}.json`), "utf8"))
         const submission = messages.pages.result.submission as Record<string, string>
         for (const key of ["endSharingButton", "endSharingConfirmTitle", "endSharingConfirmBody", "endSharingConfirmButton", "endSharingCancelButton", "endSharingWorking", "endSharingDone", "endSharingNothing", "endSharingFailed", "endSharingFailedHint", "endSharingRetryButton"]) {

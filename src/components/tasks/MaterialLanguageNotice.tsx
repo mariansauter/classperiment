@@ -7,7 +7,7 @@
 // with the same English text as v0.21 (on /de the runtime copy still turns it
 // into the German sentence after mount). The badge appears only for a UI
 // locale other than en and de (since v0.23 also in production: fr, es, it,
-// pt-BR, since v1.1.0 pl, ja), never on an en or de page. v0.25 (decision 5): inside a session
+// pt-BR, since v1.1.0 pl, ja, since v1.2.0 tr), never on an en or de page. v0.25 (decision 5): inside a session
 // that fixes the material language (SessionMaterialLanguageProvider) both
 // name that language where it is not the page's own; the create page hands
 // the badge the language chosen in its setting.

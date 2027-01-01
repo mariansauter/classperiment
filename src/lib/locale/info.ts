@@ -42,7 +42,7 @@ export function isKnownLocale(code: unknown): code is AppLocale {
 }
 
 // a live locale (status "live", exact code): routed in every build, indexed
-// (sitemap, hreflang, no robots noindex); en, de, fr, es, pt-BR, it, pl, ja
+// (sitemap, hreflang, no robots noindex); en, de, fr, es, pt-BR, it, pl, tr, ja
 export function isLiveLocale(code: unknown): code is LiveLocale {
     return typeof code === "string" && (LIVE_LOCALES as readonly string[]).includes(code)
 }

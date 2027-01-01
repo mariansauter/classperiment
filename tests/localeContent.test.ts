@@ -92,14 +92,14 @@ test("isKnownLocale, isLiveLocale and isBaseLocale check exact registry codes", 
     assert.equal(isKnownLocale("toString"), false)
     assert.equal(isLiveLocale("en"), true)
     assert.equal(isLiveLocale("de"), true)
-    // v0.23: fr, es, pt-BR and it are live (unverified), v1.1.0: pl and ja; a preview row is not, the pseudo locale never is
-    for (const code of ["fr", "es", "pt-BR", "it", "pl", "ja"]) assert.equal(isLiveLocale(code), true, code)
-    assert.equal(isLiveLocale("tr"), false)
+    // v0.23: fr, es, pt-BR and it are live (unverified), v1.1.0: pl and ja, v1.2.0: tr; a preview row is not, the pseudo locale never is
+    for (const code of ["fr", "es", "pt-BR", "it", "pl", "tr", "ja"]) assert.equal(isLiveLocale(code), true, code)
+    assert.equal(isLiveLocale("el"), false)
     assert.equal(isLiveLocale("fr-XA"), false)
     assert.equal(isLiveLocale("FR"), false)
     assert.equal(isLiveLocale("pt"), false)
     // the base locales stay en and de
     assert.equal(isBaseLocale("en"), true)
     assert.equal(isBaseLocale("de"), true)
-    for (const code of ["fr", "es", "pt-BR", "it", "pl", "ja", "fr-XA", "DE", "zz"]) assert.equal(isBaseLocale(code), false, code)
+    for (const code of ["fr", "es", "pt-BR", "it", "pl", "tr", "ja", "fr-XA", "DE", "zz"]) assert.equal(isBaseLocale(code), false, code)
 })

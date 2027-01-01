@@ -4,6 +4,18 @@ All notable changes to the platform since the first deployed release (v0.2.1), n
 
 ---
 
+## v1.2.0 — 2027-01-01
+
+### v1.2.0 in short: Turkish is live, with the notice that the translation is not verified yet
+- **Turkish.** `tr` is a live row of the locale registry (`verified: false`): the pages under `/tr`, the language menu, the sitemap and hreflang, and the suggestion for browsers set to Turkish. Translated are the pages, the texts inside all 89 tasks and the material of the ten tasks that carry material per language (for example the statement set `Astronomi TR 1`). The translation was made by machine with a style sheet and read several times by machine. No native speaker has read it yet; each page says so and links to English. The legal pages are not translated. The last-resort error page has its Turkish texts. A class CSV from a Turkish dashboard uses semicolons and a decimal comma.
+- **Known gap: the percent sign.** Turkish writes the percent sign before the number (%50), and every fixed text does. Values the app computes, in figures and result tiles, still show it behind the number (50%), as in every other language. A later patch changes that for Turkish.
+- **English and German pages.** The line on the lecturers' page that names the languages lists Turkish, and so does the description of the column `ui_locale` in the codebook. Nothing else changes there.
+- **Five languages stay at the preview state.** Greek, Chinese (simplified), Arabic, Persian and Hebrew sit in the repository as preview rows. A production build does not route them and does not offer their material.
+- **Unchanged.** Stimuli, timing and scoring of every task in the eight languages that were live, every CSV column, the legal texts. No migration.
+- **Release.** Decided by the owner on 2027-01-01: Turkish goes live now; the percent sign follows in a patch of its own.
+- **News.** Released on the day of v1.1.0: the news entry of 2027-01-01 now names the three languages and carries v1.2.0. Its id stays `2027-01-01-polish-and-japanese`, so the feed keeps one item.
+
+---
 ## v1.1.0 — 2027-01-01
 
 ### v1.1.0 in short: Polish and Japanese are live, with the notice that the translation is not verified yet

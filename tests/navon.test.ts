@@ -208,10 +208,10 @@ test("navon: congruent against incongruent is a further figure and the projector
     assert.equal(empty.projectorCompanionLayout, undefined)
 })
 
-test("navon: the figure reads values the summary always had, and its title and description exist in the eight languages", () => {
+test("navon: the figure reads values the summary always had, and its title and description exist in the nine languages", () => {
     assert.deepEqual(Object.keys(computeNavonSummary([])), ["medRtGlobal", "medRtLocal", "medRtCongruent", "medRtIncongruent", "globalPrecedenceEffect", "interferenceEffect", "suspectWarning", "timeoutWarning"])
     const presenterOf = (locale: string) => JSON.parse(fs.readFileSync(path.join(process.cwd(), "messages", `${locale}.json`), "utf8").replace(/^\uFEFF/, "")).pages.instructorSession.results.presenter
-    for (const locale of ["en", "de", "fr", "es", "it", "pt-BR", "pl", "ja"]) {
+    for (const locale of ["en", "de", "fr", "es", "it", "pt-BR", "pl", "tr", "ja"]) {
         const presenter = presenterOf(locale)
         assert.equal(typeof presenter.labels.navonCongruencyTitle, "string", locale)
         assert.ok(presenter.labels.navonCongruencyTitle.length > 10, locale)

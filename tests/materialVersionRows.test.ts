@@ -137,7 +137,7 @@ test("material version rows: one label key with the version as a parameter and o
     assert.equal(lookup(en, MIXED_WORD_SETS_WARNING_KEY), "This session mixes runs with word sets in different languages. The class figures pool them; the sets are not translations of each other, so compare with care.")
     assert.equal(lookup(de, MIXED_WORD_SETS_WARNING_KEY), "Diese Sitzung mischt Durchgänge mit Wortsätzen in verschiedenen Sprachen. Die Klassengrafiken fassen sie zusammen; die Wortsätze sind keine Übersetzungen voneinander, deshalb bitte vorsichtig vergleichen.")
     // the title is the one every methods block has, the same words as the truth effect's in every language
-    for (const locale of ["en", "de", "fr", "es", "it", "pt-BR", "pl", "ja"]) {
+    for (const locale of ["en", "de", "fr", "es", "it", "pt-BR", "pl", "tr", "ja"]) {
         const messages = readMessages(locale)
         assert.equal(lookup(messages, "pages.instructorSession.results.presenter.labels.teMethodsTitle"), lookup(messages, "pages.instructorSession.results.presenter.labels.ecMethodsTitle"), locale)
     }

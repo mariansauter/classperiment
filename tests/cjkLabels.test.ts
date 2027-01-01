@@ -25,7 +25,7 @@ test("labels: no text of the live languages in Latin script counts as CJK, so no
         if (typeof node === "string") assert.equal(hasCjk(node.replace(/\u5929\u6587\u5b66 (ZH|JA) 1/g, "")), false, key)
         else if (node && typeof node === "object") for (const [name, value] of Object.entries(node)) walk(value, `${key}.${name}`)
     }
-    for (const locale of ["en", "de", "fr", "es", "it", "pt-BR", "pl"]) {
+    for (const locale of ["en", "de", "fr", "es", "it", "pt-BR", "pl", "tr"]) {
         walk((JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "messages", `${locale}.json`), "utf8").replace(/^\ufeff/, "")) as { pages: { instructorSession: unknown } }).pages.instructorSession, locale)
     }
 })

@@ -5,8 +5,8 @@ import { joinSentences } from "./locale/sentences"
 
 // What search engines read (v0.22.0, Batch 7 module E; DECISIONS-B7 §6):
 // one origin, absolute hreflang links with x-default, a canonical link per
-// page, the sitemap and robots.txt. Live locales only (v1.1.0: en, de, fr,
-// es, pt-BR, it, pl and ja; the six further ones are indexed like en and de, their
+// page, the sitemap and robots.txt. Live locales only (v1.2.0: en, de, fr,
+// es, pt-BR, it, pl, tr and ja; the seven further ones are indexed like en and de, their
 // notice of an unverified translation changes nothing here): a preview
 // locale exists only in a preview build and never appears in hreflang or the
 // sitemap (its pages carry noindex, see [locale]/layout.tsx). Relative

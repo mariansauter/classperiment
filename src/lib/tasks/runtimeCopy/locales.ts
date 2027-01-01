@@ -1323,7 +1323,7 @@ export const RUNTIME_COPY_MANIFEST: Record<string, RuntimeCopyManifestEntry> = {
         ]
     },
     "tr": {
-        status: "preview",
+        status: "live",
         sharedComplete: true,
         tasks: [
             "affect_misattribution",

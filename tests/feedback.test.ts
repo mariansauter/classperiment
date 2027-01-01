@@ -44,9 +44,9 @@ test("rejects wrong type, locale, viewport, touch and page shapes", () => {
     assert.ok(!(ENABLED_LOCALES as readonly string[]).includes("fr-XA"))
     assert.equal(validateFeedbackInput({ ...valid, locale: "xx" }), null)
     assert.equal(validateFeedbackInput({ ...valid, locale: "zz" }), null)
-    assert.equal(validateFeedbackInput({ ...valid, locale: "tr" }), null)
+    assert.equal(validateFeedbackInput({ ...valid, locale: "el" }), null)
     // v0.23: the live languages are routed in production, so their pages' feedback is accepted
-    for (const code of ["fr", "es", "it", "pt-BR", "pl", "ja"]) assert.equal(validateFeedbackInput({ ...valid, locale: code })?.locale, code, code)
+    for (const code of ["fr", "es", "it", "pt-BR", "pl", "tr", "ja"]) assert.equal(validateFeedbackInput({ ...valid, locale: code })?.locale, code, code)
     assert.equal(validateFeedbackInput({ ...valid, locale: "" }), null)
     assert.equal(validateFeedbackInput({ ...valid, locale: 7 }), null)
     assert.equal(validateFeedbackInput({ ...valid, locale: undefined }), null)

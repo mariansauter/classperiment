@@ -16,8 +16,8 @@ import { runtimeCopyLocaleFor } from "../../src/lib/tasks/runtimeCopy/index"
 //   JSON.parse, for the tests that walk into it by property
 // - BASE_LOCALES: en and de, the languages every text is written in first
 //   (content rules: complete files, inline texts)
-// - LIVE_LOCALES: the locales a production build routes (v1.1.0: en, de, fr,
-//   es, pt-BR, it, pl, ja), for routing and search-engine rules
+// - LIVE_LOCALES: the locales a production build routes (v1.2.0: en, de, fr,
+//   es, pt-BR, it, pl, tr, ja), for routing and search-engine rules
 // - ALL_LOCALES: every registered locale, preview and pseudo included (key
 //   existence, through loadMerged)
 // - RUNTIME_COPY_LOCALES: every registered locale with its own runtime

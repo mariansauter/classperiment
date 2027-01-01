@@ -15,7 +15,7 @@ import { getTaskDefinition, taskVersionForConfig } from "../src/lib/tasks/taskMe
 // serverStoreAutoPublish.test.ts, the rules in autoPublishRules.test.ts.
 
 const read = (file: string) => fs.readFileSync(path.join(process.cwd(), file), "utf8")
-const LOCALES = ["en", "de", "fr", "es", "it", "pt-BR", "pl", "ja"] as const
+const LOCALES = ["en", "de", "fr", "es", "it", "pt-BR", "pl", "tr", "ja"] as const
 type Tree = { [key: string]: Tree | string }
 const messages = (code: string) => JSON.parse(read(`messages/${code}.json`)) as { pages: Tree }
 const at = (tree: Tree, dotted: string): unknown => dotted.split(".").reduce<unknown>((node, key) => (node && typeof node === "object" ? (node as Tree)[key] : undefined), tree)
@@ -100,7 +100,7 @@ test("the rankings CSV keeps its twelve columns", () => {
     assert.deepEqual([rows[0].country, rows[0].institution, rows[0].publishedAt], ["ZZ", "", "2026-12-01T00:00:00.000Z"])
 })
 
-test("the texts: every key in eight languages, the approved names in German and English", () => {
+test("the texts: every key in nine languages, the approved names in German and English", () => {
     const keys = [
         ...["label", "help", "research", "researchLink"].map((key) => `instructor.selected.autoPublish.${key}`),
         ...["pending", "offButton", "published", "viewButton", "unpublishButton", "addInstitutionButton", "held", "tooFew", "offNote", "linkHint", "linkLabel", "copyLinkButton", "addInstitutionHint"].map((key) => `instructorSession.publish.auto.${key}`),

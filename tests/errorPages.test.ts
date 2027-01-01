@@ -6,15 +6,15 @@ import test from "node:test"
 import { GLOBAL_ERROR_TEXTS, globalErrorLocale } from "../src/lib/globalErrorTexts"
 
 // v0.26 (LANG-9): localised not-found and error pages instead of Next's
-// English defaults, in all eight languages
+// English defaults, in all nine languages
 
 type Tree = { [key: string]: string | Tree }
-const LOCALES = ["en", "de", "fr", "es", "it", "pt-BR", "pl", "ja"] as const
+const LOCALES = ["en", "de", "fr", "es", "it", "pt-BR", "pl", "ja", "tr"] as const
 const KEYS = ["notFoundTitle", "notFoundText", "errorTitle", "errorText", "retry", "home"]
 const read = (file: string) => fs.readFileSync(path.resolve(process.cwd(), file), "utf8").replace(/^﻿/, "")
 const errorPages = (locale: string) => ((JSON.parse(read(`messages/${locale}.json`)) as Tree).common as Tree).errorPages as Record<string, string>
 
-test("error pages: the texts exist in all eight languages, plain in English and German, machine drafts in the six further ones", () => {
+test("error pages: the texts exist in all nine languages, plain in English and German, machine drafts in the seven further ones", () => {
     for (const locale of LOCALES) {
         const texts = errorPages(locale)
         assert.deepEqual(Object.keys(texts), KEYS, locale)
@@ -23,7 +23,7 @@ test("error pages: the texts exist in all eight languages, plain in English and 
     for (const locale of ["en", "de"]) {
         for (const key of KEYS) assert.doesNotMatch(errorPages(locale)[key], /—|–| - /, `${locale}: ${key}`)
     }
-    for (const locale of ["fr", "es", "it", "pt-BR", "pl", "ja"]) {
+    for (const locale of ["fr", "es", "it", "pt-BR", "pl", "ja", "tr"]) {
         const status = JSON.parse(read(`scripts/i18n/status/${locale}.status.json`)) as Record<string, string>
         for (const key of KEYS) assert.equal(status[`common.errorPages.${key}`], "machine-draft", `${locale}: ${key}`)
     }
@@ -47,7 +47,8 @@ test("error pages: the last-resort page takes the address's language, else the b
     assert.equal(globalErrorLocale("/pl/try/flanker", "de-DE"), "pl")
     assert.equal(globalErrorLocale("/xyz", "ja-JP"), "ja")
     // a language the site does not have: English
-    assert.equal(globalErrorLocale("/", "tr"), "en")
+    assert.equal(globalErrorLocale("/", "el"), "en")
+    assert.equal(globalErrorLocale("/", "tr-TR"), "tr")
     assert.equal(globalErrorLocale("", undefined), "en")
 })
 

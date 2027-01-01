@@ -64,7 +64,7 @@ function loadRegistry(root) {
 
 // Whether the import scripts may write this locale's files: a registered
 // locale that is neither a base locale (en and de are edited by hand) nor the
-// pseudo locale (no files). The live languages fr, es, it, pt-BR, pl and ja are
+// pseudo locale (no files). The live languages fr, es, it, pt-BR, pl, tr and ja are
 // proof-read live, so their corrections come in through the imports as the
 // preview texts did.
 function isImportableLocale(root, code) {

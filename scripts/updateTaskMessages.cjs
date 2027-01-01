@@ -132,7 +132,7 @@ const { taskDefinitions } = loadTsModule("src/lib/tasks/taskMetadata.ts")
 const { TASK_LIBRARY_CATEGORIES, taskLibraryInfo } = loadTsModule("src/lib/tasks/taskLibrary.ts")
 const { LOCALE_REGISTRY, BASE_LOCALES } = loadTsModule("src/lib/locale/registry.ts")
 // full mode for the base locales (en, de), sparse for every other one, live
-// (fr, es, it, pt-BR since v0.23, pl, ja since v1.1.0) or preview
+// (fr, es, it, pt-BR since v0.23, pl, ja since v1.1.0, tr since v1.2.0) or preview
 const isFullLocale = (info) => BASE_LOCALES.includes(info.code)
 
 // The task-text map of a locale (scripts/i18n/tasks/<code>.cjs), or null.

@@ -7,7 +7,7 @@ import { ENABLED_LOCALES, resolveAppLocale, type AppLocale } from "@/lib/locale"
 // /en/news/feed.xml), built from the same entries as the page. Static: the
 // entries are data in the repository and change only with a release. Only
 // the locales this build routes exist (production: the live ones, en, de,
-// fr, es, pt-BR, it, pl and ja); any other segment is a 404 (v0.22.0; before,
+// fr, es, pt-BR, it, pl, tr and ja); any other segment is a 404 (v0.22.0; before,
 // /fr/news/feed.xml gave the English feed).
 export const dynamic = "force-static"
 export const dynamicParams = false

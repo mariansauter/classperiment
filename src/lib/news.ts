@@ -117,14 +117,14 @@ export const NEWS_ENTRIES: readonly NewsEntry[] = [
     {
         id: "2027-01-01-polish-and-japanese",
         date: "2027-01-01",
-        version: "v1.1.0",
+        version: "v1.2.0",
         title: {
-            en: "Two new languages: Polish and Japanese",
-            de: "Zwei neue Sprachen: Polnisch und Japanisch"
+            en: "Three new languages: Polish, Japanese and Turkish",
+            de: "Drei neue Sprachen: Polnisch, Japanisch und Türkisch"
         },
         summary: {
-            en: "Classperiment now also runs in Polish and Japanese. The pages, the texts inside all 89 tasks and the word material are translated. As with the four languages from November, the translations were made by machine and have not been proof-read by native speakers yet; each of these pages says so. If you teach in Polish or Japanese and trip over an odd phrase, a short mail helps me a lot.",
-            de: "Classperiment gibt es jetzt auch auf Polnisch und Japanisch. Übersetzt sind die Seiten, die Texte in allen 89 Aufgaben und das Wortmaterial. Wie bei den vier Sprachen aus dem November sind die Übersetzungen maschinell entstanden und noch nicht von Muttersprachlern gegengelesen, das steht auch auf jeder dieser Seiten. Wer auf Polnisch oder Japanisch lehrt und über eine schiefe Formulierung stolpert: Eine kurze Mail hilft mir sehr."
+            en: "Classperiment now also runs in Polish, Japanese and Turkish. The pages, the texts inside all 89 tasks and the word material are translated. As with the four languages from November, the translations were made by machine and have not been proof-read by native speakers yet; each of these pages says so. If you teach in Polish, Japanese or Turkish and trip over an odd phrase, a short mail helps me a lot.",
+            de: "Classperiment gibt es jetzt auch auf Polnisch, Japanisch und Türkisch. Übersetzt sind die Seiten, die Texte in allen 89 Aufgaben und das Wortmaterial. Wie bei den vier Sprachen aus dem November sind die Übersetzungen maschinell entstanden und noch nicht von Muttersprachlern gegengelesen, das steht auch auf jeder dieser Seiten. Wer auf Polnisch, Japanisch oder Türkisch lehrt und über eine schiefe Formulierung stolpert: Eine kurze Mail hilft mir sehr."
         }
     },
     {

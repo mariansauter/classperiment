@@ -28,9 +28,9 @@ test("every entry has exactly the LocaleInfo fields, with values of the right ki
     // v0.22.0 (Batch 7, X2): invariants instead of today's code list, so a
     // further preview language is a registry row and nothing else. The live
     // set stays literal: production routes exactly these (v0.23: en, de, fr,
-    // es, pt-BR, it; v1.1.0: pl, ja).
+    // es, pt-BR, it; v1.1.0: pl, ja; v1.2.0: tr).
     assert.deepEqual(codes.slice(0, 2), ["en", "de"], "en and de come first")
-    assert.deepEqual(codes.filter((code) => (LOCALE_REGISTRY[code].status as string) === "live"), ["en", "de", "fr", "es", "pt-BR", "it", "pl", "ja"])
+    assert.deepEqual(codes.filter((code) => (LOCALE_REGISTRY[code].status as string) === "live"), ["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja"])
     assert.equal(new Set(codes.map((code) => code.toLowerCase())).size, codes.length, "codes are unique")
     assert.deepEqual(codes.filter((code) => LOCALE_REGISTRY[code].status === "pseudo"), ["fr-XA"], "exactly one pseudo row")
     for (const [code, info] of entries) {
@@ -59,13 +59,13 @@ test("every entry has exactly the LocaleInfo fields, with values of the right ki
     }
 })
 
-test("en, de, fr, es, pt-BR, it, pl and ja are the live locales (the six further ones unverified), en and de the base locales with today's values; fr-XA the pseudo locale", () => {
-    assert.deepEqual([...LIVE_LOCALES], ["en", "de", "fr", "es", "pt-BR", "it", "pl", "ja"])
+test("en, de, fr, es, pt-BR, it, pl, tr and ja are the live locales (the seven further ones unverified), en and de the base locales with today's values; fr-XA the pseudo locale", () => {
+    assert.deepEqual([...LIVE_LOCALES], ["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja"])
     assert.deepEqual([...BASE_LOCALES], ["en", "de"])
     assert.equal(DEFAULT_LOCALE, "en")
     assert.deepEqual(entries.filter(([, info]) => info.status === "live").map(([code]) => code), [...LIVE_LOCALES])
-    // v0.23 (owner decision of 2026-11-13; pl and ja: 2027-01-01): live with the notice of an unverified translation
-    for (const code of ["fr", "es", "pt-BR", "it", "pl", "ja"] as const) {
+    // v0.23 (owner decision of 2026-11-13; pl, ja and tr: 2027-01-01): live with the notice of an unverified translation
+    for (const code of ["fr", "es", "pt-BR", "it", "pl", "tr", "ja"] as const) {
         assert.equal(LOCALE_REGISTRY[code].status, "live", code)
         assert.equal(LOCALE_REGISTRY[code].verified, false, code)
     }
@@ -80,7 +80,7 @@ test("en, de, fr, es, pt-BR, it, pl and ja are the live locales (the six further
     assert.deepEqual([de.bcp47, de.numberTag, de.nativeName, de.flag, de.decimal, de.pValue, de.percentSpace, de.csvFlavour, de.mediaLocale, de.legal],
         ["de", "de-DE", "Deutsch", "de", ",", "dgps", NBSP, "semicolon", "de", true])
     // only en and de keep a flag; further locales have no reviewed legal pages and no own recordings
-    for (const code of ["fr", "es", "pt-BR", "it", "pl", "ja", "fr-XA"] as const) {
+    for (const code of ["fr", "es", "pt-BR", "it", "pl", "tr", "ja", "fr-XA"] as const) {
         assert.equal(LOCALE_REGISTRY[code].flag, null, code)
         assert.equal(LOCALE_REGISTRY[code].legal, false, code)
         assert.equal(LOCALE_REGISTRY[code].mediaLocale, "en", code)
@@ -170,6 +170,6 @@ test("registry.ts is pure data: no imports, no process, loadable the way scripts
     vm.runInNewContext(transpiled, sandbox, { filename: file })
     const loaded = sandbox.module.exports as { LOCALE_REGISTRY: Record<string, LocaleInfo>; LIVE_LOCALES: readonly string[]; BASE_LOCALES: readonly string[] }
     assert.deepEqual(Object.keys(loaded.LOCALE_REGISTRY), codes)
-    assert.deepEqual([...loaded.LIVE_LOCALES], ["en", "de", "fr", "es", "pt-BR", "it", "pl", "ja"])
+    assert.deepEqual([...loaded.LIVE_LOCALES], ["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja"])
     assert.deepEqual([...loaded.BASE_LOCALES], ["en", "de"])
 })

@@ -100,7 +100,7 @@ do.
 ## Adding a language
 
 1. The language must be in `src/lib/locale/registry.ts` with status
-   `preview` (or `live`: fr, es, it and pt-BR since v0.23, pl and ja since v1.1). The pseudo
+   `preview` (or `live`: fr, es, it and pt-BR since v0.23, pl and ja since v1.1, tr since v1.2). The pseudo
    locale `fr-XA` never has files. Only en and de are bundled with every
    page; every other language, live or preview, is loaded on demand, file
    by file: a task page fetches the shared table and its task's block and
@@ -294,7 +294,7 @@ node scripts/i18n/contentReport.cjs [--locale fr]
   Warnings: French typography (a narrow no-break space before `; : ! ? %`)
   and a length far from English. en and de (edited by hand) and the
   pseudo locale are refused; the further languages are accepted, live ones
-  (fr, es, it, pt-BR, proof-read live since v0.23; pl and ja since v1.1) as well as previews.
+  (fr, es, it, pt-BR, proof-read live since v0.23; pl and ja since v1.1; tr since v1.2) as well as previews.
 - **What the import writes:** the page modules in English's shape, the feed
   overlay, the wishlist overlay (merged into the existing one, so a file with
   a few wishes keeps the others), the registration in `src/content/index.ts`

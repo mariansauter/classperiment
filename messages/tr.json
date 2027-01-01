@@ -262,7 +262,7 @@
         "title": "Bilmekte fayda var",
         "items": {
           "duration": "Varsayılan ayarlarla görev, türüne göre yarım dakika ile yaklaşık altı dakika arasında sürer. Tahmini süre her görevin yanında yazar.",
-          "languages": "İngilizce ve Almanca kullanılabilir. Fransızca, İspanyolca, İtalyanca ve Brezilya Portekizcesi yenidir, son okumaları henüz yapılmadı.",
+          "languages": "İngilizce ve Almanca kullanılabilir. Türkçe, Fransızca, İspanyolca, İtalyanca, Brezilya Portekizcesi, Lehçe ve Japonca yenidir, son okumaları henüz yapılmadı.",
           "devices": "Telefon, tablet ya da dizüstü bilgisayarda, tarayıcıda çalışır.",
           "csv": "Sonuçları CSV dosyası olarak dışa aktarabilirsiniz.",
           "feedback": "Sorunuz ya da bir sorun mu var? Sayfanın altındaki geri bildirim bağlantısını kullanın."

@@ -165,7 +165,7 @@ test("import: validates, then writes the sparse messages, the task map keyed lik
 
 test("the imports write every further locale, live or preview; en, de, the pseudo locale and unknown codes are refused (v0.23)", () => {
     const { isImportableLocale } = require(exportScript) as { isImportableLocale(root: string, code: string): boolean }
-    for (const code of ["fr", "es", "it", "pt-BR", "pl", "ja"]) assert.equal(isImportableLocale(repo, code), true, `${code}: live and unverified, proof-read live through the imports`)
+    for (const code of ["fr", "es", "it", "pt-BR", "pl", "tr", "ja"]) assert.equal(isImportableLocale(repo, code), true, `${code}: live and unverified, proof-read live through the imports`)
     for (const code of ["en", "de", "fr-XA", "xx", "FR", "pt"]) assert.equal(isImportableLocale(repo, code), false, code)
 })
 

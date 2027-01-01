@@ -10,7 +10,8 @@ export const GLOBAL_ERROR_TEXTS = {
     it: { title: "Qualcosa è andato storto", text: "Non è stato possibile mostrare questa pagina. Riprova o vai alla pagina iniziale.", retry: "Riprova", home: "Vai alla pagina iniziale" },
     "pt-BR": { title: "Algo deu errado", text: "Não foi possível mostrar esta página. Tente de novo ou vá para a página inicial.", retry: "Tentar de novo", home: "Ir para a página inicial" },
     pl: { title: "Wystąpił błąd", text: "Nie udało się wyświetlić tej strony. Spróbuj ponownie albo przejdź do strony głównej.", retry: "Spróbuj ponownie", home: "Strona główna" },
-    ja: { title: "問題が発生しました", text: "このページを表示できませんでした。もう一度試すか、トップページに戻ってください。", retry: "もう一度試す", home: "トップページへ" }
+    ja: { title: "問題が発生しました", text: "このページを表示できませんでした。もう一度試すか、トップページに戻ってください。", retry: "もう一度試す", home: "トップページへ" },
+    tr: { title: "Bir hata oluştu", text: "Bu sayfa gösterilemedi. Yeniden deneyin ya da ana sayfaya dönün.", retry: "Yeniden dene", home: "Ana sayfaya dön" }
 } as const
 
 export type GlobalErrorLocale = keyof typeof GLOBAL_ERROR_TEXTS

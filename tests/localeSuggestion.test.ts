@@ -9,7 +9,7 @@ import { ENABLED_LOCALES, isTaskFlowPath, LOCALE_REGISTRY, LOCALE_SUGGESTION_TEX
 // the page in the device's language when the site has it and the page is in
 // another one (src/components/brand/LocaleSuggestion.tsx).
 
-const SITE = ["en", "de", "fr", "es", "pt-BR", "it", "pl", "ja", "fr-XA"]
+const SITE = ["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja", "fr-XA"]
 
 test("locale suggestion: the first device language the site has, unless it is the page's own", () => {
     // a French phone on the lecturer's German page
@@ -24,7 +24,7 @@ test("locale suggestion: the first device language the site has, unless it is th
     assert.equal(suggestedLocale("de", ["nl", "de", "en"], SITE), null)
     // a language the site does not have is skipped, the next one counts
     assert.equal(suggestedLocale("de", ["nl-NL", "es-MX"], SITE), "es")
-    assert.equal(suggestedLocale("de", ["nl", "tr"], SITE), null)
+    assert.equal(suggestedLocale("de", ["nl", "el"], SITE), null)
     // the old code of Hebrew, where the site has Hebrew
     assert.equal(suggestedLocale("en", ["iw-IL"], [...SITE, "he"]), "he")
     assert.equal(suggestedLocale("en", ["iw"], SITE), null)
@@ -40,18 +40,19 @@ test("locale suggestion: only routed languages are offered, never the pseudo loc
     assert.equal(suggestedLocale("en", ["fr-XA"], ["en", "fr-XA"]), null)
 })
 
-test("locale suggestion in a build without the preview variable (v1.1.0): the eight live languages can be offered, fr-XA never", () => {
+test("locale suggestion in a build without the preview variable (v1.2.0): the nine live languages can be offered, fr-XA never", () => {
     const routed = ENABLED_LOCALES
-    assert.deepEqual([...routed], ["en", "de", "fr", "es", "pt-BR", "it", "pl", "ja"])
+    assert.deepEqual([...routed], ["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja"])
     assert.equal(suggestedLocale("de", ["fr-FR", "fr"], routed), "fr")
     assert.equal(suggestedLocale("en", ["es-ES"], routed), "es")
     assert.equal(suggestedLocale("en", ["it-IT"], routed), "it")
     assert.equal(suggestedLocale("de", ["pt-PT"], routed), "pt-BR")
     assert.equal(suggestedLocale("en", ["pl-PL"], routed), "pl")
     assert.equal(suggestedLocale("de", ["ja-JP", "en"], routed), "ja")
+    assert.equal(suggestedLocale("en", ["tr-TR", "en"], routed), "tr")
     assert.equal(suggestedLocale("fr", ["de-DE"], routed), "de")
     assert.equal(suggestedLocale("en", ["fr-XA"], routed), "fr", "a pseudo tag is read as its base language")
-    assert.equal(suggestedLocale("de", ["nl", "tr"], routed), null)
+    assert.equal(suggestedLocale("de", ["nl", "el"], routed), null)
     // an English or German page with an English or German device: nothing, as before
     assert.equal(suggestedLocale("en", ["en-GB", "fr"], routed), null)
     assert.equal(suggestedLocale("de", ["de-AT", "fr"], routed), null)

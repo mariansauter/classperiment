@@ -10,7 +10,7 @@ import { DEFAULT_LOCALE, LOCALE_REGISTRY, type AppLocale } from "../locale/regis
 // query parameter) > the next-intl cookie cognimize_locale (not renamed: the
 // privacy page names it) > Accept-Language (by q, highest first) > English.
 // Only the locales this build routes count (production: the live ones, en,
-// de, fr, es, pt-BR, it, pl and ja); anything
+// de, fr, es, pt-BR, it, pl, tr and ja); anything
 // else, malformed or missing falls through to the next source. Never throws.
 
 export const LOCALE_COOKIE_NAME = "cognimize_locale"

@@ -21,7 +21,7 @@
 // 2. the build output (.next): every live locale has its prerendered routes
 //    (the news feed under .next/server/app/<locale>/ and in
 //    prerender-manifest.json), and no other registered locale has any
-//    (production: no /fr-XA; since v0.23 fr, es, pt-BR and it are live, since v1.1.0 pl and ja), unless --preview names it.
+//    (production: no /fr-XA; since v0.23 fr, es, pt-BR and it are live, since v1.1.0 pl and ja, since v1.2.0 tr), unless --preview names it.
 //
 // The locale list comes from src/lib/locale/registry.ts (import-free, loaded
 // like scripts/updateTaskMessages.cjs loads its data files: transpiled into a

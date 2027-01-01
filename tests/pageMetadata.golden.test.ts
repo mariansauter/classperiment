@@ -112,7 +112,7 @@ test("page metadata golden: the OpenGraph tags of teach and tutorials are unchan
         // the seed: absolute on teach, tutorials and news, RELATIVE on requests (ignored by search engines), none elsewhere
         assert.deepEqual(golden.pages[`/${locale}/requests`].seedLinks, ['<link rel="alternate" hrefLang="de" href="/de/requests"/>', '<link rel="alternate" hrefLang="en" href="/en/requests"/>'])
         assert.deepEqual(golden.pages[`/${locale}/privacy`].seedLinks, [])
-        // since v0.22.0; since v0.23 with the four further live locales, since v1.1.0 with pl and ja
+        // since v0.22.0; since v0.23 with the four further live locales, since v1.1.0 with pl and ja, since v1.2.0 with tr
         assert.deepEqual(buildAlternates("/requests", locale), {
             canonical: `https://classperiment.com/${locale}/requests`,
             languages: {
@@ -123,6 +123,7 @@ test("page metadata golden: the OpenGraph tags of teach and tutorials are unchan
                 "pt-BR": "https://classperiment.com/pt-BR/requests",
                 it: "https://classperiment.com/it/requests",
                 pl: "https://classperiment.com/pl/requests",
+                tr: "https://classperiment.com/tr/requests",
                 ja: "https://classperiment.com/ja/requests",
                 "x-default": "https://classperiment.com/en/requests"
             }

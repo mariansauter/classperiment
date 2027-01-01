@@ -4,7 +4,7 @@
 // files like this one through ts.transpileModule into a vm without `process`.
 //
 // Status: "live" locales are routed in every build (production: en, de, fr,
-// es, pt-BR and it since v0.23, pl and ja since v1.1.0; the six further ones went live unverified,
+// es, pt-BR and it since v0.23, pl and ja since v1.1.0, tr since v1.2.0; the seven further ones went live unverified,
 // see `verified`). "preview" and "pseudo" locales are routed only in a build
 // that lists them in the preview variable (see enabled.ts); production never
 // sets it, so /fr-XA is a 404 there. The shape below is complete from v0.22.0 on:
@@ -308,7 +308,7 @@ export const LOCALE_REGISTRY = {
         verified: false,
         status: "live"
     },
-    // Turkish: a preview row since 2026-12-31. Address with siz. The percent sign stands
+    // Turkish: translated in the wave of 2026-12-31, live since v1.2.0 (unverified). Address with siz. The percent sign stands
     // before the number in Turkish (%95): the registry has no field for that yet. ğ, ş and İ
     // come from the latin-ext font files (the rule html:lang(tr) in globals.css).
     tr: {
@@ -337,7 +337,7 @@ export const LOCALE_REGISTRY = {
         dir: "ltr",
         legal: false,
         verified: false,
-        status: "preview"
+        status: "live"
     },
     // Mandarin Chinese in simplified characters: a preview row since 2026-12-31. System
     // fonts only (src/fonts/scripts.ts, hans). The aliases send zh, zh-Hans and zh-SG here;
@@ -527,7 +527,7 @@ export const LOCALE_REGISTRY = {
 export type AppLocale = keyof typeof LOCALE_REGISTRY
 
 // The live locales: status "live", in registry order (en, de, fr, es, pt-BR,
-// it, pl, ja). A production build routes exactly these; the sitemap, hreflang and
+// it, pl, tr, ja). A production build routes exactly these; the sitemap, hreflang and
 // robots.txt list them (src/lib/seo.ts).
 export type LiveLocale = { [K in AppLocale]: (typeof LOCALE_REGISTRY)[K]["status"] extends "live" ? K : never }[AppLocale]
 export const LIVE_LOCALES: readonly LiveLocale[] = (Object.keys(LOCALE_REGISTRY) as AppLocale[]).filter(

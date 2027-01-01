@@ -130,7 +130,7 @@ export function materialNoticeFor(taskName: string, uiLocale: string, sessionLan
 
 // The language a task's badge names in the catalogue and on the
 // instructions screen, or null. Only a UI locale other than en and de gets
-// one (since v0.23 also in production, on the fr, es, it and pt-BR pages, since v1.1.0 on pl and ja),
+// one (since v0.23 also in production, on the fr, es, it and pt-BR pages, since v1.1.0 on pl and ja, since v1.2.0 on tr),
 // and only for a task whose words come in another language (its material falls
 // back); neutral material and language-tagged shapes get none. v0.25: with
 // the session's material language (decision 5; the create page's choice, a
