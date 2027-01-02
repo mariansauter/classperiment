@@ -115,6 +115,19 @@ export function formatNewsDate(date: string, locale: AppLocale): string {
 
 export const NEWS_ENTRIES: readonly NewsEntry[] = [
     {
+        id: "2027-01-02-hungarian",
+        date: "2027-01-02",
+        version: "v1.3.0",
+        title: {
+            en: "New language: Hungarian",
+            de: "Neue Sprache: Ungarisch"
+        },
+        summary: {
+            en: "Classperiment now also runs in Hungarian. The pages, the texts inside all 89 tasks and the word material are translated. As with the other new languages, the translation was made by machine and has not been proof-read by a native speaker yet; each of these pages says so. If you teach in Hungarian and trip over an odd phrase, a short mail helps me a lot.",
+            de: "Classperiment gibt es jetzt auch auf Ungarisch. Übersetzt sind die Seiten, die Texte in allen 89 Aufgaben und das Wortmaterial. Wie bei den anderen neuen Sprachen ist die Übersetzung maschinell entstanden und noch nicht von Muttersprachlern gegengelesen, das steht auch auf jeder dieser Seiten. Wer auf Ungarisch lehrt und über eine schiefe Formulierung stolpert: Eine kurze Mail hilft mir sehr."
+        }
+    },
+    {
         id: "2027-01-01-polish-and-japanese",
         date: "2027-01-01",
         version: "v1.2.0",

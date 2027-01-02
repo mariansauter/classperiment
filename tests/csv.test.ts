@@ -82,8 +82,8 @@ test("export routes read the explicit parameter only, among the locales this bui
     // v0.23: fr, es, it and pt-BR are live, so a build without the preview
     // variable routes them and their pages get their registry flavour
     // (semicolon and a decimal comma, as German)
-    for (const code of ["fr", "es", "it", "pt-BR", "pl", "tr"]) assert.equal(exportCsvFlavour(code), "semicolon", code)
-    // v1.1.0 and v1.2.0: pl, tr and ja are live too; Japanese writes a decimal point, as English
+    for (const code of ["fr", "es", "it", "pt-BR", "pl", "tr", "hu"]) assert.equal(exportCsvFlavour(code), "semicolon", code)
+    // v1.1.0 to v1.3.0: pl, tr, ja and hu are live too; Japanese writes a decimal point, as English
     assert.equal(exportCsvFlavour("ja"), "comma")
     assert.equal(exportCsvFlavour("el"), "comma", "a preview locale this build does not route: comma, whatever its registry row says")
     assert.equal(exportCsvFlavour("xx"), "comma", "an unknown code: comma")

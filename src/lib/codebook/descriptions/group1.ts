@@ -409,8 +409,8 @@ const AFFECTIVE_PRIMING: TaskColumnDescriptions = {
             de: "Die Tastenbelegung des Durchlaufs: \"positiveLeft\" (F oder der linke Knopf für positiv, J oder der rechte für negativ) oder \"positiveRight\" (umgekehrt). Leer, wenn nicht aufgezeichnet."
         },
         materialVersion: {
-            en: "The word set used, by material language: \"de-1\", \"en-1\", \"fr-1\", \"es-1\", \"it-1\", \"pt-BR-1\", \"el-1\", \"pl-1\", \"tr-1\", \"zh-1\", \"ja-1\", \"ar-1\", \"fa-1\" or \"he-1\" (\"de-1\" when not recorded).",
-            de: "Das verwendete Wortmaterial nach Materialsprache: \"de-1\", \"en-1\", \"fr-1\", \"es-1\", \"it-1\", \"pt-BR-1\", \"el-1\", \"pl-1\", \"tr-1\", \"zh-1\", \"ja-1\", \"ar-1\", \"fa-1\" oder \"he-1\" (\"de-1\", wenn nicht aufgezeichnet)."
+            en: "The word set used, by material language: \"de-1\", \"en-1\", \"fr-1\", \"es-1\", \"it-1\", \"pt-BR-1\", \"el-1\", \"pl-1\", \"tr-1\", \"zh-1\", \"ja-1\", \"ar-1\", \"fa-1\", \"he-1\" or \"hu-1\" (\"de-1\" when not recorded).",
+            de: "Das verwendete Wortmaterial nach Materialsprache: \"de-1\", \"en-1\", \"fr-1\", \"es-1\", \"it-1\", \"pt-BR-1\", \"el-1\", \"pl-1\", \"tr-1\", \"zh-1\", \"ja-1\", \"ar-1\", \"fa-1\", \"he-1\" oder \"hu-1\" (\"de-1\", wenn nicht aufgezeichnet)."
         },
         uiLanguage: {
             en: "The page language of the run, as a language code such as \"en\" or \"de\". Empty when not recorded.",
@@ -449,8 +449,8 @@ const EC_LOG = {
     de: "Ein Code je Element in der gezeigten Reihenfolge, durch \"|\" getrennt: das Element, die Antwort, \"r\", wenn das Element nach einer Unterbrechung erneut gezeigt wurde, und nach einer Antwort \"@\" mit der Zeit ab Erscheinen des Elements in ganzen Millisekunden. Die Antwort ist die Bewertung mit Vorzeichen (+1, 0, -2), \"t\" für keine Antwort in der Zeit oder \"x\" für ein Element, das durch eine zweite Unterbrechung ungültig wurde."
 }
 const EC_NAMES = {
-    en: "R Ranu, T Tovi, L Lefa, M Meko, S Suna, V Vepi (in the Spanish set L Lepa and M Mebo, in the Polish set R Rilu and M Mebo, in the Turkish set M Mepo and S Suta, in the Japanese set M Mupe and S Semu; in the Arabic set R رالو (Ralu), T تيشا (Tisha), L لوغي (Lughi), M موكي (Muki), S سوتا (Suta) and V فيزو (Vizo), in the Persian set R رافو (Rafu), T تیسی (Tisi), L لادو (Ladu), M موکی (Muki), S سانو (Sanu) and V واپی (Vapi), in the Hebrew set R ריגי (Rigi), T טולו (Tolu), L לוגה (Luga), M מיבו (Mibo), S סוזה (Suza) and V ויטי (Viti))",
-    de: "R Ranu, T Tovi, L Lefa, M Meko, S Suna, V Vepi (im spanischen Material L Lepa und M Mebo, im polnischen R Rilu und M Mebo, im türkischen M Mepo und S Suta, im japanischen M Mupe und S Semu; im arabischen R رالو (Ralu), T تيشا (Tisha), L لوغي (Lughi), M موكي (Muki), S سوتا (Suta) und V فيزو (Vizo), im persischen R رافو (Rafu), T تیسی (Tisi), L لادو (Ladu), M موکی (Muki), S سانو (Sanu) und V واپی (Vapi), im hebräischen R ריגי (Rigi), T טולו (Tolu), L לוגה (Luga), M מיבו (Mibo), S סוזה (Suza) und V ויטי (Viti))"
+    en: "R Ranu, T Tovi, L Lefa, M Meko, S Suna, V Vepi (in the Spanish set L Lepa and M Mebo, in the Polish set R Rilu and M Mebo, in the Turkish set M Mepo and S Suta, in the Japanese set M Mupe and S Semu; in the Arabic set R رالو (Ralu), T تيشا (Tisha), L لوغي (Lughi), M موكي (Muki), S سوتا (Suta) and V فيزو (Vizo), in the Persian set R رافو (Rafu), T تیسی (Tisi), L لادو (Ladu), M موکی (Muki), S سانو (Sanu) and V واپی (Vapi), in the Hebrew set R ריגי (Rigi), T טולו (Tolu), L לוגה (Luga), M מיבו (Mibo), S סוזה (Suza) and V ויטי (Viti), in the Hungarian set T Tovo, M Mebo and S Sigu)",
+    de: "R Ranu, T Tovi, L Lefa, M Meko, S Suna, V Vepi (im spanischen Material L Lepa und M Mebo, im polnischen R Rilu und M Mebo, im türkischen M Mepo und S Suta, im japanischen M Mupe und S Semu; im arabischen R رالو (Ralu), T تيشا (Tisha), L لوغي (Lughi), M موكي (Muki), S سوتا (Suta) und V فيزو (Vizo), im persischen R رافو (Rafu), T تیسی (Tisi), L لادو (Ladu), M موکی (Muki), S سانو (Sanu) und V واپی (Vapi), im hebräischen R ריגי (Rigi), T טולו (Tolu), L לוגה (Luga), M מיבו (Mibo), S סוזה (Suza) und V ויטי (Viti), im ungarischen T Tovo, M Mebo und S Sigu)"
 }
 const EC_FOUR_NAMES = {
     en: "both names paired with pleasant and both paired with unpleasant words have a valid rating before and after the pairings",
@@ -501,8 +501,8 @@ const EVALUATIVE_CONDITIONING: TaskColumnDescriptions = {
     },
     columns: {
         materialVersion: {
-            en: "The names and words used, by material language: \"ec-word-de-v1\", \"ec-word-en-v1\", \"ec-word-fr-v1\", \"ec-word-es-v1\", \"ec-word-it-v1\", \"ec-word-pt-BR-v1\", \"ec-word-el-v1\", \"ec-word-pl-v1\", \"ec-word-tr-v1\", \"ec-word-zh-v1\", \"ec-word-ja-v1\", \"ec-word-ar-v1\", \"ec-word-fa-v1\" or \"ec-word-he-v1\" (\"ec-word-de-v1\" when not recorded).",
-            de: "Die verwendeten Namen und Wörter nach Materialsprache: \"ec-word-de-v1\", \"ec-word-en-v1\", \"ec-word-fr-v1\", \"ec-word-es-v1\", \"ec-word-it-v1\", \"ec-word-pt-BR-v1\", \"ec-word-el-v1\", \"ec-word-pl-v1\", \"ec-word-tr-v1\", \"ec-word-zh-v1\", \"ec-word-ja-v1\", \"ec-word-ar-v1\", \"ec-word-fa-v1\" oder \"ec-word-he-v1\" (\"ec-word-de-v1\", wenn nicht aufgezeichnet)."
+            en: "The names and words used, by material language: \"ec-word-de-v1\", \"ec-word-en-v1\", \"ec-word-fr-v1\", \"ec-word-es-v1\", \"ec-word-it-v1\", \"ec-word-pt-BR-v1\", \"ec-word-el-v1\", \"ec-word-pl-v1\", \"ec-word-tr-v1\", \"ec-word-zh-v1\", \"ec-word-ja-v1\", \"ec-word-ar-v1\", \"ec-word-fa-v1\", \"ec-word-he-v1\" or \"ec-word-hu-v1\" (\"ec-word-de-v1\" when not recorded).",
+            de: "Die verwendeten Namen und Wörter nach Materialsprache: \"ec-word-de-v1\", \"ec-word-en-v1\", \"ec-word-fr-v1\", \"ec-word-es-v1\", \"ec-word-it-v1\", \"ec-word-pt-BR-v1\", \"ec-word-el-v1\", \"ec-word-pl-v1\", \"ec-word-tr-v1\", \"ec-word-zh-v1\", \"ec-word-ja-v1\", \"ec-word-ar-v1\", \"ec-word-fa-v1\", \"ec-word-he-v1\" oder \"ec-word-hu-v1\" (\"ec-word-de-v1\", wenn nicht aufgezeichnet)."
         },
         valenceOrder: {
             en: "The word group of the three name pairs of namePairs, in their order: one of \"PUN\", \"PNU\", \"UPN\", \"UNP\", \"NPU\", \"NUP\" (P pleasant, U unpleasant, N neutral). Empty without a valid assignment.",
@@ -1095,8 +1095,8 @@ const IAT_FLOWERS_INSECTS: TaskColumnDescriptions = {
             unit: "count"
         },
         materialSet: {
-            en: "The word set used, by material language: \"de-1\", \"en-1\", \"fr-1\", \"es-1\", \"it-1\", \"pt-BR-1\", \"el-1\", \"pl-1\", \"tr-1\", \"zh-1\", \"ja-1\", \"ar-1\", \"fa-1\" or \"he-1\" (\"de-1\" when not recorded).",
-            de: "Das verwendete Wortmaterial nach Materialsprache: \"de-1\", \"en-1\", \"fr-1\", \"es-1\", \"it-1\", \"pt-BR-1\", \"el-1\", \"pl-1\", \"tr-1\", \"zh-1\", \"ja-1\", \"ar-1\", \"fa-1\" oder \"he-1\" (\"de-1\", wenn nicht aufgezeichnet)."
+            en: "The word set used, by material language: \"de-1\", \"en-1\", \"fr-1\", \"es-1\", \"it-1\", \"pt-BR-1\", \"el-1\", \"pl-1\", \"tr-1\", \"zh-1\", \"ja-1\", \"ar-1\", \"fa-1\", \"he-1\" or \"hu-1\" (\"de-1\" when not recorded).",
+            de: "Das verwendete Wortmaterial nach Materialsprache: \"de-1\", \"en-1\", \"fr-1\", \"es-1\", \"it-1\", \"pt-BR-1\", \"el-1\", \"pl-1\", \"tr-1\", \"zh-1\", \"ja-1\", \"ar-1\", \"fa-1\", \"he-1\" oder \"hu-1\" (\"de-1\", wenn nicht aufgezeichnet)."
         },
         uiLanguage: {
             en: "The page language of the run, as a language code such as \"en\" or \"de\". Empty when not recorded.",

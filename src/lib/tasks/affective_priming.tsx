@@ -151,7 +151,7 @@ const CategoryLabel = ({ side, mapping }: { side: AfpSide; mapping: AfpKeyMappin
 const WORD_CLASS = "text-[40px] font-semibold leading-none text-foreground"
 
 const InstructionsComp = () => {
-    // the word set of the page's language (en, fr, es, it, pt, el, pl, tr, zh, ja, ar, fa, he), else the German one (de-1)
+    // the word set of the page's language (en, fr, es, it, pt, el, pl, tr, zh, ja, ar, fa, he, hu), else the German one (de-1)
     const material = afpMaterialFor(useMaterialLocale("affective_priming"))
     return (
         <div className="space-y-4">

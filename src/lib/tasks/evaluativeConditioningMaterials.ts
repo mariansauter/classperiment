@@ -43,6 +43,12 @@
 //   ec-word-fa-v1: Rafu, Tisi, Ladu, Muki, Sanu, Vapi, practice Daku
 //   ec-word-he-v1: Rigi, Tolu, Luga, Mibo, Suza, Viti, practice Daku
 //
+// January 2027: Hungarian as delivered (internal/lang-wave/hu/material/
+// evaluative_conditioning/hu.json and hu.notes.md): twelve own, unnormed words; the
+// German names, but for those that remind of a Hungarian word; not yet read by a
+// native speaker:
+//   ec-word-hu-v1: T Tovo, M Mebo, S Sigu
+//
 // A page in one of these languages runs its own set; every other page keeps
 // the German set with the "Task language" notice. The class result keeps the
 // versions apart where words are counted (the word check per word).
@@ -104,7 +110,8 @@ export const EC_MATERIAL_VERSIONS = {
     ja: "ec-word-ja-v1",
     ar: "ec-word-ar-v1",
     fa: "ec-word-fa-v1",
-    he: "ec-word-he-v1"
+    he: "ec-word-he-v1",
+    hu: "ec-word-hu-v1"
 } as const
 
 export type EcMaterialLanguage = keyof typeof EC_MATERIAL_VERSIONS
@@ -266,9 +273,21 @@ export const EC_MATERIAL_HE: EcMaterial = {
     })
 }
 
+// Hungarian (own words, no norms)
+export const EC_MATERIAL_HU: EcMaterial = {
+    version: EC_MATERIAL_VERSIONS.hu,
+    names: { R: "Ranu", T: "Tovo", L: "Lefa", M: "Mebo", S: "Sigu", V: "Vepi" },
+    practiceName: "Daku",
+    words: wordsOf({
+        P: ["öröm", "barátság", "szeretet", "jókedv"],
+        U: ["veszekedés", "harag", "undor", "csalódás"],
+        N: ["asztal", "mappa", "kapcsoló", "szekrény"]
+    })
+}
+
 // the material registry's spec (src/lib/tasks/material): the German set on
 // every page without a set of its own (with the "Task language" notice), the
-// English and the twelve further sets on their own pages
+// English and the thirteen further sets on their own pages
 export const EC_MATERIAL_SPEC: TaskMaterialSpec<EcMaterial> = defineMaterialSpec<EcMaterial>({
     taskName: "evaluative_conditioning",
     kinds: ["words", "pictures"],
@@ -286,7 +305,8 @@ export const EC_MATERIAL_SPEC: TaskMaterialSpec<EcMaterial> = defineMaterialSpec
         { language: "ja", version: EC_MATERIAL_VERSIONS.ja, material: EC_MATERIAL_JA },
         { language: "ar", version: EC_MATERIAL_VERSIONS.ar, material: EC_MATERIAL_AR },
         { language: "fa", version: EC_MATERIAL_VERSIONS.fa, material: EC_MATERIAL_FA },
-        { language: "he", version: EC_MATERIAL_VERSIONS.he, material: EC_MATERIAL_HE }
+        { language: "he", version: EC_MATERIAL_VERSIONS.he, material: EC_MATERIAL_HE },
+        { language: "hu", version: EC_MATERIAL_VERSIONS.hu, material: EC_MATERIAL_HU }
     ],
     fallback: "de",
     whenMissing: "fallback-badge",

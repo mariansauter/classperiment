@@ -308,7 +308,7 @@ test("a session with four colours explains itself with four: the result hint and
     // a task without a variant note keeps its note
     assert.equal(teachingNoteText({ teachingNote: "note", variantResultHintFor: () => true }, {}), "note")
     assert.equal(teachingNoteText(null, {}), "")
-    for (const locale of ["en", "de", "fr", "es", "it", "pt-BR", "pl", "tr", "ja"]) {
+    for (const locale of ["en", "de", "fr", "es", "it", "pt-BR", "pl", "tr", "ja", "hu"]) {
         const messages = JSON.parse(fs.readFileSync(path.join(process.cwd(), "messages", `${locale}.json`), "utf8"))
         const library = messages.tasks.library.color_report
         for (const [variant, standard] of [["variantResultHint", "resultHint"], ["variantTeachingNote", "teachingNote"]]) {

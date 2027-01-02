@@ -41,6 +41,9 @@
 //   font-ar-own-v1     no word with hamza or ta marbuta; the forms of alef count as one (foldArabic)
 //   font-fa-own-v1     an Arabic keyboard and a half-space cost nothing (foldPersian)
 //   font-he-own-v1     written without vowel points; final letters count as the ordinary ones (foldHebrew)
+// Hungarian (January 2027; internal/lang-wave/hu/material/font_size_jol/hu.json and
+// hu.notes.md): an own, unnormed pool by the same method; not yet read by a native speaker:
+//   font-hu-own-v1     letters a to z only (foldHungarian)
 // Every pool keeps the rules the recall depends on (tests/fontSizeJol.test.ts):
 // 24 + 2 distinct words after the recall's normalisation, no two within one
 // edit, the example word outside both lists and not within one edit, at most
@@ -60,7 +63,7 @@ import type { MaterialVariant, TaskMaterialSpec } from "./material/types"
 export type FsjSize = "small" | "large"
 
 // the material languages (the Brazilian pool: "pt")
-export type FsjLanguage = "de" | "en" | "fr" | "es" | "it" | "pt" | "el" | "pl" | "tr" | "zh" | "ja" | "ar" | "fa" | "he"
+export type FsjLanguage = "de" | "en" | "fr" | "es" | "it" | "pt" | "el" | "pl" | "tr" | "zh" | "ja" | "ar" | "fa" | "he" | "hu"
 
 export interface FsjMaterial {
     version: string
@@ -332,8 +335,24 @@ export const FSJ_MATERIAL_HE: FsjMaterial = {
     previewWord: "צלחת"
 }
 
+// Hungarian (hu.json, January 2027)
+export const FSJ_MATERIAL_HU: FsjMaterial = {
+    version: "font-hu-own-v1",
+    language: "hu",
+    words: [
+        "kavics", "sapka", "vonat", "gomba", "csomag", "medve", "torony", "csizma",
+        "doboz", "eper", "kulcs", "patak", "harang", "szobor", "kamion", "kefe",
+        "palota", "torta", "csavar", "hinta", "gyertya", "kakas", "szoknya", "vitorla"
+    ],
+    practice: [
+        { word: "sziget", size: "small" },
+        { word: "csont", size: "large" }
+    ],
+    previewWord: "tigris"
+}
+
 // the material registry's spec (src/lib/tasks/material): German (the
-// fallback), English, then the twelve further languages; a page without a
+// fallback), English, then the thirteen further languages; a page without a
 // variant of its own runs the German pool with the "Task language" notice
 export const FSJ_MATERIAL_SPEC: TaskMaterialSpec<FsjMaterial> = {
     taskName: "font_size_jol",
@@ -352,7 +371,8 @@ export const FSJ_MATERIAL_SPEC: TaskMaterialSpec<FsjMaterial> = {
         { language: "ja", version: FSJ_MATERIAL_JA.version, material: FSJ_MATERIAL_JA },
         { language: "ar", version: FSJ_MATERIAL_AR.version, material: FSJ_MATERIAL_AR },
         { language: "fa", version: FSJ_MATERIAL_FA.version, material: FSJ_MATERIAL_FA },
-        { language: "he", version: FSJ_MATERIAL_HE.version, material: FSJ_MATERIAL_HE }
+        { language: "he", version: FSJ_MATERIAL_HE.version, material: FSJ_MATERIAL_HE },
+        { language: "hu", version: FSJ_MATERIAL_HU.version, material: FSJ_MATERIAL_HU }
     ],
     fallback: "de",
     whenMissing: "fallback-badge",

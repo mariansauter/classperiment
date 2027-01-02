@@ -45,7 +45,7 @@ test("English and German words are there; every filled slot has a variant in the
 // their own words (the keys stay); a regional page gets its base language
 test("every language shows its own words (pt-BR the Portuguese ones, the pseudo locale the French ones); a language without words the English ones", () => {
     for (const { task, words, pick } of TABLES) {
-        for (const [locale, language] of [["en", "en"], ["de", "de"], ["fr", "fr"], ["es", "es"], ["it", "it"], ["pt-BR", "pt"], ["el", "el"], ["pl", "pl"], ["tr", "tr"], ["zh-CN", "zh"], ["ja", "ja"], ["ar", "ar"], ["fa", "fa"], ["he", "he"], ["fr-XA", "fr"]]) {
+        for (const [locale, language] of [["en", "en"], ["de", "de"], ["fr", "fr"], ["es", "es"], ["it", "it"], ["pt-BR", "pt"], ["el", "el"], ["pl", "pl"], ["tr", "tr"], ["zh-CN", "zh"], ["ja", "ja"], ["ar", "ar"], ["fa", "fa"], ["he", "he"], ["hu", "hu"], ["fr-XA", "fr"]]) {
             assert.ok(words[language], `${task}/${language}: own words`)
             assert.deepEqual(pick(locale), words[language], `${task}/${locale}`)
         }
@@ -77,15 +77,17 @@ test("no runtime-copy table of any locale changes a stimulus word (exact key or 
 // IZQUIERDA 196 px (RECHTS 217), the CORAZÓN box 251 px (FLOWER 252).
 test("the print of a longer stimulus word: none for English and German, the letters of the longest word otherwise", () => {
     const letters = (fit: Readonly<Record<string, string>> | null) => (fit ? Number(fit["--word-letters"]) : null)
-    const stroop = Object.fromEntries(["en", "de", "fr", "es", "it", "pt-BR", "pl", "tr", "ja"].map((locale) => [locale, letters(stroopWordFit(stroopWords(locale)))]))
-    assert.deepEqual(stroop, { en: null, de: null, fr: 5, es: null, it: 5, "pt-BR": 8, pl: 9, tr: 7, ja: null })
-    const leftRight = Object.fromEntries(["en", "de", "fr", "es", "it", "pt-BR", "pl", "tr", "ja"].map((locale) => [locale, letters(leftRightWordFit(leftRightWords(locale)))]))
-    assert.deepEqual(leftRight, { en: null, de: null, fr: null, es: 9, it: 8, "pt-BR": 8, pl: null, tr: null, ja: null })
+    const stroop = Object.fromEntries(["en", "de", "fr", "es", "it", "pt-BR", "pl", "tr", "ja", "hu"].map((locale) => [locale, letters(stroopWordFit(stroopWords(locale)))]))
+    assert.deepEqual(stroop, { en: null, de: null, fr: 5, es: null, it: 5, "pt-BR": 8, pl: 9, tr: 7, ja: null, hu: 5 })
+    const leftRight = Object.fromEntries(["en", "de", "fr", "es", "it", "pt-BR", "pl", "tr", "ja", "hu"].map((locale) => [locale, letters(leftRightWordFit(leftRightWords(locale)))]))
+    assert.deepEqual(leftRight, { en: null, de: null, fr: null, es: 9, it: 8, "pt-BR": 8, pl: null, tr: null, ja: null, hu: null })
     // the rule words in capitals are instruction text; the stimuli are heart and flower
-    const hearts = Object.fromEntries(["en", "de", "fr", "es", "it", "pt-BR", "pl", "tr", "ja"].map((locale) => [locale, letters(heartsWordFit(heartsWords(locale)))]))
-    assert.deepEqual(hearts, { en: null, de: null, fr: null, es: 7, it: null, "pt-BR": 7, pl: null, tr: null, ja: null })
+    const hearts = Object.fromEntries(["en", "de", "fr", "es", "it", "pt-BR", "pl", "tr", "ja", "hu"].map((locale) => [locale, letters(heartsWordFit(heartsWords(locale)))]))
+    assert.deepEqual(hearts, { en: null, de: null, fr: null, es: 7, it: null, "pt-BR": 7, pl: null, tr: null, ja: null, hu: null })
+    // the Hungarian words (January 2027)
+    assert.deepEqual([letters(stroopWordFit(stroopWords("hu"))), letters(leftRightWordFit(leftRightWords("hu"))), letters(heartsWordFit(heartsWords("hu")))], [5, null, null])
     // the sample in the instructions follows the same languages as the stimulus
-    for (const locale of ["en", "de", "fr", "es", "it", "pt-BR", "pl", "tr", "ja"]) assert.equal(stroopSampleFit(stroopWords(locale)) === null, stroopWordFit(stroopWords(locale)) === null, locale)
+    for (const locale of ["en", "de", "fr", "es", "it", "pt-BR", "pl", "tr", "ja", "hu"]) assert.equal(stroopSampleFit(stroopWords(locale)) === null, stroopWordFit(stroopWords(locale)) === null, locale)
     // every fit carries the four properties the stylesheet reads, and the class exists
     const fit = stroopWordFit(stroopWords("pt-BR"))
     assert.deepEqual(Object.keys(fit ?? {}).sort(), ["--word-letters", "--word-room", "--word-room-fallback", "--word-size"])

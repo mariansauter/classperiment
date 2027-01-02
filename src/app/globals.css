@@ -137,7 +137,7 @@
   --font-script-display: "Segoe UI", "Arial Hebrew", "SF Hebrew", "Noto Sans Hebrew", Arial, system-ui, sans-serif;
 }
 
-/* The letters of Polish and Turkish that the shipped latin files lack (latin-ext
+/* The letters of Polish, Turkish and Hungarian that the shipped latin files lack (latin-ext
    subset of the same families). Families of their own and not a second
    source of next/font: next/font puts its fallback (local Arial, which has
    these letters) right behind the family, so a later font would never be
@@ -180,13 +180,15 @@ html {
   --font-mono-latin: var(--font-mono);
 }
 
-/* A Polish or Turkish page, and material in these languages on any page (the
+/* A Polish, Turkish or Hungarian page, and material in these languages on any page (the
    runners set lang on it): whole words in the brand fonts.
    tests/fontCoverage.test.ts reads the languages from this rule. */
 html:lang(pl) body,
 html:lang(tr) body,
+html:lang(hu) body,
 body [lang="pl"],
-body [lang="tr"] {
+body [lang="tr"],
+body [lang="hu"] {
   --font-sans: "Public Sans Latin Ext", var(--font-sans-latin);
   --font-display: "Space Grotesk Latin Ext", var(--font-display-latin);
   --font-mono: "IBM Plex Mono Latin Ext", var(--font-mono-latin);
@@ -195,13 +197,13 @@ body [lang="tr"] {
 /* A font-family is inherited as a finished list, so an element with lang names
    it again. No more weight than an element selector: a font class on the
    element itself wins. */
-body :where([lang="pl"], [lang="tr"]) {
+body :where([lang="pl"], [lang="tr"], [lang="hu"]) {
   font-family: var(--font-sans), var(--font-script-sans, system-ui), -apple-system, "Segoe UI", sans-serif;
 }
-body :where(.font-display [lang="pl"], .font-display [lang="tr"]) {
+body :where(.font-display [lang="pl"], .font-display [lang="tr"], .font-display [lang="hu"]) {
   font-family: var(--font-display), var(--font-sans), var(--font-script-display, system-ui), sans-serif;
 }
-body :where(.font-mono [lang="pl"], .font-mono [lang="tr"]) {
+body :where(.font-mono [lang="pl"], .font-mono [lang="tr"], .font-mono [lang="hu"]) {
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 

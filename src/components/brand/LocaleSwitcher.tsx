@@ -22,7 +22,7 @@ function useCurrentHref(): string {
 }
 
 // Two routed locales keep the pill row of v0.21; three or more (production
-// since v0.23; nine live locales since v1.2.0) get a menu with the languages' own names.
+// since v0.23; ten live locales since v1.3.0) get a menu with the languages' own names.
 export function LocaleSwitcher() {
     return routing.locales.length > 2 ? <LocaleMenu locales={routing.locales} /> : <LocalePills />
 }

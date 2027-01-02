@@ -6,7 +6,7 @@
 // statements are rated for interest first (6 s each, fixed), then a 30-s
 // digit filler, then all 24 are rated for truth (1 to 6, at most 12 s each).
 // Material: truthEffectMaterials.ts (German, and since v0.23 French, Spanish,
-// Italian and Brazilian Portuguese, since December 2026 Greek, Polish, Turkish, Chinese and Japanese, since January 2027 Arabic, Persian and Hebrew sets with the same ids, lists and truth
+// Italian and Brazilian Portuguese, since December 2026 Greek, Polish, Turkish, Chinese and Japanese, since January 2027 Arabic, Persian, Hebrew and Hungarian sets with the same ids, lists and truth
 // values: forms, orders and scoring read only those, so they are the same in
 // every language); timings and thresholds: taskMetadata.ts (TE_TIMING,
 // TE_STRUCTURE, TE_THRESHOLDS).
@@ -33,7 +33,7 @@ export type { TeForm } from "./taskMetadata"
 // --- the material of a run ----------------------------------------------------------
 
 // The material a page in this UI locale gets (v0.23): a French, Spanish,
-// Italian, Portuguese, Greek, Polish, Turkish, Chinese, Japanese, Arabic, Persian or Hebrew page its own set (pt-BR: the base language "pt"),
+// Italian, Portuguese, Greek, Polish, Turkish, Chinese, Japanese, Arabic, Persian, Hebrew or Hungarian page its own set (pt-BR: the base language "pt"),
 // every other page the German one; isFallback marks a page without a set of
 // its own (English: "Task language: German"). The runner freezes it at the
 // start of the run; forms, orders and scoring read only the ids, lists and

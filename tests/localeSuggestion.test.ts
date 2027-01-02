@@ -9,7 +9,7 @@ import { ENABLED_LOCALES, isTaskFlowPath, LOCALE_REGISTRY, LOCALE_SUGGESTION_TEX
 // the page in the device's language when the site has it and the page is in
 // another one (src/components/brand/LocaleSuggestion.tsx).
 
-const SITE = ["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja", "fr-XA"]
+const SITE = ["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja", "hu", "fr-XA"]
 
 test("locale suggestion: the first device language the site has, unless it is the page's own", () => {
     // a French phone on the lecturer's German page
@@ -40,9 +40,9 @@ test("locale suggestion: only routed languages are offered, never the pseudo loc
     assert.equal(suggestedLocale("en", ["fr-XA"], ["en", "fr-XA"]), null)
 })
 
-test("locale suggestion in a build without the preview variable (v1.2.0): the nine live languages can be offered, fr-XA never", () => {
+test("locale suggestion in a build without the preview variable (v1.3.0): the ten live languages can be offered, fr-XA never", () => {
     const routed = ENABLED_LOCALES
-    assert.deepEqual([...routed], ["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja"])
+    assert.deepEqual([...routed], ["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja", "hu"])
     assert.equal(suggestedLocale("de", ["fr-FR", "fr"], routed), "fr")
     assert.equal(suggestedLocale("en", ["es-ES"], routed), "es")
     assert.equal(suggestedLocale("en", ["it-IT"], routed), "it")
@@ -50,6 +50,7 @@ test("locale suggestion in a build without the preview variable (v1.2.0): the ni
     assert.equal(suggestedLocale("en", ["pl-PL"], routed), "pl")
     assert.equal(suggestedLocale("de", ["ja-JP", "en"], routed), "ja")
     assert.equal(suggestedLocale("en", ["tr-TR", "en"], routed), "tr")
+    assert.equal(suggestedLocale("en", ["hu-HU", "hu", "en"], routed), "hu")
     assert.equal(suggestedLocale("fr", ["de-DE"], routed), "de")
     assert.equal(suggestedLocale("en", ["fr-XA"], routed), "fr", "a pseudo tag is read as its base language")
     assert.equal(suggestedLocale("de", ["nl", "el"], routed), null)

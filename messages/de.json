@@ -262,7 +262,7 @@
         "title": "Gut zu wissen",
         "items": {
           "duration": "Mit den Standardeinstellungen dauert die Bearbeitung selbst je nach Aufgabe etwa eine halbe bis sechs Minuten; die geschätzte Dauer steht bei jeder Aufgabe.",
-          "languages": "Verfügbar auf Deutsch und Englisch; Französisch, Spanisch, Italienisch, brasilianisches Portugiesisch, Polnisch, Japanisch und Türkisch sind neu und noch nicht gegengelesen.",
+          "languages": "Verfügbar auf Deutsch und Englisch; Französisch, Spanisch, Italienisch, brasilianisches Portugiesisch, Polnisch, Japanisch, Türkisch und Ungarisch sind neu und noch nicht gegengelesen.",
           "devices": "Läuft im Browser auf Handy, Tablet oder Laptop.",
           "csv": "Die Ergebnisse kannst du als CSV-Datei exportieren.",
           "feedback": "Fragen oder Probleme? Nutze den Feedback-Link in der Fußzeile."
@@ -1883,6 +1883,7 @@
             "teRunsAr": "Durchgänge mit den arabischen Aussagen (علم الفلك AR 1)",
             "teRunsFa": "Durchgänge mit den persischen Aussagen (نجوم FA 1)",
             "teRunsHe": "Durchgänge mit den hebräischen Aussagen (אסטרונומיה HE 1)",
+            "teRunsHu": "Durchgänge mit den ungarischen Aussagen (Csillagászat HU 1)",
             "teItemsTitle": "Aussagen im Einzelnen",
             "teItemDifference": "Wiederholt − neu",
             "teTagTrue": "wahr",
@@ -2259,6 +2260,7 @@
             "scmRunsAr": "Durchgänge mit den arabischen Gegenstandsnamen (scm-ar-own-v1)",
             "scmRunsFa": "Durchgänge mit den persischen Gegenstandsnamen (scm-fa-own-v1)",
             "scmRunsHe": "Durchgänge mit den hebräischen Gegenstandsnamen (scm-he-own-v1)",
+            "scmRunsHu": "Durchgänge mit den ungarischen Gegenstandsnamen (scm-hu-own-v1)",
             "scmPresentTypical": "Im Bild, typisch",
             "scmPresentUnusual": "Im Bild, ungewöhnlich",
             "scmMissingTypical": "Fehlend, typisch",
@@ -2442,6 +2444,7 @@
             "ecRunsAr": "Teilnahmen mit dem arabischen Material (ec-word-ar-v1)",
             "ecRunsFa": "Teilnahmen mit dem persischen Material (ec-word-fa-v1)",
             "ecRunsHe": "Teilnahmen mit dem hebräischen Material (ec-word-he-v1)",
+            "ecRunsHu": "Teilnahmen mit dem ungarischen Material (ec-word-hu-v1)",
             "materialVersionRuns": "Durchgänge mit der Materialversion {version}",
             "ecTimingOff": "Paarungsphasen mehr als 50 ms neben ihrem Plan (Summe über die Teilnahmen)",
             "ecTimingMax": "Größte Abweichung einer Paarungsphase von ihrem Plan, Median der Personen",

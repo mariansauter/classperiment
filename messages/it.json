@@ -262,7 +262,7 @@
         "title": "Buono a sapersi",
         "items": {
           "duration": "Con le impostazioni predefinite i compiti durano da mezzo minuto a circa sei minuti; accanto a ogni compito è indicata la durata stimata.",
-          "languages": "Disponibile in inglese e in tedesco; italiano, francese, spagnolo, portoghese brasiliano, polacco, giapponese e turco sono nuovi e non sono ancora stati riletti.",
+          "languages": "Disponibile in inglese e in tedesco; italiano, francese, spagnolo, portoghese brasiliano, polacco, giapponese, turco e ungherese sono nuovi e non sono ancora stati riletti.",
           "devices": "Funziona nel browser, su telefono, tablet o portatile.",
           "csv": "I risultati si possono esportare in un file CSV.",
           "feedback": "Domande o problemi? Usa il link «Feedback» a piè di pagina."
@@ -1883,6 +1883,7 @@
             "teRunsAr": "Somministrazioni con le affermazioni in arabo (علم الفلك AR 1)",
             "teRunsFa": "Somministrazioni con le affermazioni in persiano (نجوم FA 1)",
             "teRunsHe": "Somministrazioni con le affermazioni in ebraico (אסטרונומיה HE 1)",
+            "teRunsHu": "Somministrazioni con le affermazioni in ungherese (Csillagászat HU 1)",
             "teItemsTitle": "Le affermazioni una per una",
             "teItemDifference": "Ripetute − nuove",
             "teTagTrue": "vera",
@@ -2259,6 +2260,7 @@
             "scmRunsAr": "Somministrazioni con i nomi degli oggetti in arabo (scm-ar-own-v1)",
             "scmRunsFa": "Somministrazioni con i nomi degli oggetti in persiano (scm-fa-own-v1)",
             "scmRunsHe": "Somministrazioni con i nomi degli oggetti in ebraico (scm-he-own-v1)",
+            "scmRunsHu": "Somministrazioni con i nomi degli oggetti in ungherese (scm-hu-own-v1)",
             "scmPresentTypical": "Presente, tipico",
             "scmPresentUnusual": "Presente, insolito",
             "scmMissingTypical": "Mancante, tipico",
@@ -2442,6 +2444,7 @@
             "ecRunsAr": "Somministrazioni con il materiale arabo (ec-word-ar-v1)",
             "ecRunsFa": "Somministrazioni con il materiale persiano (ec-word-fa-v1)",
             "ecRunsHe": "Somministrazioni con il materiale ebraico (ec-word-he-v1)",
+            "ecRunsHu": "Somministrazioni con il materiale ungherese (ec-word-hu-v1)",
             "materialVersionRuns": "Somministrazioni con la versione del materiale {version}",
             "ecTimingOff": "Fasi di abbinamento con uno scarto di oltre 50 ms dal previsto (somma su tutte le somministrazioni)",
             "ecTimingMax": "Scarto massimo di una fase di abbinamento dal previsto, mediana tra le persone",

@@ -31,7 +31,7 @@
 // the English material (ec-word-en-v1) joins as a language of its own; a
 // stored run of an English page with the German material (before Batch 11)
 // stays a German-material run by its recorded version.
-// December 2026: the Greek, Polish, Turkish, Chinese and Japanese material joins in the same way, January 2027: Arabic, Persian and Hebrew.
+// December 2026: the Greek, Polish, Turkish, Chinese and Japanese material joins in the same way, January 2027: Arabic, Persian, Hebrew and Hungarian.
 import type { PresenterAnnotation, PresenterRuns, PresenterTaskDefinition, PresenterValueSpec } from "./instructorPresenter"
 import { computeMedianOf, countValue, field, getNumericValue, isFiniteNumber, LABEL_PREFIX, msValue, numberValue, scalePointsValue } from "./presenterKit"
 import { ecAttributionCounts, ecWordValues, hasEcContrast, hasEcSixNames, type EcAttributionOutcome } from "./evaluativeConditioningLogic"
@@ -104,6 +104,7 @@ const labels = {
     runsAr: `${LABEL_PREFIX}.ecRunsAr`,
     runsFa: `${LABEL_PREFIX}.ecRunsFa`,
     runsHe: `${LABEL_PREFIX}.ecRunsHe`,
+    runsHu: `${LABEL_PREFIX}.ecRunsHu`,
     timingOff: `${LABEL_PREFIX}.ecTimingOff`,
     timingMax: `${LABEL_PREFIX}.ecTimingMax`,
     wordsTitle: `${LABEL_PREFIX}.ecWordsTitle`,
@@ -326,7 +327,8 @@ export const evaluativeConditioningPresenter: PresenterTaskDefinition = {
                 ja: { id: "runsJa", label: "Runs with the Japanese material (ec-word-ja-v1)", labelKey: labels.runsJa, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "ja") }), when: languageRow("ja") },
                 ar: { id: "runsAr", label: "Runs with the Arabic material (ec-word-ar-v1)", labelKey: labels.runsAr, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "ar") }), when: languageRow("ar") },
                 fa: { id: "runsFa", label: "Runs with the Persian material (ec-word-fa-v1)", labelKey: labels.runsFa, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "fa") }), when: languageRow("fa") },
-                he: { id: "runsHe", label: "Runs with the Hebrew material (ec-word-he-v1)", labelKey: labels.runsHe, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "he") }), when: languageRow("he") }
+                he: { id: "runsHe", label: "Runs with the Hebrew material (ec-word-he-v1)", labelKey: labels.runsHe, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "he") }), when: languageRow("he") },
+                hu: { id: "runsHu", label: "Runs with the Hungarian material (ec-word-hu-v1)", labelKey: labels.runsHu, value: countValue(), compute: (runs) => ({ amount: runsInLanguage(runs, "hu") }), when: languageRow("hu") }
             }),
             { id: "timingOff", label: "Pairing phases more than 50 ms off their plan (sum over the runs)", labelKey: labels.timingOff, value: countValue(), compute: (runs) => ({ amount: sumOf(firstRuns(runs), "pairingOffCount") }) },
             { id: "timingMax", label: "Largest deviation of a pairing phase from its plan, median of the persons", labelKey: labels.timingMax, value: msValue({ decimals: 0 }), compute: medianMaxDeviation }

@@ -85,7 +85,7 @@ export const EMOTIONAL_FACE_SEARCH_MATERIAL_SPEC = uiLanguage("emotional_face_se
 export const CARD_SORTING_MATERIAL_SPEC = uiLanguage("card_sorting", ["neutral"])
 // the further material languages with their own stimulus words in codeCopyWords.ts
 // (tests/codeCopyWords.test.ts keeps both in step); "pt" serves the pt-BR pages
-const CODE_WORD_LANGUAGES: readonly string[] = ["fr", "es", "it", "pt", "el", "pl", "tr", "zh", "ja", "ar", "fa", "he"]
+const CODE_WORD_LANGUAGES: readonly string[] = ["fr", "es", "it", "pt", "el", "pl", "tr", "zh", "ja", "ar", "fa", "he", "hu"]
 export const HEARTS_AND_FLOWERS_MATERIAL_SPEC = uiLanguage("hearts_and_flowers", ["neutral"], "", CODE_WORD_LANGUAGES)
 
 // --- codeTable: stimulus words in the runner's copy table

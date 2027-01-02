@@ -15,6 +15,7 @@ import * as impressumDe from "./impressum/de"
 import * as impressumEn from "./impressum/en"
 import * as newsDe from "./news/de"
 import * as newsEn from "./news/en"
+import * as newsHu from "./news/hu"
 import * as newsHe from "./news/he"
 import * as newsFa from "./news/fa"
 import * as newsAr from "./news/ar"
@@ -31,6 +32,7 @@ import * as privacyDe from "./privacy/de"
 import * as privacyEn from "./privacy/en"
 import * as supportDe from "./support/de"
 import * as supportEn from "./support/en"
+import * as supportHu from "./support/hu"
 import * as supportHe from "./support/he"
 import * as supportFa from "./support/fa"
 import * as supportAr from "./support/ar"
@@ -63,8 +65,8 @@ export const PAGE_MODULES: PageModules = {
     privacy: { en: privacyEn, de: privacyDe },
     impressum: { en: impressumEn, de: impressumDe },
     accessibility: { en: accessibilityEn, de: accessibilityDe },
-    support: { en: supportEn, de: supportDe, fr: supportFr, es: supportEs, it: supportIt, "pt-BR": supportPtBr, el: supportEl, "zh-CN": supportZhCn, ja: supportJa, pl: supportPl, tr: supportTr, ar: supportAr, fa: supportFa, he: supportHe },
-    news: { en: newsEn, de: newsDe, fr: newsFr, es: newsEs, it: newsIt, "pt-BR": newsPtBr, el: newsEl, "zh-CN": newsZhCn, ja: newsJa, pl: newsPl, tr: newsTr, ar: newsAr, fa: newsFa, he: newsHe }
+    support: { en: supportEn, de: supportDe, fr: supportFr, es: supportEs, it: supportIt, "pt-BR": supportPtBr, el: supportEl, "zh-CN": supportZhCn, ja: supportJa, pl: supportPl, tr: supportTr, ar: supportAr, fa: supportFa, he: supportHe, hu: supportHu },
+    news: { en: newsEn, de: newsDe, fr: newsFr, es: newsEs, it: newsIt, "pt-BR": newsPtBr, el: newsEl, "zh-CN": newsZhCn, ja: newsJa, pl: newsPl, tr: newsTr, ar: newsAr, fa: newsFa, he: newsHe, hu: newsHu }
 }
 
 // Where a page goes when the requested language has no (usable) module:

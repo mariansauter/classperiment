@@ -24,7 +24,7 @@ test("English: comma delimiter and decimal points, as before", () => {
     )
 })
 
-for (const locale of ["de", "fr", "es", "it", "pt-BR", "pl", "tr"]) {
+for (const locale of ["de", "fr", "es", "it", "pt-BR", "pl", "tr", "hu"]) {
     // a decimal comma is quoted, exactly as in the class export (csv.ts)
     test(`${locale}: semicolon delimiter and decimal commas`, () => {
         const csv = studentResultCsv(ROWS, locale)

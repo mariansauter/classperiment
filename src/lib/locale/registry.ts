@@ -4,7 +4,7 @@
 // files like this one through ts.transpileModule into a vm without `process`.
 //
 // Status: "live" locales are routed in every build (production: en, de, fr,
-// es, pt-BR and it since v0.23, pl and ja since v1.1.0, tr since v1.2.0; the seven further ones went live unverified,
+// es, pt-BR and it since v0.23, pl and ja since v1.1.0, tr since v1.2.0, hu since v1.3.0; the eight further ones went live unverified,
 // see `verified`). "preview" and "pseudo" locales are routed only in a build
 // that lists them in the preview variable (see enabled.ts); production never
 // sets it, so /fr-XA is a 404 there. The shape below is complete from v0.22.0 on:
@@ -491,6 +491,35 @@ export const LOCALE_REGISTRY = {
         verified: false,
         status: "preview"
     },
+    // Hungarian: translated in the wave of 2027-01-02, live since v1.3.0 (unverified). Address with te. ő and ű: latin-ext font files (globals.css).
+    hu: {
+        code: "hu",
+        bcp47: "hu",
+        numberTag: "hu-HU",
+        nativeName: "Magyar",
+        flag: null,
+        decimal: ",",
+        pValue: "apa",
+        percentSpace: "",
+        minus: "−",
+        quotes: { open: "„", close: "”" },
+        listAnd: "és",
+        csvFlavour: "semicolon",
+        aliases: [],
+        mediaLocale: "en",
+        materialFallback: "en",
+        defaultCurrency: "EUR",
+        script: "latn",
+        fontStack: null,
+        lineHeightSafe: null,
+        hyphenate: true,
+        exemplarChars: "áéíóöőúüűÁÉÍÓÖŐÚÜŰ„”",
+        fontFallbackChars: "",
+        dir: "ltr",
+        legal: false,
+        verified: false,
+        status: "live"
+    },
     // in-memory transform of English (W4), never a file, never in production;
     // a real language base, so every path that sees the raw code behaves French
     "fr-XA": {
@@ -527,7 +556,7 @@ export const LOCALE_REGISTRY = {
 export type AppLocale = keyof typeof LOCALE_REGISTRY
 
 // The live locales: status "live", in registry order (en, de, fr, es, pt-BR,
-// it, pl, tr, ja). A production build routes exactly these; the sitemap, hreflang and
+// it, pl, tr, ja, hu). A production build routes exactly these; the sitemap, hreflang and
 // robots.txt list them (src/lib/seo.ts).
 export type LiveLocale = { [K in AppLocale]: (typeof LOCALE_REGISTRY)[K]["status"] extends "live" ? K : never }[AppLocale]
 export const LIVE_LOCALES: readonly LiveLocale[] = (Object.keys(LOCALE_REGISTRY) as AppLocale[]).filter(

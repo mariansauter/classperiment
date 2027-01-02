@@ -868,7 +868,7 @@ test("German copy: one word for the 190 classifications (Zuordnungen), Durchgang
 
 // --- the further material languages (Batch 10) ---------------------------------------------------------
 
-// the delivered sets (el, pl, tr, zh, ja: December 2026; ar, fa, he: January 2027): the material language (pt: the Brazilian set, the
+// the delivered sets (el, pl, tr, zh, ja: December 2026; ar, fa, he, hu: January 2027): the material language (pt: the Brazilian set, the
 // material of a pt-BR page) and the version id as delivered
 const IAT_FURTHER: ReadonlyArray<{ locale: string; language: IatLanguage; version: string }> = [
     { locale: "fr", language: "fr", version: "fr-1" },
@@ -882,7 +882,8 @@ const IAT_FURTHER: ReadonlyArray<{ locale: string; language: IatLanguage; versio
     { locale: "ja", language: "ja", version: "ja-1" },
     { locale: "ar", language: "ar", version: "ar-1" },
     { locale: "fa", language: "fa", version: "fa-1" },
-    { locale: "he", language: "he", version: "he-1" }
+    { locale: "he", language: "he", version: "he-1" },
+    { locale: "hu", language: "hu", version: "hu-1" }
 ]
 
 // batch 11: the English set (internal/batch11-english); kept out of IAT_FURTHER, whose swap-sentence test needs a
@@ -893,8 +894,8 @@ const IAT_OWN: ReadonlyArray<{ locale: string; language: IatLanguage; version: s
 // the swap sentence of section 5 as the runner renders it for the German set (de pages; en pages until batch 11)
 const GERMAN_SWAP = "The sides for Blumen and Insekten are now swapped. Angenehm and Unangenehm keep their sides."
 
-test("material languages: a page in en, fr, es, it, pt-BR, el, pl, tr, zh-CN, ja, ar, fa or he gets its own set, labels and version, de and every other locale the German one", () => {
-    assert.deepEqual(IAT_MATERIAL_SPEC.variants.map((variant) => [variant.language, variant.version]), [["de", "de-1"], ["en", "en-1"], ["fr", "fr-1"], ["es", "es-1"], ["it", "it-1"], ["pt", "pt-BR-1"], ["el", "el-1"], ["pl", "pl-1"], ["tr", "tr-1"], ["zh", "zh-1"], ["ja", "ja-1"], ["ar", "ar-1"], ["fa", "fa-1"], ["he", "he-1"]])
+test("material languages: a page in en, fr, es, it, pt-BR, el, pl, tr, zh-CN, ja, ar, fa, he or hu gets its own set, labels and version, de and every other locale the German one", () => {
+    assert.deepEqual(IAT_MATERIAL_SPEC.variants.map((variant) => [variant.language, variant.version]), [["de", "de-1"], ["en", "en-1"], ["fr", "fr-1"], ["es", "es-1"], ["it", "it-1"], ["pt", "pt-BR-1"], ["el", "el-1"], ["pl", "pl-1"], ["tr", "tr-1"], ["zh", "zh-1"], ["ja", "ja-1"], ["ar", "ar-1"], ["fa", "fa-1"], ["he", "he-1"], ["hu", "hu-1"]])
     assert.equal(IAT_MATERIAL_SPEC.fallback, "de")
     for (const variant of IAT_MATERIAL_SPEC.variants) {
         assert.equal(variant.material.version, variant.version)

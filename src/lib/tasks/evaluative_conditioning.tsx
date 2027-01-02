@@ -37,7 +37,7 @@
 // rating (the key-press guard; a rating ignores presses within 300 ms of its
 // appearance, after the 200 ms blank). The names and words are the set of
 // the page's language (v0.23: French, Spanish, Italian and Brazilian
-// Portuguese have their own, Batch 11 English too, December 2026 Greek, Polish, Turkish, Chinese and Japanese, January 2027 Arabic, Persian and Hebrew;
+// Portuguese have their own, Batch 11 English too, December 2026 Greek, Polish, Turkish, Chinese and Japanese, January 2027 Arabic, Persian, Hebrew and Hungarian;
 // evaluativeConditioningMaterials.ts), resolved once per run and tagged with
 // its language; every other page gets the German set (lang="de") and the
 // "Task language" notice.

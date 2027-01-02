@@ -26,7 +26,7 @@ import {
     type FsjSummary
 } from "../src/lib/tasks/fontSizeJolLogic"
 import { FSJ_MATERIAL, FSJ_MATERIAL_SPEC, fsjMaterialOfVersion, fsjVariantFor, isFsjMaterialVersion, type FsjMaterial } from "../src/lib/tasks/fontSizeJolMaterials"
-import { ARABIC_WORD_SEPARATORS, CJK_WORD_SEPARATORS, checkEntry, foldArabic, foldDiacritics, foldGreek, foldHebrew, foldJapanese, foldKana, foldPersian, foldPolish, foldTurkish, normalizeEntry, scoreFreeRecall, withinOneEdit, withoutMarks } from "../src/lib/tasks/freeRecallLogic"
+import { ARABIC_WORD_SEPARATORS, CJK_WORD_SEPARATORS, checkEntry, foldArabic, foldDiacritics, foldGreek, foldHebrew, foldHungarian, foldJapanese, foldKana, foldPersian, foldPolish, foldTurkish, normalizeEntry, scoreFreeRecall, withinOneEdit, withoutMarks } from "../src/lib/tasks/freeRecallLogic"
 import { materialNoticeFor } from "../src/lib/tasks/material/notices"
 import { summaryMaterialLanguage } from "../src/lib/tasks/material/summaryFields"
 import { buildInstructorPresenterData, buildPairedContrast, type InstructorPresenterSnapshot } from "../src/lib/tasks/instructorPresenter"
@@ -595,7 +595,7 @@ test("the items string reads back position by position", () => {
 // --- the pools of the further languages (v0.23, Batch 10) ---------------------------------------------
 
 // the delivered pools (internal/batch10-material/material/font_size_jol; English: internal/batch11-english, batch 11;
-// Greek: internal/greek-material; Polish, Turkish, Chinese and Japanese: internal/lang-wave, both December 2026; Arabic, Persian and Hebrew: internal/lang-wave, January 2027):
+// Greek: internal/greek-material; Polish, Turkish, Chinese and Japanese: internal/lang-wave, both December 2026; Arabic, Persian, Hebrew and Hungarian: internal/lang-wave, January 2027):
 // page, language, version, first words, practice, preview
 const FURTHER_FSJ: ReadonlyArray<{ page: string; language: string; version: string; first: string[]; practice: [string, string]; preview: string }> = [
     { page: "en", language: "en", version: "font-en-own-v1", first: ["star", "barrel", "cheese", "sword"], practice: ["leaf", "bag"], preview: "mug" },
@@ -610,7 +610,8 @@ const FURTHER_FSJ: ReadonlyArray<{ page: string; language: string; version: stri
     { page: "ja", language: "ja", version: "font-ja-own-v1", first: ["鉛筆", "バナナ", "火山", "タオル"], practice: ["絵本", "ロボット"], preview: "水筒" },
     { page: "ar", language: "ar", version: "font-ar-own-v1", first: ["قارب", "مفتاح", "برتقال", "بركان"], practice: ["قناع", "حزام"], preview: "مصباح" },
     { page: "fa", language: "fa", version: "font-fa-own-v1", first: ["دوربین", "جنگل", "پنیر", "کبریت"], practice: ["درخت", "چمدان"], preview: "لامپ" },
-    { page: "he", language: "he", version: "font-he-own-v1", first: ["עפיפון", "גבינה", "סולם", "צפרדע"], practice: ["ארנב", "שמלה"], preview: "צלחת" }
+    { page: "he", language: "he", version: "font-he-own-v1", first: ["עפיפון", "גבינה", "סולם", "צפרדע"], practice: ["ארנב", "שמלה"], preview: "צלחת" },
+    { page: "hu", language: "hu", version: "font-hu-own-v1", first: ["kavics", "sapka", "vonat", "gomba"], practice: ["sziget", "csont"], preview: "tigris" }
 ]
 
 const poolOf = (language: string): FsjMaterial => {
@@ -643,9 +644,9 @@ const respelled: Partial<Record<string, (word: string) => string>> = {
 }
 const slipOf = (language: string) => respelled[language] ?? (language === "el" ? withoutTonos : language === "zh" ? spaced : language === "ja" ? otherForm : accented)
 
-test("pools per language: German first and the fallback, then en, fr, es, it, pt (the Brazilian pool), el, pl, tr, zh, ja, ar, fa and he, each with its own version", () => {
+test("pools per language: German first and the fallback, then en, fr, es, it, pt (the Brazilian pool), el, pl, tr, zh, ja, ar, fa, he and hu, each with its own version", () => {
     assert.deepEqual(FSJ_MATERIAL_SPEC.variants.map((variant) => [variant.language, variant.version]), [
-        ["de", "font-de-own-v1"], ["en", "font-en-own-v1"], ["fr", "font-fr-own-v1"], ["es", "font-es-own-v1"], ["it", "font-it-own-v1"], ["pt", "font-pt-BR-own-v1"], ["el", "font-el-own-v1"], ["pl", "font-pl-own-v1"], ["tr", "font-tr-own-v1"], ["zh", "font-zh-own-v1"], ["ja", "font-ja-own-v1"], ["ar", "font-ar-own-v1"], ["fa", "font-fa-own-v1"], ["he", "font-he-own-v1"]
+        ["de", "font-de-own-v1"], ["en", "font-en-own-v1"], ["fr", "font-fr-own-v1"], ["es", "font-es-own-v1"], ["it", "font-it-own-v1"], ["pt", "font-pt-BR-own-v1"], ["el", "font-el-own-v1"], ["pl", "font-pl-own-v1"], ["tr", "font-tr-own-v1"], ["zh", "font-zh-own-v1"], ["ja", "font-ja-own-v1"], ["ar", "font-ar-own-v1"], ["fa", "font-fa-own-v1"], ["he", "font-he-own-v1"], ["hu", "font-hu-own-v1"]
     ])
     assert.equal(FSJ_MATERIAL_SPEC.fallback, "de")
     assert.equal(FSJ_MATERIAL_SPEC.pooling, "by-version")
@@ -688,7 +689,7 @@ test("pools per language: the German rules hold for every pool (24 + 2 distinct,
     }
 })
 
-test("pools per page: en, fr, es, it, pt-BR, el, pl, tr, zh-CN, ja, ar, fa and he get their own pool and version without the notice; de, de-AT and other pages the German pool", () => {
+test("pools per page: en, fr, es, it, pt-BR, el, pl, tr, zh-CN, ja, ar, fa, he and hu get their own pool and version without the notice; de, de-AT and other pages the German pool", () => {
     for (const entry of FURTHER_FSJ) {
         const variant = fsjVariantFor(entry.page)
         assert.equal(variant.language, entry.language, entry.page)
@@ -832,6 +833,37 @@ test("the Turkish fold: with or without the Turkish letters and in capitals with
     assert.deepEqual(scoreFreeRecall([normalizeEntry("kopru")], ["köprü"], { fuzzy: null, fold: foldTurkish }).kinds.map((kind) => kind.kind), ["hit"])
 })
 
+test("the Hungarian fold: without the accents, with ö and ü or õ and û for ő and ű, and in capitals a word matches its target", () => {
+    const fold = (typed: string) => foldHungarian(normalizeEntry(typed))
+    const typedAs: Record<string, string[]> = {
+        kor: ["kör", "kor", "KÖR", "KOR", "Kör."],
+        tukor: ["tükör", "tukor", "tükor", "tukör", "TÜKÖR"],
+        tuz: ["tűz", "tüz", "tûz", "tuz", "TŰZ", "TÜZ"],
+        erdo: ["erdő", "erdö", "erdõ", "erdo", "ERDŐ", "ERDÖ"],
+        szek: ["szék", "szek", "SZÉK"],
+        arviz: ["árvíz", "arviz", "ÁRVÍZ"],
+        kosar: ["kosár", "kosar"],
+        ut: ["út", "ut", "ÚT"]
+    }
+    for (const [folded, forms] of Object.entries(typedAs)) {
+        for (const typed of forms) for (const form of [typed, typed.normalize("NFD")]) assert.equal(fold(form), folded, typed)
+    }
+    // different words stay different
+    assert.equal(new Set(Object.keys(typedAs).map(fold)).size, Object.keys(typedAs).length)
+    assert.notEqual(fold("szék"), fold("szók"))
+    // normalizeEntry stays as it was, and foldDiacritics alone is not enough
+    assert.equal(normalizeEntry("Tükör"), "tuekoer")
+    assert.deepEqual(scoreFreeRecall([normalizeEntry("tukor")], ["tükör"], { fuzzy: null, fold: foldDiacritics }).kinds.map((kind) => kind.kind), ["unknown"])
+    assert.deepEqual(scoreFreeRecall(["tukor", "erdö", "TUZ"].map(normalizeEntry), ["tükör", "erdő", "tűz"], { fuzzy: null, fold: foldHungarian }).kinds.map((kind) => kind.kind), ["hit", "hit", "hit"])
+    // the pool: in capitals, and with any mark on its o and u, every word is an exact hit; foldDiacritics alone would lose some
+    const material = poolOf("hu")
+    const everyWord = (typedAs: (word: string) => string) => scoreFsjRecall(material.words.map(typedAs).map(normalizeEntry), material).hits.filter(Boolean).length
+    assert.equal(everyWord((word) => word.toUpperCase()), 24)
+    for (const [o, u] of [["ó", "ú"], ["ö", "ü"], ["ő", "ű"], ["õ", "û"]]) assert.equal(everyWord((word) => word.replace(/o/g, o).replace(/u/g, u)), 24, o)
+    const umlauts = material.words.map((word) => normalizeEntry(word.replace(/o/g, "ö").replace(/u/g, "ü")))
+    assert.ok(scoreFreeRecall(umlauts, material.words, { fuzzy: null, fold: foldDiacritics }).hits.filter(Boolean).length < 24)
+})
+
 test("typed Chinese words: exactly the shown characters after NFKC and trimming; one character missing or wrong is another word, never a typo", () => {
     const material = poolOf("zh")
     const everyWord = (typedAs: (word: string) => string) => scoreFsjRecall(material.words.map(typedAs).map(normalizeEntry), material).hits.filter(Boolean).length
@@ -884,7 +916,7 @@ test("several words in one entry: 、 ， and ・ part two words like a space, o
     assert.deepEqual(checkEntry("、", [], limits), { ok: false, problem: "empty" })
     // every other pool keeps white space as the only separator
     assert.deepEqual(checkEntry("wolke,hammer", []), { ok: true, normalized: "wolke,hammer" })
-    assert.deepEqual(["de", "en", "fr", "es", "it", "pt", "el", "pl", "tr", "zh", "ja", "ar", "fa", "he"].filter(usesInputMethod), ["zh", "ja"])
+    assert.deepEqual(["de", "en", "fr", "es", "it", "pt", "el", "pl", "tr", "zh", "ja", "ar", "fa", "he", "hu"].filter(usesInputMethod), ["zh", "ja"])
     const runner = fs.readFileSync(path.join(process.cwd(), "src/lib/tasks/font_size_jol.tsx"), "utf8")
     assert.match(runner, /limits: inputMethod \? FSJ_RECALL_LIMITS_CJK : rightToLeft \? FSJ_RECALL_LIMITS_RTL : FSJ_RECALL_LIMITS,/)
 })
@@ -957,7 +989,7 @@ test("Japanese: Add in the middle of a composition ends it before the field is e
 })
 
 test("an entry in Arabic, Persian or Hebrew: marks are taken out first, the Arabic comma parts two words, the field runs from right to left", () => {
-    assert.deepEqual(["de", "en", "fr", "es", "it", "pt", "el", "pl", "tr", "zh", "ja", "ar", "fa", "he"].filter(isRightToLeftPool), ["ar", "fa", "he"])
+    assert.deepEqual(["de", "en", "fr", "es", "it", "pt", "el", "pl", "tr", "zh", "ja", "ar", "fa", "he", "hu"].filter(isRightToLeftPool), ["ar", "fa", "he"])
     const limits = { maxEntryChars: 40, maxEntries: 40, separators: ARABIC_WORD_SEPARATORS }
     for (const language of ["ar", "fa", "he"]) {
         const [first, second] = poolOf(language).words

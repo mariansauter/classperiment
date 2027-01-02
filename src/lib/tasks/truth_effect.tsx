@@ -33,7 +33,7 @@
 // is flagged as a repeat.
 //
 // The statements come in the material of the page's language, frozen at the
-// start of the run (v0.23: a French, Spanish, Italian or Brazilian Portuguese, December 2026: a Greek, Polish, Turkish, Chinese or Japanese, January 2027: an Arabic, Persian or Hebrew
+// start of the run (v0.23: a French, Spanish, Italian or Brazilian Portuguese, December 2026: a Greek, Polish, Turkish, Chinese or Japanese, January 2027: an Arabic, Persian, Hebrew or Hungarian
 // page gets its own set, every other page the German one, "Astronomie DE 1",
 // with the "Task language" notice on English pages); the run records its
 // material version, and the result page shows the facts in the run's
@@ -139,7 +139,7 @@ const InstructionsComp = () => {
             <h3 className="border-b pb-2 text-lg font-bold">Judging statements</h3>
             <p>You will see short statements about astronomy. Some are correct, others are false. First you rate how interesting you find the statements. Another rating follows later. Please do not look anything up during the task and answer on your own.</p>
             <p>In a classroom session, the resolution and the results appear after the instructor releases them.</p>
-            {/* the statements in the page's language where a set exists (fr, es, it, pt, el, pl, tr, zh, ja, ar, fa, he), else German (Astronomie DE 1) */}
+            {/* the statements in the page's language where a set exists (fr, es, it, pt, el, pl, tr, zh, ja, ar, fa, he, hu), else German (Astronomie DE 1) */}
             <MaterialLanguageNotice task="truth_effect" />
             <p className="mt-4 text-sm italic text-muted-foreground">Three parts: interest ratings, a short digit task, a second rating</p>
         </div>
@@ -189,7 +189,7 @@ const RunnerComp = ({ assignment, onComplete }: {
     const locale = useLocale()
     // the material of the session's material language, else of the page's
     // language (v0.25), at the start, for the whole run (a German, English,
-    // French, Spanish, Italian, Portuguese, Greek, Polish, Turkish, Chinese, Japanese, Arabic, Persian or Hebrew set); the "Task language" notice
+    // French, Spanish, Italian, Portuguese, Greek, Polish, Turkish, Chinese, Japanese, Arabic, Persian, Hebrew or Hungarian set); the "Task language" notice
     // decides itself whether the page has a set of its own
     // the page tag as it is (review F3): a tag outside the registry (nl, zz, empty) gets the German fallback, as the notice and the recorded material language say
     const materialLocale = useMaterialLocale("truth_effect")

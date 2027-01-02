@@ -140,10 +140,10 @@ test("support card: links to the support page of the dashboard's language in a n
 })
 
 const KEYS = ["title", "count", "body", "dismiss", "downloaded"] as const
-const NO_DONATION_WORDING = /spende|donat|steuer\b|steuerlich|\btax\b|absetz|deduct|\bdons?\b|donateur|donaci[oó]n|donativo|donaz|doaç|\bdoar\b|\bimpôts?\b|fiscal|impuesto|imposto|déduc|deduc|desgrav|darowi|podat(?:ek|k)|odlicz|bağış|vergi|寄付|寄附|税|控除/i
+const NO_DONATION_WORDING = /spende|donat|steuer\b|steuerlich|\btax\b|absetz|deduct|\bdons?\b|donateur|donaci[oó]n|donativo|donaz|doaç|\bdoar\b|\bimpôts?\b|fiscal|impuesto|imposto|déduc|deduc|desgrav|darowi|podat(?:ek|k)|odlicz|bağış|vergi|adomány|adakoz|(?<!\p{L})adó(?!d)|寄付|寄附|税|控除/iu
 
-test("support card: five texts in each of the nine languages, one placeholder, 45 euros a month, no word for a donation or for tax", () => {
-    for (const locale of ["en", "de", "fr", "es", "it", "pt-BR", "pl", "tr", "ja"]) {
+test("support card: five texts in each of the ten languages, one placeholder, 45 euros a month, no word for a donation or for tax", () => {
+    for (const locale of ["en", "de", "fr", "es", "it", "pt-BR", "pl", "tr", "ja", "hu"]) {
         const messages = readMessages(locale)
         const texts = Object.fromEntries(KEYS.map((key) => {
             const value = lookup(messages, `pages.instructorSession.supportCard.${key}`)
@@ -155,7 +155,7 @@ test("support card: five texts in each of the nine languages, one placeholder, 4
         for (const key of ["title", "body", "dismiss", "downloaded"] as const) assert.doesNotMatch(texts[key], /[{}]/, `${locale}: ${key} has no placeholder`)
         assert.deepEqual(texts.body.match(/\d+/g), ["45", "2026"], `${locale}: the amount and the year the funding ended`)
         // v1.0.2: a lower bound, not "about"
-        assert.match(texts.body, /(mindestens|at least|au moins|al menos|almeno|pelo menos|co najmniej|en az) (45\u00a0€|€45|€\u00a045)|少なくとも月 45 ユーロ/, `${locale}: at least 45 euros`)
+        assert.match(texts.body, /(mindestens|at least|au moins|al menos|almeno|pelo menos|co najmniej|en az) (45\u00a0€|€45|€\u00a045)|legalább 45 euró|少なくとも月 45 ユーロ/, `${locale}: at least 45 euros`)
         assert.doesNotMatch(texts.body, /\d €|€ \d/, `${locale}: a no-break space between the number and the euro sign`)
         for (const key of KEYS) assert.doesNotMatch(texts[key], NO_DONATION_WORDING, `${locale}: ${key}`)
         const note = lookup(messages, "pages.instructor.whatsNew.body")

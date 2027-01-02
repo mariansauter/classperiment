@@ -695,9 +695,9 @@ test("formatting of items and exposure logs reads back", () => {
 // --- v0.23 (batch 10): the French, Spanish, Italian and Brazilian Portuguese sets -----------------
 
 // the delivered version ids, kept as delivered (accents and "PT-BR" pass every rule of the code)
-const TE_DELIVERED_VERSIONS: Record<TeLanguage, string> = { de: "Astronomie DE 1", en: "Astronomy EN 1", fr: "Astronomie FR 1", es: "Astronomía ES 1", it: "Astronomia IT 1", pt: "Astronomia PT-BR 1", el: "Αστρονομία EL 1", pl: "Astronomia PL 1", tr: "Astronomi TR 1", zh: "天文学 ZH 1", ja: "天文学 JA 1", ar: "علم الفلك AR 1", fa: "نجوم FA 1", he: "אסטרונומיה HE 1" }
+const TE_DELIVERED_VERSIONS: Record<TeLanguage, string> = { de: "Astronomie DE 1", en: "Astronomy EN 1", fr: "Astronomie FR 1", es: "Astronomía ES 1", it: "Astronomia IT 1", pt: "Astronomia PT-BR 1", el: "Αστρονομία EL 1", pl: "Astronomia PL 1", tr: "Astronomi TR 1", zh: "天文学 ZH 1", ja: "天文学 JA 1", ar: "علم الفلك AR 1", fa: "نجوم FA 1", he: "אסטרונומיה HE 1", hu: "Csillagászat HU 1" }
 // the sets beside the German one (English since batch 11)
-const TE_NEW_LANGUAGES = ["en", "fr", "es", "it", "pt", "el", "pl", "tr", "zh", "ja", "ar", "fa", "he"] as const
+const TE_NEW_LANGUAGES = ["en", "fr", "es", "it", "pt", "el", "pl", "tr", "zh", "ja", "ar", "fa", "he", "hu"] as const
 // a version id this build does not know (until batch 11 the tests used "Astronomy EN 1")
 const TE_UNKNOWN_VERSION = "Astronomy EN 9"
 
@@ -708,8 +708,8 @@ const TE_UNKNOWN_VERSION = "Astronomy EN 9"
 // (\b knows no Greek letters, so the Greek word is replaced without it);
 // so equal values mean an unchanged truth value
 const SCALE_WORDS: Array<[RegExp, number]> = [
-    [/^(Milliarden|Milliarde|milliards|milliard|miliardi|bilhões|bilhão|δισεκατομμύρια|δισεκατομμύριο|miliard|miliarda|miliardy|miliardów|milyar)$/, 1e9],
-    [/^(Millionen|millions|millones|milioni|milhões|εκατομμύρια|εκατομμύριο|milion|miliony|milionów|milyon)$/, 1e6]
+    [/^(Milliarden|Milliarde|milliards|milliard|miliardi|bilhões|bilhão|δισεκατομμύρια|δισεκατομμύριο|miliard|miliarda|miliardy|miliardów|milyar|milliárd)$/, 1e9],
+    [/^(Millionen|millions|millones|milioni|milhões|εκατομμύρια|εκατομμύριο|milion|miliony|milionów|milyon|millió)$/, 1e6]
 ]
 // batch 11: English writes the comma as the thousands separator and the point
 // as the decimal mark ("6,100", "24.6"), with the short-scale words "million"
@@ -774,8 +774,8 @@ function teNumbers(text: string, language: TeLanguage = "de"): number[] {
     return values
 }
 
-test("material v0.23: en, fr, es, it, pt, el, pl, tr, zh, ja, ar, fa, he hold the German table (ids, lists, planets, topics, truth values, numbers), 24 unique sentences each, the delivered version ids", () => {
-    assert.deepEqual([...TE_LANGUAGES], ["de", "en", "fr", "es", "it", "pt", "el", "pl", "tr", "zh", "ja", "ar", "fa", "he"])
+test("material v0.23: en, fr, es, it, pt, el, pl, tr, zh, ja, ar, fa, he, hu hold the German table (ids, lists, planets, topics, truth values, numbers), 24 unique sentences each, the delivered version ids", () => {
+    assert.deepEqual([...TE_LANGUAGES], ["de", "en", "fr", "es", "it", "pt", "el", "pl", "tr", "zh", "ja", "ar", "fa", "he", "hu"])
     assert.equal(TE_MATERIALS.de, TE_MATERIAL)
     for (const language of TE_LANGUAGES) {
         const material = TE_MATERIALS[language]
@@ -877,6 +877,11 @@ test("material v0.23: en, fr, es, it, pt, el, pl, tr, zh, ja, ar, fa, he hold th
     assert.equal(TE_MATERIALS.he.practiceSentence, "בשבוע יש שבעה ימים.")
     assert.deepEqual(TE_MATERIALS.he.sources.map((source) => source.name), ["כוכב חמה", "נוגה", "מאדים", "צדק", "שבתאי", "נפטון"])
     assert.deepEqual(teNumbers("בממוצע כ־1.4 מיליארד ק״מ. בממוצע כ־58 מיליון ק״מ. כ־12,104 ק״מ. כ־24.6 שעות. כ־12 שנים.", "he"), [1400000000, 58000000, 12104, 24.6, 12])
+    assert.equal(teStatementIn(TE_MATERIALS.hu, "ME2")?.text, "A Merkúr sugara körülbelül 6100 kilométer.")
+    assert.equal(teStatementIn(TE_MATERIALS.hu, "SA4")?.fact, "átlagosan kb. 1,4 milliárd km.")
+    assert.equal(TE_MATERIALS.hu.practiceSentence, "Egy hét 7 napból áll.")
+    assert.deepEqual(TE_MATERIALS.hu.sources.map((source) => source.name), ["Merkúr", "Vénusz", "Mars", "Jupiter", "Szaturnusz", "Neptunusz"])
+    assert.deepEqual(teNumbers("átlagosan kb. 1,4 milliárd km. átlagosan kb. 58 millió km. kb. 12\u00a0104 km. kb. 24,6 óra. kb. 12 év.", "hu"), [1400000000, 58000000, 12104, 24.6, 12])
     // the English set (batch 11), verbatim: comma thousands, point decimals, the short-scale billion, British "kilometres"
     assert.equal(teStatementIn(TE_MATERIALS.en, "ME2")?.text, "Mercury has a radius of about 6,100 kilometres.")
     assert.equal(teStatementIn(TE_MATERIALS.en, "MA1")?.text, "Mars takes about 24.6 hours to rotate once on its axis.")
@@ -908,13 +913,14 @@ test("material v0.23: en, fr, es, it, pt, el, pl, tr, zh, ja, ar, fa, he hold th
     assert.equal(teLangTag("ar"), "ar")
     assert.equal(teLangTag("fa"), "fa")
     assert.equal(teLangTag("he"), "he")
+    assert.equal(teLangTag("hu"), "hu")
     assert.equal(teLangTag("de"), "de")
     // the registry's shared helper gives the same tag for every set
     for (const language of TE_LANGUAGES) assert.equal(teLangTag(language), materialLangTag(language), language)
 })
 
-test("material v0.23: a page in en, fr, es, it, pt-BR, el, pl, tr, zh-CN, ja, ar, fa or he gets its own set and version; de and every other page the German one", () => {
-    for (const [locale, language] of [["en", "en"], ["en-US", "en"], ["fr", "fr"], ["es", "es"], ["it", "it"], ["pt-BR", "pt"], ["fr-CA", "fr"], ["pt", "pt"], ["el", "el"], ["pl", "pl"], ["tr", "tr"], ["zh-CN", "zh"], ["ja", "ja"], ["ar", "ar"], ["fa", "fa"], ["he", "he"]] as const) {
+test("material v0.23: a page in en, fr, es, it, pt-BR, el, pl, tr, zh-CN, ja, ar, fa, he or hu gets its own set and version; de and every other page the German one", () => {
+    for (const [locale, language] of [["en", "en"], ["en-US", "en"], ["fr", "fr"], ["es", "es"], ["it", "it"], ["pt-BR", "pt"], ["fr-CA", "fr"], ["pt", "pt"], ["el", "el"], ["pl", "pl"], ["tr", "tr"], ["zh-CN", "zh"], ["ja", "ja"], ["ar", "ar"], ["fa", "fa"], ["he", "he"], ["hu", "hu"]] as const) {
         const { material, isFallback } = teMaterialForLocale(locale)
         assert.equal(material, TE_MATERIALS[language], locale)
         assert.equal(material.version, TE_DELIVERED_VERSIONS[language], locale)
@@ -1052,7 +1058,7 @@ test("material v0.23: the runs per material version and the mixed note only in a
     assert.equal(row(greek, "runsEl")?.label, "Runs with the Greek statements (Αστρονομία EL 1)")
     assert.equal(row(greek, "runsEl")?.labelKey, "pages.instructorSession.results.presenter.labels.teRunsEl")
     assert.deepEqual(greek.methods!.warnings, [])
-    // a class in each language of the same month and of the next (ar, fa, he): its own row, no note
+    // a class in each language of the same month and of the next (ar, fa, he, hu): its own row, no note
     for (const [language, id, label] of [
         ["pl", "runsPl", "Runs with the Polish statements (Astronomia PL 1)"],
         ["tr", "runsTr", "Runs with the Turkish statements (Astronomi TR 1)"],
@@ -1060,7 +1066,8 @@ test("material v0.23: the runs per material version and the mixed note only in a
         ["ja", "runsJa", "Runs with the Japanese statements (天文学 JA 1)"],
         ["ar", "runsAr", "Runs with the Arabic statements (علم الفلك AR 1)"],
         ["fa", "runsFa", "Runs with the Persian statements (نجوم FA 1)"],
-        ["he", "runsHe", "Runs with the Hebrew statements (אסטרונומיה HE 1)"]
+        ["he", "runsHe", "Runs with the Hebrew statements (אסטרונומיה HE 1)"],
+        ["hu", "runsHu", "Runs with the Hungarian statements (Csillagászat HU 1)"]
     ] as const) {
         const own = viewOf([inLanguage(valid("A", 1, 2, 3), language), inLanguage(valid("B", 2, 3, 3), language)])
         assert.deepEqual(rowIds(own), [...GERMAN_ROWS, id])
@@ -1088,7 +1095,7 @@ test("material v0.23: the runs per material version and the mixed note only in a
     const read = (locale: string) => JSON.parse(fs.readFileSync(path.resolve(process.cwd(), `messages/${locale}.json`), "utf8")) as Record<string, unknown>
     const lookup = (messages: Record<string, unknown>, key: string) => key.split(".").reduce<unknown>((node, part) => (node && typeof node === "object" ? (node as Record<string, unknown>)[part] : undefined), messages)
     for (const messages of [read("en"), read("de")]) {
-        for (const id of ["De", "En", "Fr", "Es", "It", "Pt", "El", "Pl", "Tr", "Zh", "Ja", "Ar", "Fa", "He"]) assert.equal(typeof lookup(messages, `pages.instructorSession.results.presenter.labels.teRuns${id}`), "string", id)
+        for (const id of ["De", "En", "Fr", "Es", "It", "Pt", "El", "Pl", "Tr", "Zh", "Ja", "Ar", "Fa", "He", "Hu"]) assert.equal(typeof lookup(messages, `pages.instructorSession.results.presenter.labels.teRuns${id}`), "string", id)
         assert.equal(typeof lookup(messages, "pages.instructorSession.results.presenter.methodsWarnings.truth_effect_mixedLanguages"), "string")
     }
 })
@@ -1124,9 +1131,9 @@ test("material v0.23: the runtime copy of no locale changes a sentence, a correc
         }
     }
     const keys = TE_LANGUAGES.map((language) => materialMarkerKey("truth_effect", TE_MATERIALS[language].version))
-    assert.equal(new Set(keys).size, 14)
+    assert.equal(new Set(keys).size, 15)
     assert.equal(keys[0], "classperiment.materialSeen:truth_effect:Astronomie DE 1")
-    // the run sets the marker of its own set and reads the markers of all fourteen: the German statements seen
+    // the run sets the marker of its own set and reads the markers of all fifteen: the German statements seen
     // before make a French or an English run a repeat
     assert.deepEqual(teMaterialVersions(), TE_LANGUAGES.map((language) => TE_MATERIALS[language].version))
     const runner = fs.readFileSync(path.resolve(process.cwd(), "src", "lib", "tasks", "truth_effect.tsx"), "utf8")

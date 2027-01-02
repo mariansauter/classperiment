@@ -216,7 +216,7 @@ export interface ServerConfig {
     // optional instructor-provided link students see after finishing (non-sensitive)
     feedbackUrl?: string
     // v0.25 (decision 5): the material language every run of the session
-    // uses ("de", "en", "fr", "es", "it", "pt", "el", "pl", "tr", "zh", "ja", "ar", "fa", "he"; material/sessionLanguage.ts),
+    // uses ("de", "en", "fr", "es", "it", "pt", "el", "pl", "tr", "zh", "ja", "ar", "fa", "he", "hu"; material/sessionLanguage.ts),
     // whatever the language of the student's page. Absent: each device's own
     // language (the choice, and every session created before v0.25)
     materialLanguage?: string

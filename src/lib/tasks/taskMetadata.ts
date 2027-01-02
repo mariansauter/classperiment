@@ -1243,9 +1243,9 @@ export const AFFECTIVE_PRIMING_TASK_VERSION = "1.0"
 // the frozen German word set; a changed word is a new version
 export const AFP_MATERIAL_VERSION = "de-1"
 // one frozen set per material language (Batch 10: fr, es, it and the
-// Brazilian set under the language pt; Batch 11: en; December 2026: el, pl, tr, zh, ja; January 2027: ar, fa, he; the
+// Brazilian set under the language pt; Batch 11: en; December 2026: el, pl, tr, zh, ja; January 2027: ar, fa, he, hu; the
 // ids as delivered)
-export const AFP_MATERIAL_VERSIONS = { de: AFP_MATERIAL_VERSION, en: "en-1", fr: "fr-1", es: "es-1", it: "it-1", pt: "pt-BR-1", el: "el-1", pl: "pl-1", tr: "tr-1", zh: "zh-1", ja: "ja-1", ar: "ar-1", fa: "fa-1", he: "he-1" } as const
+export const AFP_MATERIAL_VERSIONS = { de: AFP_MATERIAL_VERSION, en: "en-1", fr: "fr-1", es: "es-1", it: "it-1", pt: "pt-BR-1", el: "el-1", pl: "pl-1", tr: "tr-1", zh: "zh-1", ja: "ja-1", ar: "ar-1", fa: "fa-1", he: "he-1", hu: "hu-1" } as const
 export const AFP_STRUCTURE = {
     SECTIONS: 3,
     // 8 trials of each of the four cells per section
@@ -1475,8 +1475,8 @@ export const IAT_TASK_VERSION = "1.0"
 // the frozen German word set; a changed word is a new version
 export const IAT_MATERIAL_VERSION = "de-1"
 // one frozen set per material language (Batch 10: fr, es, it and the
-// Brazilian set under the language pt; December 2026: el, pl, tr, zh, ja; January 2027: ar, fa, he; the ids as delivered)
-export const IAT_MATERIAL_VERSIONS = { de: IAT_MATERIAL_VERSION, en: "en-1", fr: "fr-1", es: "es-1", it: "it-1", pt: "pt-BR-1", el: "el-1", pl: "pl-1", tr: "tr-1", zh: "zh-1", ja: "ja-1", ar: "ar-1", fa: "fa-1", he: "he-1" } as const
+// Brazilian set under the language pt; December 2026: el, pl, tr, zh, ja; January 2027: ar, fa, he, hu; the ids as delivered)
+export const IAT_MATERIAL_VERSIONS = { de: IAT_MATERIAL_VERSION, en: "en-1", fr: "fr-1", es: "es-1", it: "it-1", pt: "pt-BR-1", el: "el-1", pl: "pl-1", tr: "tr-1", zh: "zh-1", ja: "ja-1", ar: "ar-1", fa: "fa-1", he: "he-1", hu: "hu-1" } as const
 export const IAT_STRUCTURE = {
     SECTIONS: 7,
     // trials of sections 1 to 7: 190 in all; 3, 4, 6 and 7 (120) enter D

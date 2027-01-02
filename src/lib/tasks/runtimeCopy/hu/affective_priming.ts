@@ -1,0 +1,81 @@
+import { section, type TaskRuntimeCopyEntry } from "../types"
+
+// No entry may match a word of the material (affectivePrimingMaterials.ts):
+// the stimulus words pass through this table too (tests/affectivePriming.test.ts).
+export default {
+    instructions: section({
+        "Classifying words": "Szavak besorolása",
+        "You will see two words in quick succession. Classify the second word as positive or negative as quickly and accurately as possible. Ignore the first word.": "Két szót látsz gyorsan egymás után. Döntsd el a második szóról minél gyorsabban és pontosabban, hogy pozitív vagy negatív. Az első szót hagyd figyelmen kívül.",
+        "Use the keys F and J or, on a touch screen, the two side buttons. Your response keys stay the same throughout.": "Az F és a J billentyűt használd, érintőképernyőn a két oldalsó gombot. Az, hogy melyik mit jelent, a feladat végéig nem változik.",
+        "You will practise before three short sections. In a classroom session, the explanation and results appear after the instructor releases them.": "Először gyakorolsz, utána három rövid szakasz következik. Élő munkamenetben a magyarázat és az eredmények akkor jelennek meg, amikor az oktató megmutatja a kurzus eredményét.",
+        // the example sentence around the two practice words (spans with lang="de")
+        "Example: ": "Példa: ",
+        " = positive, ": " = pozitív, ",
+        " = negative.": " = negatív.",
+        "Total trials: 12 practice trials, then 96 in 3 sections": "Összes próba: 12 gyakorló próba, majd 96 próba 3 szakaszban"
+    }),
+    runner: section({
+        "F / left means positive; J / right means negative.": "F / bal oldal: pozitív. J / jobb oldal: negatív.",
+        "F / left means negative; J / right means positive.": "F / bal oldal: negatív. J / jobb oldal: pozitív.",
+        "First 12 practice trials with feedback, then three sections of 32 trials.": "Először 12 gyakorló próba visszajelzéssel, utána három szakasz, egyenként 32 próbával.",
+        "Start practice": "Gyakorlás indítása",
+        "Positive": "Pozitív",
+        "Negative": "Negatív",
+        "Left": "Bal",
+        "Right": "Jobb",
+        "Section ": "Szakasz: ",
+        " of 3": " / 3",
+        " of 96 done": " / 96 próba kész",
+        "Practice": "Gyakorlás",
+        "Trial ": "Próba: ",
+        " of 12": " / 12",
+        "Correct": "Helyes",
+        "Other category": "Másik kategória",
+        "Please answer faster": "Válaszolj gyorsabban",
+        "The task paused: please use either the keys or the side buttons within a trial. Continue when you are ready.": "A feladat szünetel: egy próbán belül vagy csak a billentyűket, vagy csak az oldalsó gombokat használd. Folytasd, ha készen állsz.",
+        "The task paused because the page was in the background or not in focus. Continue when you are ready.": "A feladat szünetel, mert az oldal a háttérbe került, vagy nem ez volt az aktív ablak. Folytasd, ha készen állsz.",
+        "Continue": "Tovább",
+        "The practice is over. In the sections there is no feedback after individual answers. The mapping stays the same.": "Vége a gyakorlásnak. A szakaszokban nincs visszajelzés az egyes válaszok után. Az nem változik, hogy melyik oldal mit jelent.",
+        "Section 1 of 3 – Start": "1. szakasz indítása (összesen 3)",
+        "Please check the mapping once more.": "Nézd meg még egyszer, melyik oldal mit jelent.",
+        "Repeat practice": "Gyakorlás ismétlése",
+        "The mapping was not yet secure enough during the practice, so the task ends here without the main part. Your participation is counted.": "A gyakorlásban még nem rögzült eléggé, melyik oldal mit jelent, ezért a feladat itt véget ér, az éles próbák nélkül. A részvételed így is számít.",
+        "Pause – continue with section 2 of 3": "Szünet – tovább a 2. szakaszra (összesen 3)",
+        "Pause – continue with section 3 of 3": "Szünet – tovább a 3. szakaszra (összesen 3)",
+        "Done. Thank you.": "Kész. Köszönjük.",
+        // the example of the preview: a practice word and its category
+        "positive": "pozitív",
+        "negative": "negatív"
+    }),
+    summary: section({
+        "Affective / evaluative priming": "Affektív / evaluatív előfeszítés",
+        "Your observed difference is": "Nálad a megfigyelt különbség",
+        ": mismatching minus matching word pairs.": ": eltérő mínusz egyező értékelésű szópárok.",
+        "This describes this run. A single run does not show a stable trait of yours.": "Ez csak a mostani válaszaidat írja le. Egyetlen alkalomból nem lehet tartós tulajdonságodra következtetni.",
+        "For your run, there are not enough valid answers in at least one condition. Your participation is counted in the progress.": "Legalább egy feltételben nem volt elég érvényes válaszod. A részvételed így is számít.",
+        "Difference": "Különbség",
+        "practice not passed: no main part": "a gyakorlás nem sikerült: nem voltak éles próbák",
+        "not all 96 trials completed": "nem készült el mind a 96 próba",
+        "fewer than 12 usable answers in a condition": "12-nél kevesebb használható válasz az egyik feltételben",
+        "mismatching minus matching": "eltérő − egyező",
+        "Evaluation matches": "Egyező értékelés",
+        "Evaluation does not match": "Eltérő értékelés",
+        "mean of two medians": "két medián átlaga",
+        "Accuracy": "Pontosság",
+        "all valid trials": "az összes érvényes próba",
+        "First word → second word": "Első szó → második szó",
+        "Median": "Medián",
+        "Correct / valid": "Helyes / érvényes",
+        "Usable": "Használható",
+        "Errors": "Hibák",
+        "Timeouts": "Időtúllépés",
+        "Under 200 ms": "200 ms alatt",
+        "Technical": "Technikai hiba",
+        "positive → positive": "pozitív → pozitív",
+        "negative → negative": "negatív → negatív",
+        "positive → negative": "pozitív → negatív",
+        "negative → positive": "negatív → pozitív",
+        "Usable: correct answers from 200 to 1800 ms in valid trials; at least 12 per condition are needed.": "Használható: érvényes próbában adott helyes válasz, 200 és 1800 ms között. Feltételenként legalább 12 ilyen válasz kell.",
+        "Presses before the second word:": "Lenyomások a második szó előtt:"
+    })
+} satisfies TaskRuntimeCopyEntry

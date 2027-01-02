@@ -4,6 +4,19 @@ All notable changes to the platform since the first deployed release (v0.2.1), n
 
 ---
 
+## v1.3.0 — 2027-01-02
+
+### v1.3.0 in short: Hungarian is live, with the notice that the translation is not verified yet
+- **Hungarian.** `hu` is a live row of the locale registry (`verified: false`): the pages under `/hu`, the language menu, the sitemap and hreflang, and the suggestion for browsers set to Hungarian. Translated are the pages, the texts inside all 89 tasks and the material of the ten tasks that carry material per language (for example the statement set `Csillagászat HU 1`). The translation was made by machine with a style sheet, read by machine and reviewed independently by machine. No native speaker has read it yet; each page says so and links to English. The legal pages are not translated. The last-resort error page has its Hungarian texts. A class CSV from a Hungarian dashboard uses semicolons and a decimal comma.
+- **Typed words.** In the Hungarian word pool of the font-size task, accents never decide whether a typed word counts: ö and ő count as o, ü and ű as u.
+- **Made-up names.** The Hungarian set of the conditioning task uses Tovo, Mebo and Sigu for T, M and S.
+- **English and German pages.** The line on the lecturers' page that names the languages lists Hungarian, and so does the description of the column `ui_locale` in the codebook. The dashboard has three row labels for runs with the Hungarian material, and the codebook names the Hungarian sets and versions, the three names and the rule for typed words. Nothing else changes there.
+- **Five languages stay at the preview state.** Greek, Chinese (simplified), Arabic, Persian and Hebrew sit in the repository as preview rows. A production build does not route them and does not offer their material.
+- **Unchanged.** Stimuli, timing and scoring of every task in the nine languages that were live, every CSV column, the legal texts. No migration.
+- **Release.** Decided by the owner on 2027-01-02.
+
+---
+
 ## v1.2.0 — 2027-01-01
 
 ### v1.2.0 in short: Turkish is live, with the notice that the translation is not verified yet

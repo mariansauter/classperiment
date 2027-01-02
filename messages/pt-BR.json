@@ -262,7 +262,7 @@
         "title": "Bom saber",
         "items": {
           "duration": "Com as configurações padrão, a tarefa em si leva de meio minuto a cerca de seis minutos, conforme a tarefa; a estimativa aparece ao lado de cada uma.",
-          "languages": "Disponível em inglês e alemão; português, francês, espanhol, italiano, polonês, japonês e turco são novos e ainda não foram revisados.",
+          "languages": "Disponível em inglês e alemão; português, francês, espanhol, italiano, polonês, japonês, turco e húngaro são novos e ainda não foram revisados.",
           "devices": "Funciona no navegador, em celular, tablet ou notebook.",
           "csv": "Você pode exportar os resultados em arquivo CSV.",
           "feedback": "Dúvidas ou problemas? Use o link “Feedback” no rodapé."
@@ -1883,6 +1883,7 @@
             "teRunsAr": "Aplicações com as afirmações em árabe (علم الفلك AR 1)",
             "teRunsFa": "Aplicações com as afirmações em persa (نجوم FA 1)",
             "teRunsHe": "Aplicações com as afirmações em hebraico (אסטרונומיה HE 1)",
+            "teRunsHu": "Aplicações com as afirmações em húngaro (Csillagászat HU 1)",
             "teItemsTitle": "Afirmações uma a uma",
             "teItemDifference": "Repetidas − novas",
             "teTagTrue": "verdadeira",
@@ -2259,6 +2260,7 @@
             "scmRunsAr": "Aplicações com os nomes dos objetos em árabe (scm-ar-own-v1)",
             "scmRunsFa": "Aplicações com os nomes dos objetos em persa (scm-fa-own-v1)",
             "scmRunsHe": "Aplicações com os nomes dos objetos em hebraico (scm-he-own-v1)",
+            "scmRunsHu": "Aplicações com os nomes dos objetos em húngaro (scm-hu-own-v1)",
             "scmPresentTypical": "Na imagem, típico",
             "scmPresentUnusual": "Na imagem, incomum",
             "scmMissingTypical": "Fora da imagem, típico",
@@ -2442,6 +2444,7 @@
             "ecRunsAr": "Aplicações com o material em árabe (ec-word-ar-v1)",
             "ecRunsFa": "Aplicações com o material em persa (ec-word-fa-v1)",
             "ecRunsHe": "Aplicações com o material em hebraico (ec-word-he-v1)",
+            "ecRunsHu": "Aplicações com o material em húngaro (ec-word-hu-v1)",
             "materialVersionRuns": "Aplicações com a versão do material {version}",
             "ecTimingOff": "Fases de pareamento com desvio de mais de 50 ms em relação ao previsto (soma de todas as aplicações)",
             "ecTimingMax": "Maior desvio de uma fase de pareamento em relação ao previsto, mediana entre as pessoas",

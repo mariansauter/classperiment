@@ -7,7 +7,7 @@ import { matchLocale } from "./resolveLocale"
 export const FEEDBACK_TYPES = ["bug", "idea", "other"] as const
 export type FeedbackType = (typeof FEEDBACK_TYPES)[number]
 
-// a locale this build routes (production: en, de, fr, es, pt-BR, it, pl, tr, ja); stored in
+// a locale this build routes (production: en, de, fr, es, pt-BR, it, pl, tr, ja, hu); stored in
 // feedback.locale, a varchar(5): every registry code is at most 5 characters
 // (tests/feedback.test.ts guards it)
 export type FeedbackLocale = AppLocale

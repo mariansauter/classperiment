@@ -119,7 +119,8 @@ export interface FreeRecallScoringOptions {
     // and the intrusion words alike (the font-size task's French, Spanish,
     // Italian and Portuguese pools: foldDiacritics; its Greek pool: foldGreek; its Polish
     // pool: foldPolish; its Turkish pool: foldTurkish; its Japanese pool: foldJapanese;
-    // its Arabic pool: foldArabic; its Persian pool: foldPersian; its Hebrew pool: foldHebrew);
+    // its Arabic pool: foldArabic; its Persian pool: foldPersian; its Hebrew pool: foldHebrew; its Hungarian
+    // pool: foldHungarian);
     // none: the entries as normalised (every German and English list, the Chinese pool)
     fold?: (value: string) => string
 }
@@ -154,6 +155,15 @@ export function foldPolish(value: string): string {
 // ü = ue) is taken back to o and u ("köprü", "kopru" and "KÖPRÜ" = "kopru").
 export function foldTurkish(value: string): string {
     return foldDiacritics(value).replace(/ı/g, "i").replace(/oe/g, "o").replace(/ue/g, "u")
+}
+
+// January 2027: the fold of a Hungarian pool, for an entry after normalizeEntry. A word
+// typed without its accents, with ö and ü or the old stand-ins õ and û for ő and ű, and in
+// capitals matches its target: foldDiacritics gives the plain vowels, and the German
+// step of normalizeEntry (ö = oe, ü = ue) is taken back to o and u ("tükör", "tukor" and
+// "TÜKÖR" = "tukor"). Words that differ only in an accent (kor, kór, kör) become one.
+export function foldHungarian(value: string): string {
+    return foldDiacritics(value).replace(/oe/g, "o").replace(/ue/g, "u")
 }
 
 // December 2026: katakana as hiragana, so the two count as the same. The voicing

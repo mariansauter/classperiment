@@ -1,7 +1,7 @@
 // Font stacks and line heights per writing system (v0.22.0). The app ships
 // Latin font files only (Public Sans, Space Grotesk, IBM Plex Mono; latin
 // subset, see LICENSES.md and coverage.json; the latin-ext subset for the
-// letters of Polish and Turkish is wired in globals.css). A page in another script sets
+// letters of Polish, Turkish and Hungarian is wired in globals.css). A page in another script sets
 // <html data-script="…"> (src/app/layout.tsx; only for a script that is not
 // Latin, so en and de pages keep their markup), and globals.css then puts the
 // system fonts of that script after the app's font: --font-script-sans and

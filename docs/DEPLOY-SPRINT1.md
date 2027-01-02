@@ -976,7 +976,7 @@ first 200 characters of the answer are logged).
 ## Part 15 — preview locales never reach production (added 2026-11-08, v0.22.0)
 
 From v0.22.0 the app knows more languages than it routes: production routes exactly the live languages (`en`
-and `de` until v0.23; since v0.23 also `fr`, `es`, `pt-BR` and `it`, since v1.1 `pl` and `ja`, since v1.2 `tr`, which show a notice that the translation
+and `de` until v0.23; since v0.23 also `fr`, `es`, `pt-BR` and `it`, since v1.1 `pl` and `ja`, since v1.2 `tr`, since v1.3 `hu`, which show a notice that the translation
 has not been verified yet), and a preview language (the pseudo locale `fr-XA` and the languages that are translated but not switched on) exists only in a build
 made with the variable `NEXT_PUBLIC_PREVIEW_LOCALES`. Next inlines the variable at build time, so it must never be set on the VM: not in
 `~/apps/classroom/.env.production` (which `deploy.sh` sources and Next also reads during `npm run build`), not in
@@ -990,4 +990,4 @@ opt-in never goes onto the VM. Without a flag, after `npm run build`, the script
 fails when a live language is missing or anything else is routed (`/fr-XA/news/feed.xml`). CI runs it after its
 production build and builds the preview once more with `fr-XA` (`--preview=fr-XA`; until v0.23 with `fr,es`).
 `/robots.txt` and `/sitemap.xml` are new static routes of the app (nothing to configure in nginx; the sitemap
-lists the public pages in the live languages, since v0.23 `en`, `de`, `fr`, `es`, `pt-BR` and `it`, since v1.1 also `pl` and `ja`, since v1.2 `tr`).
+lists the public pages in the live languages, since v0.23 `en`, `de`, `fr`, `es`, `pt-BR` and `it`, since v1.1 also `pl` and `ja`, since v1.2 `tr`, since v1.3 `hu`).

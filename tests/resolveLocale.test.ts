@@ -11,10 +11,10 @@ import { getRouteLocale, LOCALE_COOKIE_NAME, matchLocale, parseAcceptLanguage, r
 
 // explicit lists: a build with en and de (production until v0.23), one with
 // two further languages, one with the pseudo locale; the default list is this
-// build's (no preview variable: the nine live locales since v1.2.0)
+// build's (no preview variable: the ten live locales since v1.3.0)
 const EN_DE: AppLocale[] = ["en", "de"]
 const PREVIEW: AppLocale[] = ["en", "de", "fr", "es"]
-const PRODUCTION: AppLocale[] = ["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja"]
+const PRODUCTION: AppLocale[] = ["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja", "hu"]
 const WITH_PSEUDO: AppLocale[] = ["en", "de", "fr-XA"]
 
 test("matchLocale: exact code (any case), then base language; unknown, empty and non-strings give null; never throws", () => {
@@ -42,7 +42,7 @@ test("matchLocale: a preview locale only when the build routes it", () => {
     assert.equal(matchLocale("fr", PREVIEW), "fr")
     assert.equal(matchLocale("fr-CA", PREVIEW), "fr")
     assert.equal(matchLocale("ES-mx", PREVIEW), "es")
-    // the default list is this build's (no preview variable in the test run): since v1.2.0 the nine live locales
+    // the default list is this build's (no preview variable in the test run): since v1.3.0 the ten live locales
     assert.deepEqual(enabledLocales(undefined), PRODUCTION)
     assert.equal(matchLocale("fr"), "fr")
     assert.equal(matchLocale("pt-BR"), "pt-BR")
@@ -50,12 +50,13 @@ test("matchLocale: a preview locale only when the build routes it", () => {
     assert.equal(matchLocale("pl-PL"), "pl")
     assert.equal(matchLocale("tr-TR"), "tr")
     assert.equal(matchLocale("ja-JP"), "ja")
+    assert.equal(matchLocale("hu-HU"), "hu")
     assert.equal(matchLocale("el"), null, "a preview locale this build does not route")
     assert.equal(matchLocale("de"), "de")
     assert.equal(matchLocale("nl"), null)
 })
 
-test("a first visit without a cookie, by the browser's language (a build without the preview variable, v1.2.0)", () => {
+test("a first visit without a cookie, by the browser's language (a build without the preview variable, v1.3.0)", () => {
     // the root redirect and the unprefixed stubs take this answer (getRequestLocale)
     const firstVisit = (acceptLanguage: string) => resolveServerLocale({ acceptLanguage })
     assert.equal(firstVisit("fr-FR,fr;q=0.9,en-US;q=0.8,en;q=0.7"), "fr")
@@ -69,6 +70,7 @@ test("a first visit without a cookie, by the browser's language (a build without
     assert.equal(firstVisit("pl-PL,pl;q=0.9,en;q=0.5"), "pl")
     assert.equal(firstVisit("ja,en-US;q=0.9,en;q=0.8"), "ja")
     assert.equal(firstVisit("tr-TR,tr;q=0.9,en-US;q=0.8"), "tr")
+    assert.equal(firstVisit("hu-HU,hu;q=0.9,en-US;q=0.8"), "hu")
     assert.equal(firstVisit("en-US,en;q=0.9"), "en")
     assert.equal(firstVisit("de-DE,de;q=0.9,en;q=0.8"), "de")
     assert.equal(firstVisit("nl-NL,nl;q=0.9"), "en", "a language the site does not have: English")

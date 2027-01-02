@@ -262,7 +262,7 @@
         "title": "Good to know",
         "items": {
           "duration": "With the default settings, the task itself takes between half a minute and about six minutes, depending on the task; the estimate is shown next to each task.",
-          "languages": "Available in English and German; French, Spanish, Italian, Brazilian Portuguese, Polish, Japanese and Turkish are new and not yet proof-read.",
+          "languages": "Available in English and German; French, Spanish, Italian, Brazilian Portuguese, Polish, Japanese, Turkish and Hungarian are new and not yet proof-read.",
           "devices": "Runs in the browser on a phone, tablet or laptop.",
           "csv": "You can export the results as a CSV file.",
           "feedback": "Questions or problems? Use the Feedback link in the footer."
@@ -1883,6 +1883,7 @@
             "teRunsAr": "Runs with the Arabic statements (علم الفلك AR 1)",
             "teRunsFa": "Runs with the Persian statements (نجوم FA 1)",
             "teRunsHe": "Runs with the Hebrew statements (אסטרונומיה HE 1)",
+            "teRunsHu": "Runs with the Hungarian statements (Csillagászat HU 1)",
             "teItemsTitle": "Statements in detail",
             "teItemDifference": "Repeated − new",
             "teTagTrue": "true",
@@ -2259,6 +2260,7 @@
             "scmRunsAr": "Runs with the Arabic object names (scm-ar-own-v1)",
             "scmRunsFa": "Runs with the Persian object names (scm-fa-own-v1)",
             "scmRunsHe": "Runs with the Hebrew object names (scm-he-own-v1)",
+            "scmRunsHu": "Runs with the Hungarian object names (scm-hu-own-v1)",
             "scmPresentTypical": "Present, typical",
             "scmPresentUnusual": "Present, unusual",
             "scmMissingTypical": "Missing, typical",
@@ -2442,6 +2444,7 @@
             "ecRunsAr": "Runs with the Arabic material (ec-word-ar-v1)",
             "ecRunsFa": "Runs with the Persian material (ec-word-fa-v1)",
             "ecRunsHe": "Runs with the Hebrew material (ec-word-he-v1)",
+            "ecRunsHu": "Runs with the Hungarian material (ec-word-hu-v1)",
             "materialVersionRuns": "Runs with the material version {version}",
             "ecTimingOff": "Pairing phases more than 50 ms off their plan (sum over the runs)",
             "ecTimingMax": "Largest deviation of a pairing phase from its plan, median of the persons",

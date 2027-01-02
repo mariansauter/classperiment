@@ -32,7 +32,8 @@ export const STROOP_WORDS: Readonly<Record<string, StroopWords | null>> = {
     ja: { RED: "赤", BLUE: "青" },
     ar: { RED: "أحمر", BLUE: "أزرق" },
     fa: { RED: "قرمز", BLUE: "آبی" },
-    he: { RED: "אדום", BLUE: "כחול" }
+    he: { RED: "אדום", BLUE: "כחול" },
+    hu: { RED: "PIROS", BLUE: "KÉK" }
 }
 
 export function stroopWords(locale: string): StroopWords {
@@ -61,7 +62,8 @@ export const LEFT_RIGHT_WORDS: Readonly<Record<string, LeftRightWords | null>> =
     ja: { left: "左", right: "右" },
     ar: { left: "يسار", right: "يمين" },
     fa: { left: "چپ", right: "راست" },
-    he: { left: "שמאל", right: "ימין" }
+    he: { left: "שמאל", right: "ימין" },
+    hu: { left: "BAL", right: "JOBB" }
 }
 
 export function leftRightWords(locale: string): LeftRightWords {
@@ -91,7 +93,8 @@ export const HEARTS_WORDS: Readonly<Record<string, HeartsWords | null>> = {
     ja: { heart: "ハート", flower: "花", ruleHeart: "ハート", ruleFlower: "花" },
     ar: { heart: "قلب", flower: "زهرة", ruleHeart: "قلب", ruleFlower: "زهرة" },
     fa: { heart: "قلب", flower: "گل", ruleHeart: "قلب", ruleFlower: "گل" },
-    he: { heart: "לב", flower: "פרח", ruleHeart: "לב", ruleFlower: "פרח" }
+    he: { heart: "לב", flower: "פרח", ruleHeart: "לב", ruleFlower: "פרח" },
+    hu: { heart: "szív", flower: "virág", ruleHeart: "SZÍV", ruleFlower: "VIRÁG" }
 }
 
 export function heartsWords(locale: string): HeartsWords {

@@ -393,11 +393,11 @@ function runMobileInputChecks() {
 
 function runLocaleChecks() {
     // v0.22.0: the registry (compiled with the routing import above); without the
-    // preview variable exactly the live locales are routed (v1.2.0: en, de, fr,
-    // es, pt-BR, it, pl, tr and ja; the pseudo locale fr-XA never)
+    // preview variable exactly the live locales are routed (v1.3.0: en, de, fr,
+    // es, pt-BR, it, pl, tr, ja and hu; the pseudo locale fr-XA never)
     const { BASE_LOCALES, LIVE_LOCALES, enabledLocales } = require("../src/lib/locale") as typeof import("../src/lib/locale")
-    const live = ["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja"]
-    assert.deepEqual([...LIVE_LOCALES], live, "the live locales should be exactly en, de, fr, es, pt-BR, it, pl, tr and ja")
+    const live = ["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja", "hu"]
+    assert.deepEqual([...LIVE_LOCALES], live, "the live locales should be exactly en, de, fr, es, pt-BR, it, pl, tr, ja and hu")
     assert.deepEqual(enabledLocales(""), live, "without the preview variable the supported locales should be exactly the live ones")
     assert.ok(!(enabledLocales("") as readonly string[]).includes("fr-XA"), "the pseudo locale is never routed without the preview variable")
     assert.deepEqual(routing.locales, enabledLocales(), "routing should follow the registry")
@@ -572,7 +572,7 @@ function runTaskRuntimeLocalizationChecks() {
     )
 
     // v0.22.0: every locale of the runtime-copy index; a live locale (de, and
-    // since v0.23 fr, es, pt-BR and it, since v1.1.0 pl and ja, since v1.2.0 tr) is always enforced, any other only once the manifest finds all its task
+    // since v0.23 fr, es, pt-BR and it, since v1.1.0 pl and ja, since v1.2.0 tr, since v1.3.0 hu) is always enforced, any other only once the manifest finds all its task
     // blocks complete (until then a report line, not a failure)
     provideAllRuntimeCopy()
     const taskCount = Object.keys(taskDefinitions).length

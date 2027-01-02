@@ -9,22 +9,22 @@ import { shareLocale } from "../src/lib/shareLinks"
 // v0.22.0 (Batch 7, module E): the join link, its QR code and the lesson
 // links keep the dashboard's live locale; a locale the build does not route
 // hands on English. v0.23: a preview build routes its preview locales, so
-// there the links keep those too; production routes the nine live locales
-// (en, de, fr, es, pt-BR, it, pl, tr, ja), so a French dashboard hands on a French link.
+// there the links keep those too; production routes the ten live locales
+// (en, de, fr, es, pt-BR, it, pl, tr, ja, hu), so a French dashboard hands on a French link.
 
 test("shareLocale in a production build: live locales unchanged, anything else English", () => {
-    // the test run is a production build: the nine live locales, no preview locale
-    assert.deepEqual([...ENABLED_LOCALES], ["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja"])
-    for (const value of ["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja"]) assert.equal(shareLocale(value), value)
+    // the test run is a production build: the ten live locales, no preview locale
+    assert.deepEqual([...ENABLED_LOCALES], ["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja", "hu"])
+    for (const value of ["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja", "hu"]) assert.equal(shareLocale(value), value)
     for (const value of ["fr-XA", "el", "pt", "zz", "DE", "FR", "", undefined, null, 42]) assert.equal(shareLocale(value), "en", String(value))
     // the list of a build without the variable is the same
     const production = enabledLocales(undefined)
-    for (const value of ["en", "de", "fr", "es", "pt-BR", "it", "pl", "ja", "tr", "el", "fr-XA", "zz", undefined]) assert.equal(shareLocale(value, production), shareLocale(value), String(value))
+    for (const value of ["en", "de", "fr", "es", "pt-BR", "it", "pl", "ja", "tr", "hu", "el", "fr-XA", "zz", undefined]) assert.equal(shareLocale(value, production), shareLocale(value), String(value))
 })
 
 test("shareLocale in a preview build: the locales the build routes are kept, the others give English", () => {
     const preview = enabledLocales("fr-XA")
-    assert.deepEqual(preview, ["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja", "fr-XA"])
+    assert.deepEqual(preview, ["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja", "hu", "fr-XA"])
     for (const value of preview) assert.equal(shareLocale(value, preview), value)
     // a code the registry lacks never is
     for (const value of ["zz", "FR", "", undefined, null]) assert.equal(shareLocale(value, preview), "en", String(value))

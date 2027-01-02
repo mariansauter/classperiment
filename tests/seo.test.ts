@@ -31,9 +31,9 @@ test("seo: one origin, absolute URLs", () => {
     assert.equal(localizedPath("news", "en"), "/en/news")
 })
 
-// v0.23: the live locales (owner decision of 2026-11-13; v1.1.0: pl and ja, v1.2.0: tr);
-// hreflang uses the registry's BCP-47 tag, which equals the code for all nine
-const LIVE = ["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja"]
+// v0.23: the live locales (owner decision of 2026-11-13; v1.1.0: pl and ja, v1.2.0: tr, v1.3.0: hu);
+// hreflang uses the registry's BCP-47 tag, which equals the code for all ten
+const LIVE = ["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja", "hu"]
 const languagesOf = (path: string, search = "") => ({
     ...Object.fromEntries(LIVE.map((code) => [code, `https://classperiment.com/${code}${path}${search}`])),
     "x-default": `https://classperiment.com/en${path}${search}`
@@ -59,16 +59,16 @@ test("seo: alternates name the page's own canonical URL and the live locales plu
 test("seo: a page requested under a segment this build does not route (the layout's 404) names no alternates", () => {
     assert.deepEqual(pageAlternates("/privacy", "de"), buildAlternates("/privacy", "de"))
     assert.deepEqual(pageAlternates("", "en"), buildAlternates("", "en"))
-    for (const code of ["fr", "es", "pt-BR", "it", "pl", "tr", "ja"]) assert.deepEqual(pageAlternates("/privacy", code), buildAlternates("/privacy", code), code)
+    for (const code of ["fr", "es", "pt-BR", "it", "pl", "tr", "ja", "hu"]) assert.deepEqual(pageAlternates("/privacy", code), buildAlternates("/privacy", code), code)
     for (const segment of ["fr-XA", "el", "pt", "support", "DE", "xx", ""]) assert.equal(pageAlternates("/privacy", segment), undefined, segment)
 })
 
-test("seo: the sitemap lists every public page in the nine live locales with its hreflang set, nothing else", () => {
+test("seo: the sitemap lists every public page in the ten live locales with its hreflang set, nothing else", () => {
     const entries = sitemapEntries()
     assert.deepEqual([...SITEMAP_PAGE_PATHS], PUBLIC_PAGE_PATHS.filter((path) => path !== "/rankings/compare"))
     assert.equal(entries.length, SITEMAP_PAGE_PATHS.length * LIVE.length)
     for (const entry of entries) {
-        assert.match(entry.url, /^https:\/\/classperiment\.com\/(en|de|fr|es|pt-BR|it|pl|tr|ja)(\/|$)/)
+        assert.match(entry.url, /^https:\/\/classperiment\.com\/(en|de|fr|es|pt-BR|it|pl|tr|ja|hu)(\/|$)/)
         assert.deepEqual(Object.keys(entry.alternates.languages), [...LIVE, "x-default"])
     }
     assert.ok(!entries.some((entry) => entry.url.includes("/fr-XA")), "never the pseudo locale")
@@ -103,8 +103,8 @@ test("seo: robots.txt allows everything public and names the sitemap", () => {
         "/de/instructor/session/",
         "/de/consent",
         "/de/instructions",
-        // v0.23: the further live locales get the same rules (v1.1.0: pl and ja, v1.2.0: tr too)
-        ...["fr", "es", "pt-BR", "it", "pl", "tr", "ja"].flatMap((locale) => [`/${locale}/task`, `/${locale}/result`, `/${locale}/instructor/session/`, `/${locale}/consent`, `/${locale}/instructions`])
+        // v0.23: the further live locales get the same rules (v1.1.0: pl and ja, v1.2.0: tr, v1.3.0: hu too)
+        ...["fr", "es", "pt-BR", "it", "pl", "tr", "ja", "hu"].flatMap((locale) => [`/${locale}/task`, `/${locale}/result`, `/${locale}/instructor/session/`, `/${locale}/consent`, `/${locale}/instructions`])
     ])
     // the matcher itself
     assert.ok(robotsRuleMatches("/*/task", "/en/try/task_switching"), "why a wildcard segment was wrong")

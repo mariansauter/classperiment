@@ -107,6 +107,9 @@ test("summary locale fields: the material language follows the run, so it never 
     assert.equal(withSummaryLocaleFields("affective_priming", { materialVersion: "he-1" }, "en", "en").materialLanguage, "he")
     assert.equal(withSummaryLocaleFields("font_size_jol", { poolVersion: "font-he-own-v1" }, "en", "en").materialLanguage, "he")
     assert.equal(withSummaryLocaleFields("truth_effect", { materialVersion: "אסטרונומיה HE 1" }, "en", "en").materialLanguage, "he")
+    assert.equal(withSummaryLocaleFields("affective_priming", { materialVersion: "hu-1" }, "en", "en").materialLanguage, "hu")
+    assert.equal(withSummaryLocaleFields("font_size_jol", { poolVersion: "font-hu-own-v1" }, "en", "en").materialLanguage, "hu")
+    assert.equal(withSummaryLocaleFields("truth_effect", { materialVersion: "Csillagászat HU 1" }, "en", "en").materialLanguage, "hu")
     // without a version, or with one the task does not list, the page and the run language decide as before
     assert.equal(withSummaryLocaleFields("drm_false_recognition", {}, "en", "en").materialLanguage, "en")
     assert.equal(withSummaryLocaleFields("drm_false_recognition", { materialVersion: "drm-de-own-v9" }, "en", "en").materialLanguage, "en")

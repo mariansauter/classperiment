@@ -9,7 +9,7 @@ import { dirAttribute, localeInfo } from "@/lib/locale"
 import { getPreferredLocale } from "@/lib/serverLocale"
 
 // Mock type system, self-hosted (committed woff2, latin subset covers German;
-// the latin-ext files for Polish and Turkish are declared in globals.css, so no
+// the latin-ext files for Polish, Turkish and Hungarian are declared in globals.css, so no
 // other page preloads them):
 // Space Grotesk for display headings, Public Sans for body, IBM Plex Mono for
 // session codes and metric values. No CDN request (Google-Fonts hotlinking is

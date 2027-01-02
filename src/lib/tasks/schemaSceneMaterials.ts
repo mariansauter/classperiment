@@ -39,6 +39,10 @@
 // own naming of our own drawings, no norms); not yet read by a native speaker:
 // scm-ar-own-v1, scm-fa-own-v1, scm-he-own-v1.
 //
+// January 2027: Hungarian names as delivered (internal/lang-wave/hu/material/
+// schema_scene_memory/hu.json and hu.notes.md; own naming of our own drawings, no
+// norms); not yet read by a native speaker: scm-hu-own-v1.
+//
 // A page in one of these languages runs its own names; every other page
 // keeps the German names with the "Task language: German." notice. A run
 // records its material version; the class result keeps the versions apart
@@ -159,7 +163,8 @@ export const SCM_MATERIAL_VERSIONS = {
     ja: "scm-ja-own-v1",
     ar: "scm-ar-own-v1",
     fa: "scm-fa-own-v1",
-    he: "scm-he-own-v1"
+    he: "scm-he-own-v1",
+    hu: "scm-hu-own-v1"
 } as const
 
 // a further language's objects: the German pool's ids, kinds, forms and
@@ -271,9 +276,17 @@ export const SCM_MATERIAL_HE: ScmMaterial = {
     examples: [{ id: "apple", de: "תפוח" }, { id: "key", de: "מפתח" }]
 }
 
+// Hungarian (own naming; no norms)
+export const SCM_MATERIAL_HU: ScmMaterial = {
+    version: SCM_MATERIAL_VERSIONS.hu,
+    objects: objectsNamed({ T1: "könyv", T2: "iratrendező", T3: "billentyűzet", T4: "telefon", T5: "asztali lámpa", T6: "naptár", T7: "boríték", T8: "ceruzatartó", U1: "békauszony", U2: "fazék", U3: "bokszkesztyű", U4: "játékrakéta", U5: "hegedű", U6: "úszógumi", U7: "kerti lapát", U8: "plüssmaci" }),
+    slots: SCM_SLOTS,
+    examples: [{ id: "apple", de: "alma" }, { id: "key", de: "kulcs" }]
+}
+
 // the material registry's spec (src/lib/tasks/material): the German names on
 // every page without names of its own (with the "Task language" notice), the
-// English and the twelve further sets on their own pages
+// English and the thirteen further sets on their own pages
 export const SCM_MATERIAL_SPEC: TaskMaterialSpec<ScmMaterial> = defineMaterialSpec<ScmMaterial>({
     taskName: "schema_scene_memory",
     kinds: ["words", "pictures"],
@@ -291,7 +304,8 @@ export const SCM_MATERIAL_SPEC: TaskMaterialSpec<ScmMaterial> = defineMaterialSp
         { language: "ja", version: SCM_MATERIAL_VERSIONS.ja, material: SCM_MATERIAL_JA },
         { language: "ar", version: SCM_MATERIAL_VERSIONS.ar, material: SCM_MATERIAL_AR },
         { language: "fa", version: SCM_MATERIAL_VERSIONS.fa, material: SCM_MATERIAL_FA },
-        { language: "he", version: SCM_MATERIAL_VERSIONS.he, material: SCM_MATERIAL_HE }
+        { language: "he", version: SCM_MATERIAL_VERSIONS.he, material: SCM_MATERIAL_HE },
+        { language: "hu", version: SCM_MATERIAL_VERSIONS.hu, material: SCM_MATERIAL_HU }
     ],
     fallback: "de",
     whenMissing: "fallback-badge",

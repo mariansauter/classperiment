@@ -10,9 +10,9 @@ import ts from "typescript"
 
 // v0.22.0 (Batch 7, module A): the locale switcher with three or more routed
 // locales (until v0.23 only a preview build had them; since then production
-// routes its live locales, nine since v1.2.0, and shows this menu too, see
+// routes its live locales, ten since v1.3.0, and shows this menu too, see
 // tests/localeSwitcher.test.ts, which also pins the pill row of a build with
-// two). Here a preview build adds the pseudo locale to the nine. The routed
+// two). Here a preview build adds the pseudo locale to the ten. The routed
 // list comes from NEXT_PUBLIC_PREVIEW_LOCALES when the locale modules load,
 // so this file sets the variable before it loads anything from src/ (node
 // --test runs every test file in its own process) and imports nothing from
@@ -105,8 +105,8 @@ function render(locale: string, component: () => React.ReactElement): string {
 
 const entries = (markup: string) => Array.from(markup.matchAll(/<a\b[^>]*data-locale-entry=""[^>]*>(.*?)<\/a>/g))
 
-test("menu: a preview build with fr, es and fr-XA routes the nine live locales and fr-XA in registry order", () => {
-    assert.deepEqual(routing.locales, ["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja", "fr-XA"])
+test("menu: a preview build with fr, es and fr-XA routes the ten live locales and fr-XA in registry order", () => {
+    assert.deepEqual(routing.locales, ["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja", "hu", "fr-XA"])
 })
 
 test("menu: a disclosure button over one link per locale, by native name, without flags", () => {
@@ -114,13 +114,13 @@ test("menu: a disclosure button over one link per locale, by native name, withou
     assert.match(markup, /<button type="button" aria-expanded="false" aria-controls="[^"]+" title="Choose a language"/)
     assert.match(markup, /<nav id="[^"]+" aria-label="Choose a language" hidden=""/)
     const names = entries(markup).map((match) => match[1].replace(/<[^>]+>/g, "").replace(/Preview$/, ""))
-    assert.deepEqual(names, ["English", "Deutsch", "Français", "Español", "Português (Brasil)", "Italiano", "Polski", "Türkçe", "日本語", "Pseudo (fr-XA)"])
+    assert.deepEqual(names, ["English", "Deutsch", "Français", "Español", "Português (Brasil)", "Italiano", "Polski", "Türkçe", "日本語", "Magyar", "Pseudo (fr-XA)"])
     assert.doesNotMatch(markup, /\bfi-|\bfi\b/)
     // the query string survives the switch (a join link's code)
-    assert.deepEqual(entries(markup).map((match) => /href="([^"]+)"/.exec(match[0])?.[1]), ["/en/consent?code=ABC123", "/de/consent?code=ABC123", "/fr/consent?code=ABC123", "/es/consent?code=ABC123", "/pt-BR/consent?code=ABC123", "/it/consent?code=ABC123", "/pl/consent?code=ABC123", "/tr/consent?code=ABC123", "/ja/consent?code=ABC123", "/fr-XA/consent?code=ABC123"])
+    assert.deepEqual(entries(markup).map((match) => /href="([^"]+)"/.exec(match[0])?.[1]), ["/en/consent?code=ABC123", "/de/consent?code=ABC123", "/fr/consent?code=ABC123", "/es/consent?code=ABC123", "/pt-BR/consent?code=ABC123", "/it/consent?code=ABC123", "/pl/consent?code=ABC123", "/tr/consent?code=ABC123", "/ja/consent?code=ABC123", "/hu/consent?code=ABC123", "/fr-XA/consent?code=ABC123"])
     // every entry's name in its own language; the link itself and the Preview
     // tag keep the page language (a screen reader reads "Preview" in it)
-    assert.deepEqual(entries(markup).map((match) => /<span class="min-w-0 flex-1" lang="([^"]+)">/.exec(match[1])?.[1]), ["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja", "fr-XA"])
+    assert.deepEqual(entries(markup).map((match) => /<span class="min-w-0 flex-1" lang="([^"]+)">/.exec(match[1])?.[1]), ["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja", "hu", "fr-XA"])
     for (const match of entries(markup)) {
         assert.doesNotMatch(/^<a\b[^>]*>/.exec(match[0])?.[0] ?? "", /\blang=/)
         assert.equal((match[1].match(/\blang=/g) ?? []).length, 1)
@@ -130,10 +130,10 @@ test("menu: a disclosure button over one link per locale, by native name, withou
 test("menu: the current locale is marked, preview and pseudo locales carry the Preview tag (a live one, verified or not, none)", () => {
     const markup = render("fr", LocaleSwitcher)
     const found = entries(markup)
-    assert.deepEqual(found.map((match) => /aria-current="true"/.test(match[0])), [false, false, true, false, false, false, false, false, false, false])
-    assert.deepEqual(found.map((match) => match[1].includes(">Preview</span>")), [false, false, false, false, false, false, false, false, false, true])
+    assert.deepEqual(found.map((match) => /aria-current="true"/.test(match[0])), [false, false, true, false, false, false, false, false, false, false, false])
+    assert.deepEqual(found.map((match) => match[1].includes(">Preview</span>")), [false, false, false, false, false, false, false, false, false, false, true])
     // the check mark only on the current entry
-    assert.deepEqual(found.map((match) => match[1].includes("lucide-check")), [false, false, true, false, false, false, false, false, false, false])
+    assert.deepEqual(found.map((match) => match[1].includes("lucide-check")), [false, false, true, false, false, false, false, false, false, false, false])
 })
 
 test("menu: the trigger shows the code on phones and the name from sm, and names itself for screen readers", () => {

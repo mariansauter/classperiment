@@ -7,7 +7,7 @@ import { LOCALE_REGISTRY } from "@/lib/locale"
 const { en, de } = LOCALE_REGISTRY
 
 // v0.22.0: with three or more routed locales (production since v0.23: the
-// nine live ones) the switcher is a menu. Its trigger and this fallback
+// ten live ones) the switcher is a menu. Its trigger and this fallback
 // share these classes, so the header keeps its size when Suspense resolves.
 // The trigger shows the current locale's code on phones and its name from
 // sm on; a 44-px target on touch screens.

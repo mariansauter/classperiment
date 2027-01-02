@@ -35,7 +35,7 @@ test("coverage.json lists every font file with its current size (run scripts/fon
     }
 })
 
-// The latin-ext files stand in front of the app's fonts for the languages the rule in globals.css names (pl, tr);
+// The latin-ext files stand in front of the app's fonts for the languages the rule in globals.css names (hu, pl, tr);
 // a letter of such a language may come from either file of a family.
 const EXT_LANGUAGES = Array.from(read("src/app/globals.css").matchAll(/html:lang\(([\w-]+)\) body/g), (match) => match[1])
 const LATIN_FILES = Object.keys(files).filter((name) => name.endsWith("-latin.woff2"))
@@ -60,7 +60,7 @@ test("every Latin locale's exemplar characters are in the font files its pages u
 
 test("the latin-ext files: only for languages that need them, with a unicode-range, never through next/font (which would preload them)", () => {
     const css = read("src/app/globals.css")
-    assert.deepEqual([...EXT_LANGUAGES].sort(), ["pl", "tr"])
+    assert.deepEqual([...EXT_LANGUAGES].sort(), ["hu", "pl", "tr"])
     for (const code of EXT_LANGUAGES) {
         const info = LOCALE_REGISTRY[code as keyof typeof LOCALE_REGISTRY]
         assert.ok(Array.from(info.exemplarChars).some((char) => LATIN_FILES.some((name) => !covers(files[name], char.codePointAt(0) as number))), `${code}: the latin files have all its letters`)

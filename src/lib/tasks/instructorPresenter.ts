@@ -2664,6 +2664,7 @@ const labels = {
     teRunsAr: `${LABEL_PREFIX}.teRunsAr`,
     teRunsFa: `${LABEL_PREFIX}.teRunsFa`,
     teRunsHe: `${LABEL_PREFIX}.teRunsHe`,
+    teRunsHu: `${LABEL_PREFIX}.teRunsHu`,
     teItemsTitle: `${LABEL_PREFIX}.teItemsTitle`,
     teItemDifference: `${LABEL_PREFIX}.teItemDifference`,
     teTagTrue: `${LABEL_PREFIX}.teTagTrue`,
@@ -4539,7 +4540,8 @@ const presenterDefinitions: Record<string, PresenterTaskDefinition> = {
                     ja: { id: "runsJa", label: `Runs with the Japanese statements (${TE_MATERIALS.ja.version})`, labelKey: labels.teRunsJa, value: countValue(), compute: (runs) => ({ amount: teRunsInLanguage(runs, "ja") }), when: teLanguageRow("ja") },
                     ar: { id: "runsAr", label: `Runs with the Arabic statements (${TE_MATERIALS.ar.version})`, labelKey: labels.teRunsAr, value: countValue(), compute: (runs) => ({ amount: teRunsInLanguage(runs, "ar") }), when: teLanguageRow("ar") },
                     fa: { id: "runsFa", label: `Runs with the Persian statements (${TE_MATERIALS.fa.version})`, labelKey: labels.teRunsFa, value: countValue(), compute: (runs) => ({ amount: teRunsInLanguage(runs, "fa") }), when: teLanguageRow("fa") },
-                    he: { id: "runsHe", label: `Runs with the Hebrew statements (${TE_MATERIALS.he.version})`, labelKey: labels.teRunsHe, value: countValue(), compute: (runs) => ({ amount: teRunsInLanguage(runs, "he") }), when: teLanguageRow("he") }
+                    he: { id: "runsHe", label: `Runs with the Hebrew statements (${TE_MATERIALS.he.version})`, labelKey: labels.teRunsHe, value: countValue(), compute: (runs) => ({ amount: teRunsInLanguage(runs, "he") }), when: teLanguageRow("he") },
+                    hu: { id: "runsHu", label: `Runs with the Hungarian statements (${TE_MATERIALS.hu.version})`, labelKey: labels.teRunsHu, value: countValue(), compute: (runs) => ({ amount: teRunsInLanguage(runs, "hu") }), when: teLanguageRow("hu") }
                 })
             ],
             warnings: [
@@ -4559,7 +4561,7 @@ const presenterDefinitions: Record<string, PresenterTaskDefinition> = {
             difference: { label: "Repeated − new", labelKey: labels.teItemDifference },
             value: truthRatingValue(),
             // v0.23: the German rows as before, then the rows of the English (Batch 11), French,
-            // Spanish, Italian, Portuguese, Greek, Polish, Turkish, Chinese, Japanese, Arabic, Persian and Hebrew sets ("fr:ME1"; truthEffectLogic.ts teItemValues), so a
+            // Spanish, Italian, Portuguese, Greek, Polish, Turkish, Chinese, Japanese, Arabic, Persian, Hebrew and Hungarian sets ("fr:ME1"; truthEffectLogic.ts teItemValues), so a
             // French rating never counts under a German sentence; a set's rows appear only
             // while a run of that set rated one of them (group), the German ones also when
             // nobody rated anything, so a German class sees its 24 rows only

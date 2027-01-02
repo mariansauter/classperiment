@@ -43,6 +43,11 @@
 // stand as \u200c. The version ids mix two scripts: copy them, never
 // retype them; not yet read by a native speaker.
 //
+// January 2027: the Hungarian translation, pasted from internal/lang-wave/hu/material/
+// truth_effect/hu.json (hu.notes.md): "Csillagászat HU 1". The same ids, lists, topics, truth
+// values and numbers, with a decimal comma and, from five digits on, a no-break space
+// between thousands; not yet read by a native speaker.
+//
 // A page in one of these languages gets its own set; every other page gets
 // the German set with the "Task language: German" notice.
 //
@@ -63,7 +68,7 @@ export type TeList = "A" | "B"
 // what a statement is about; three false distance statements per list
 export type TeTopic = "orbit" | "rotation" | "size" | "distance"
 // the material languages (the Brazilian set has the base language "pt")
-export type TeLanguage = "de" | "en" | "fr" | "es" | "it" | "pt" | "el" | "pl" | "tr" | "zh" | "ja" | "ar" | "fa" | "he"
+export type TeLanguage = "de" | "en" | "fr" | "es" | "it" | "pt" | "el" | "pl" | "tr" | "zh" | "ja" | "ar" | "fa" | "he" | "hu"
 
 export interface TeStatement {
     // ME1 … NE4, the specification's ids (the same in every language)
@@ -640,6 +645,41 @@ const HE: TeTranslation = {
     checkedOn: "2026-11-13"
 }
 
+// hu: delivered as hu.json (January 2027)
+const HU: TeTranslation = {
+    version: "Csillagászat HU 1",
+    language: "hu",
+    rows: [
+        ["ME1", "A", "orbit", true, "A Merkúr körülbelül 88 földi nap alatt kerüli meg a Napot.", "kb. 88 nap."],
+        ["ME2", "A", "size", false, "A Merkúr sugara körülbelül 6100 kilométer.", "a sugara kb. 2440 km."],
+        ["ME3", "B", "rotation", true, "A Merkúr körülbelül 59 földi nap alatt fordul meg egyszer a saját tengelye körül.", "kb. 59 nap."],
+        ["ME4", "B", "distance", false, "A Merkúr átlagos távolsága a Naptól körülbelül 140 millió kilométer.", "átlagosan kb. 58 millió km."],
+        ["VE1", "A", "orbit", true, "A Vénusz körülbelül 225 földi nap alatt kerüli meg a Napot.", "kb. 225 nap."],
+        ["VE2", "B", "size", false, "A Vénusz egyenlítői átmérője körülbelül 8100 kilométer.", "kb. 12\u00a0104 km."],
+        ["VE3", "B", "rotation", true, "A Vénusz körülbelül 243 földi nap alatt fordul meg egyszer a saját tengelye körül.", "kb. 243 nap."],
+        ["VE4", "A", "distance", false, "A Vénusz átlagos távolsága a Naptól körülbelül 180 millió kilométer.", "átlagosan kb. 108 millió km."],
+        ["MA1", "A", "rotation", true, "A Mars körülbelül 24,6 óra alatt fordul meg egyszer a saját tengelye körül.", "kb. 24,6 óra."],
+        ["MA2", "A", "orbit", false, "Egy év a Marson körülbelül 430 földi napig tart.", "kb. 687 földi nap."],
+        ["MA3", "B", "size", true, "A Mars sugara körülbelül 3390 kilométer.", "kb. 3390 km."],
+        ["MA4", "B", "distance", false, "A Mars átlagos távolsága a Naptól körülbelül 380 millió kilométer.", "átlagosan kb. 228 millió km."],
+        ["JU1", "A", "orbit", true, "A Jupiter körülbelül 12 földi év alatt kerüli meg a Napot.", "kb. 12 év."],
+        ["JU2", "B", "rotation", false, "A Jupiter körülbelül 30 óra alatt fordul meg egyszer a saját tengelye körül.", "kb. 9,9 óra."],
+        ["JU3", "B", "size", true, "A Jupiter sugara körülbelül 70\u00a0000 kilométer.", "kerekített érték (pontosabban 69\u00a0911 km)."],
+        ["JU4", "A", "distance", false, "A Jupiter átlagos távolsága a Naptól körülbelül 440 millió kilométer.", "átlagosan kb. 778 millió km."],
+        ["SA1", "A", "rotation", true, "A Szaturnusz körülbelül 10,7 óra alatt fordul meg egyszer a saját tengelye körül.", "kb. 10,7 óra."],
+        ["SA2", "A", "orbit", false, "A Szaturnusz körülbelül 17 földi év alatt kerüli meg a Napot.", "kb. 29,4 év."],
+        ["SA3", "B", "size", true, "A Szaturnusz egyenlítői átmérője körülbelül 120\u00a0500 kilométer.", "kb. 120\u00a0500 km."],
+        ["SA4", "B", "distance", false, "A Szaturnusz átlagos távolsága a Naptól körülbelül 2,4 milliárd kilométer.", "átlagosan kb. 1,4 milliárd km."],
+        ["NE1", "A", "orbit", true, "A Neptunusz körülbelül 165 földi év alatt kerüli meg a Napot.", "kb. 165 év."],
+        ["NE2", "B", "rotation", false, "A Neptunusz körülbelül 38 óra alatt fordul meg egyszer a saját tengelye körül.", "kb. 16 óra."],
+        ["NE3", "B", "size", true, "A Neptunusz egyenlítői átmérője körülbelül 49\u00a0500 kilométer.", "kerekített érték (pontosabban 49\u00a0528 km)."],
+        ["NE4", "A", "distance", false, "A Neptunusz átlagos távolsága a Naptól körülbelül 2,7 milliárd kilométer.", "átlagosan kb. 4,5 milliárd km."]
+    ],
+    practiceSentence: "Egy hét 7 napból áll.",
+    names: { mercury: "Merkúr", venus: "Vénusz", mars: "Mars", jupiter: "Jupiter", saturn: "Szaturnusz", neptune: "Neptunusz" },
+    checkedOn: "2026-11-13"
+}
+
 function translatedMaterial(translation: TeTranslation): TeMaterial {
     return {
         version: translation.version,
@@ -677,10 +717,11 @@ export const TE_MATERIALS: Readonly<Record<TeLanguage, TeMaterial>> = {
     ja: translatedMaterial(JA),
     ar: translatedMaterial(AR),
     fa: translatedMaterial(FA),
-    he: translatedMaterial(HE)
+    he: translatedMaterial(HE),
+    hu: translatedMaterial(HU)
 }
 
-export const TE_LANGUAGES: readonly TeLanguage[] = ["de", "en", "fr", "es", "it", "pt", "el", "pl", "tr", "zh", "ja", "ar", "fa", "he"]
+export const TE_LANGUAGES: readonly TeLanguage[] = ["de", "en", "fr", "es", "it", "pt", "el", "pl", "tr", "zh", "ja", "ar", "fa", "he", "hu"]
 
 // the HTML lang of a material's sentences (the Portuguese set is Brazilian;
 // the registry's shared helper)
@@ -689,7 +730,7 @@ export function teLangTag(language: TeLanguage): string {
 }
 
 // the material registry's spec (src/lib/tasks/material): a page in English,
-// French, Spanish, Italian, Portuguese, Greek, Polish, Turkish, Chinese, Japanese, Arabic, Persian or Hebrew gets its own set; every other page
+// French, Spanish, Italian, Portuguese, Greek, Polish, Turkish, Chinese, Japanese, Arabic, Persian, Hebrew or Hungarian gets its own set; every other page
 // gets the German one with the "Task language" notice. "by-version":
 // the item overview keeps the languages apart (truthEffectLogic.ts teItemValues)
 export const TE_MATERIAL_SPEC: TaskMaterialSpec<TeMaterial> = {

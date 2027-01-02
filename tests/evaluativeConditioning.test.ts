@@ -744,8 +744,8 @@ test("simulate class: fresh complete runs of the assigned factors, scored by the
 
 // --- v0.23 (Batch 10): the material of fr, es, it and pt ---------------------------------------------
 
-// English since batch 11 (internal/batch11-english), four further languages since batch 10, Greek, Polish, Turkish, Chinese and Japanese since December 2026, Arabic, Persian and Hebrew since January 2027
-const FURTHER_LANGUAGES = [["en", "en", "ec-word-en-v1"], ["fr", "fr", "ec-word-fr-v1"], ["es", "es", "ec-word-es-v1"], ["it", "it", "ec-word-it-v1"], ["pt-BR", "pt", "ec-word-pt-BR-v1"], ["el", "el", "ec-word-el-v1"], ["pl", "pl", "ec-word-pl-v1"], ["tr", "tr", "ec-word-tr-v1"], ["zh-CN", "zh", "ec-word-zh-v1"], ["ja", "ja", "ec-word-ja-v1"], ["ar", "ar", "ec-word-ar-v1"], ["fa", "fa", "ec-word-fa-v1"], ["he", "he", "ec-word-he-v1"]] as const
+// English since batch 11 (internal/batch11-english), four further languages since batch 10, Greek, Polish, Turkish, Chinese and Japanese since December 2026, Arabic, Persian, Hebrew and Hungarian since January 2027
+const FURTHER_LANGUAGES = [["en", "en", "ec-word-en-v1"], ["fr", "fr", "ec-word-fr-v1"], ["es", "es", "ec-word-es-v1"], ["it", "it", "ec-word-it-v1"], ["pt-BR", "pt", "ec-word-pt-BR-v1"], ["el", "el", "ec-word-el-v1"], ["pl", "pl", "ec-word-pl-v1"], ["tr", "tr", "ec-word-tr-v1"], ["zh-CN", "zh", "ec-word-zh-v1"], ["ja", "ja", "ec-word-ja-v1"], ["ar", "ar", "ec-word-ar-v1"], ["fa", "fa", "ec-word-fa-v1"], ["he", "he", "ec-word-he-v1"], ["hu", "hu", "ec-word-hu-v1"]] as const
 // a run of another material version: the same records (the plan depends on the ids only), its own version
 const inVersion = (records: EcRecord[], version: string): EcRecord[] => records.map((record) => (record.kind === "end" ? { ...record, materialVersion: version, uiLanguage: version.split("-")[2] } : record))
 const summaryIn = (version: string, scenario: Scenario = {}) => computeEcSummary(inVersion(run(scenario), version)) as unknown as Record<string, unknown>
@@ -758,7 +758,7 @@ const OWN_LETTERS: Partial<Record<string, { initials: Record<EcNameId, string>; 
 }
 
 test("material per language: every variant keeps the German shape (six names by their initials, CVCV, Daku apart, twelve words P1-N4 in group order, 19 different strings) under its own version", () => {
-    assert.deepEqual(EC_MATERIAL_SPEC.variants.map((variant) => [variant.language, variant.version]), [["de", "ec-word-de-v1"], ["en", "ec-word-en-v1"], ["fr", "ec-word-fr-v1"], ["es", "ec-word-es-v1"], ["it", "ec-word-it-v1"], ["pt", "ec-word-pt-BR-v1"], ["el", "ec-word-el-v1"], ["pl", "ec-word-pl-v1"], ["tr", "ec-word-tr-v1"], ["zh", "ec-word-zh-v1"], ["ja", "ec-word-ja-v1"], ["ar", "ec-word-ar-v1"], ["fa", "ec-word-fa-v1"], ["he", "ec-word-he-v1"]])
+    assert.deepEqual(EC_MATERIAL_SPEC.variants.map((variant) => [variant.language, variant.version]), [["de", "ec-word-de-v1"], ["en", "ec-word-en-v1"], ["fr", "ec-word-fr-v1"], ["es", "ec-word-es-v1"], ["it", "ec-word-it-v1"], ["pt", "ec-word-pt-BR-v1"], ["el", "ec-word-el-v1"], ["pl", "ec-word-pl-v1"], ["tr", "ec-word-tr-v1"], ["zh", "ec-word-zh-v1"], ["ja", "ec-word-ja-v1"], ["ar", "ec-word-ar-v1"], ["fa", "ec-word-fa-v1"], ["he", "ec-word-he-v1"], ["hu", "ec-word-hu-v1"]])
     assert.equal(EC_MATERIAL_SPEC.fallback, "de")
     assert.equal(EC_MATERIAL_SPEC.pooling, "by-version")
     for (const variant of EC_MATERIAL_SPEC.variants) {
@@ -805,6 +805,8 @@ test("material per language: every variant keeps the German shape (six names by 
     assert.deepEqual([...EC_NAME_IDS.map((id) => ecMaterialOfLanguage("ar").names[id]), ecMaterialOfLanguage("ar").practiceName], ["رالو", "تيشا", "لوغي", "موكي", "سوتا", "فيزو", "داكو"])
     assert.deepEqual([...EC_NAME_IDS.map((id) => ecMaterialOfLanguage("fa").names[id]), ecMaterialOfLanguage("fa").practiceName], ["رافو", "تیسی", "لادو", "موکی", "سانو", "واپی", "داکو"])
     assert.deepEqual([...EC_NAME_IDS.map((id) => ecMaterialOfLanguage("he").names[id]), ecMaterialOfLanguage("he").practiceName], ["ריגי", "טולו", "לוגה", "מיבו", "סוזה", "ויטי", "דאקו"])
+    // Hungarian: three names replaced, Daku for the practice
+    assert.deepEqual([...EC_NAME_IDS.map((id) => ecMaterialOfLanguage("hu").names[id]), ecMaterialOfLanguage("hu").practiceName], ["Ranu", "Tovo", "Lefa", "Mebo", "Sigu", "Vepi", "Daku"])
     assert.deepEqual(ecMaterialOfLanguage("en").words.map((entry) => entry.word), ["joy", "friendship", "affection", "delight", "quarrel", "anger", "disgust", "frustration", "cupboard", "folder", "switch", "container"])
     // the English words: lower case a to z, at most 11 letters (the 280 px stimulus box; German up to 12)
     for (const entry of ecMaterialOfLanguage("en").words) {
@@ -823,13 +825,14 @@ test("material per language: every variant keeps the German shape (six names by 
     assert.deepEqual(ecMaterialOfLanguage("ar").words.map((entry) => entry.word), ["سعادة", "صداقة", "أمان", "ضحك", "شجار", "غضب", "تقزز", "إحباط", "طاولة", "ملف", "مسطرة", "علبة"])
     assert.deepEqual(ecMaterialOfLanguage("fa").words.map((entry) => entry.word), ["خوشحالی", "دوستی", "آرامش", "محبت", "دعوا", "عصبانیت", "نفرت", "ناامیدی", "صندلی", "پوشه", "دستگیره", "کابینت"])
     assert.deepEqual(ecMaterialOfLanguage("he").words.map((entry) => entry.word), ["הנאה", "ידידות", "חיבה", "צחוק", "מריבה", "כעס", "גועל", "אכזבה", "שולחן", "קלסר", "מגירה", "מזלג"])
+    assert.deepEqual(ecMaterialOfLanguage("hu").words.map((entry) => entry.word), ["öröm", "barátság", "szeretet", "jókedv", "veszekedés", "harag", "undor", "csalódás", "asztal", "mappa", "kapcsoló", "szekrény"])
     // the German pin stays as it was; a language without a set reads the German one (batch 11: "en" has its own)
     assert.equal(ecMaterialOfLanguage("de"), EC_MATERIAL)
     assert.equal(ecMaterialOfLanguage("nl"), EC_MATERIAL)
     assert.notEqual(ecMaterialOfLanguage("en"), EC_MATERIAL)
 })
 
-test("a page in en, fr, es, it, pt-BR, el, pl, tr, zh-CN, ja, ar, fa or he gets its own names, words and version; de and de-AT get the German set", () => {
+test("a page in en, fr, es, it, pt-BR, el, pl, tr, zh-CN, ja, ar, fa, he or hu gets its own names, words and version; de and de-AT get the German set", () => {
     for (const [locale, language, version] of FURTHER_LANGUAGES) {
         const resolved = resolveMaterial(EC_MATERIAL_SPEC, locale)
         assert.deepEqual([resolved.materialLanguage, resolved.version, resolved.isFallback], [language, version, false], locale)
@@ -848,7 +851,7 @@ test("a page in en, fr, es, it, pt-BR, el, pl, tr, zh-CN, ja, ar, fa or he gets 
     assert.deepEqual([resolveMaterial(EC_MATERIAL_SPEC, "en-US").version, resolveMaterial(EC_MATERIAL_SPEC, "en-US").isFallback], ["ec-word-en-v1", false])
     assert.equal(materialNoticeFor("evaluative_conditioning", "en"), null)
     assert.equal(materialNoticeFor("evaluative_conditioning", "de"), null)
-    assert.deepEqual(materialLanguagesOf("evaluative_conditioning"), ["de", "en", "fr", "es", "it", "pt", "el", "pl", "tr", "zh", "ja", "ar", "fa", "he"])
+    assert.deepEqual(materialLanguagesOf("evaluative_conditioning"), ["de", "en", "fr", "es", "it", "pt", "el", "pl", "tr", "zh", "ja", "ar", "fa", "he", "hu"])
     // the stored version leads back to its material; anything else is German
     for (const variant of EC_MATERIAL_SPEC.variants) {
         assert.equal(ecMaterialOfVersion(variant.version), variant.material)
@@ -896,7 +899,7 @@ test("presenter with further languages: the name figures pool the runs, the word
     // a German (or English) class: nothing new
     assert.equal(germanOnly.itemOverview?.rows.length, 12)
     assert.deepEqual(germanOnly.itemOverview?.rows.map((item) => item.id), ["P1", "P2", "P3", "P4", "U1", "U2", "U3", "U4", "N1", "N2", "N3", "N4"])
-    for (const id of ["runsDe", "runsEn", "runsFr", "runsEs", "runsIt", "runsPt", "runsEl", "runsPl", "runsTr", "runsZh", "runsJa", "runsAr", "runsFa", "runsHe"]) assert.equal(row(germanOnly, id), undefined, id)
+    for (const id of ["runsDe", "runsEn", "runsFr", "runsEs", "runsIt", "runsPt", "runsEl", "runsPl", "runsTr", "runsZh", "runsJa", "runsAr", "runsFa", "runsHe", "runsHu"]) assert.equal(row(germanOnly, id), undefined, id)
     assert.deepEqual(germanOnly.methods?.warnings, [])
     // runs stored from English pages before batch 11 ran the German set (their version): German runs, counted in the
     // row of English screen texts, nothing new otherwise
@@ -961,7 +964,7 @@ test("presenter with further languages: the name figures pool the runs, the word
     assert.equal(row(greek, "runsEl")?.label, "Runs with the Greek material (ec-word-el-v1)")
     assert.equal(lookup(en, row(greek, "runsEl")?.labelKey ?? ""), row(greek, "runsEl")?.label)
     assert.deepEqual(greek.methods?.warnings, [])
-    // a class in each language of the same month and of the next (ar, fa, he): its own twelve rows and lang tag, its own row, no note; the label in the English catalog
+    // a class in each language of the same month and of the next (ar, fa, he, hu): its own twelve rows and lang tag, its own row, no note; the label in the English catalog
     for (const [language, tag, version, id, label] of [
         ["pl", "pl", "ec-word-pl-v1", "runsPl", "Runs with the Polish material (ec-word-pl-v1)"],
         ["tr", "tr", "ec-word-tr-v1", "runsTr", "Runs with the Turkish material (ec-word-tr-v1)"],
@@ -969,7 +972,8 @@ test("presenter with further languages: the name figures pool the runs, the word
         ["ja", "ja", "ec-word-ja-v1", "runsJa", "Runs with the Japanese material (ec-word-ja-v1)"],
         ["ar", "ar", "ec-word-ar-v1", "runsAr", "Runs with the Arabic material (ec-word-ar-v1)"],
         ["fa", "fa", "ec-word-fa-v1", "runsFa", "Runs with the Persian material (ec-word-fa-v1)"],
-        ["he", "he", "ec-word-he-v1", "runsHe", "Runs with the Hebrew material (ec-word-he-v1)"]
+        ["he", "he", "ec-word-he-v1", "runsHe", "Runs with the Hebrew material (ec-word-he-v1)"],
+        ["hu", "hu", "ec-word-hu-v1", "runsHu", "Runs with the Hungarian material (ec-word-hu-v1)"]
     ]) {
         const own = presenterOf(people(version, 2))
         assert.deepEqual(own.itemOverview?.rows.map((item) => item.label), ecMaterialOfLanguage(language).words.map((entry) => entry.word), language)
@@ -1021,7 +1025,7 @@ test("an unknown material version stands in no row (as DRM and the truth effect)
     assert.equal(withUnknown.hero.metric?.count, 3)
     assert.deepEqual(withUnknown.itemOverview?.rows.map((item) => item.id), ["P1", "P2", "P3", "P4", "U1", "U2", "U3", "U4", "N1", "N2", "N3", "N4"])
     assert.equal(withUnknown.itemOverview?.rows[0].cells[0]?.count, 2)
-    for (const id of ["runsDe", "runsFr", "runsEs", "runsIt", "runsPt", "runsEl", "runsPl", "runsTr", "runsZh", "runsJa", "runsAr", "runsFa", "runsHe"]) assert.equal(row(withUnknown, id), undefined, id)
+    for (const id of ["runsDe", "runsFr", "runsEs", "runsIt", "runsPt", "runsEl", "runsPl", "runsTr", "runsZh", "runsJa", "runsAr", "runsFa", "runsHe", "runsHu"]) assert.equal(row(withUnknown, id), undefined, id)
     assert.deepEqual(withUnknown.methods?.warnings, [])
     // a French class with one run of an unknown version: the French row counts the French runs only, no note
     const frenchWithUnknown = presenterOf([...people("ec-word-fr-v1", 2), { ...people("ec-word-fr-v1", 1)[0], materialVersion: "ec-word-fr-v9" }])

@@ -44,6 +44,11 @@
 // a native speaker. The order of each list is part of the set. No capitals; the
 // words hold no vowel signs and no direction marks.
 //
+// Hungarian (January 2027): an own set of the same shape, pasted as delivered
+// (internal/lang-wave/hu/material/affective_priming/hu.json and hu.notes.md);
+// editorial valences, no norms; not yet read by a native speaker. The order of each
+// list is part of the set.
+//
 // A page in one of these languages gets its own set (the exact tag, else
 // its base language: a pt-BR page gets pt); every other page gets the German
 // set with the "Task language" notice. Swapping a
@@ -92,7 +97,7 @@ export const AFP_MATERIAL: AfpMaterial = {
     }
 }
 
-// one set per material language: the German one, the English one of Batch 11, the four of Batch 10, those of December 2026 (el, pl, tr, zh, ja) and those of January 2027 (ar, fa, he), as delivered
+// one set per material language: the German one, the English one of Batch 11, the four of Batch 10, those of December 2026 (el, pl, tr, zh, ja) and those of January 2027 (ar, fa, he, hu), as delivered
 export const AFP_MATERIALS: Readonly<Record<AfpLanguage, AfpMaterial>> = {
     de: AFP_MATERIAL,
     en: {
@@ -302,12 +307,28 @@ export const AFP_MATERIALS: Readonly<Record<AfpLanguage, AfpMaterial>> = {
             primes: { positive: ["נשיקה", "חיבוק"], negative: ["כאב", "עלבון"] },
             targets: { positive: ["טוב", "נהדר"], negative: ["גרוע", "מרגיז"] }
         }
+    },
+    hu: {
+        version: AFP_MATERIAL_VERSIONS.hu,
+        language: "hu",
+        primes: {
+            positive: ["béke", "ajándék", "siker", "nyaralás", "zene", "napfény", "nevetés", "ölelés"],
+            negative: ["baleset", "csalás", "kínzás", "háború", "betegség", "méreg", "félelem", "kudarc"]
+        },
+        targets: {
+            positive: ["kellemes", "kedves", "gyönyörű", "csodálatos", "vidám", "elbűvölő", "remek", "kiváló"],
+            negative: ["pocsék", "kegyetlen", "csúnya", "szörnyű", "gonosz", "undorító", "ellenséges", "szomorú"]
+        },
+        practice: {
+            primes: { positive: ["szerencse", "csók"], negative: ["fájdalom", "veszekedés"] },
+            targets: { positive: ["szép", "szuper"], negative: ["rossz", "borzalmas"] }
+        }
     }
 }
 
 // the material registry's spec (src/lib/tasks/material): one set per
 // material language (German, the fallback, first; then English, the four of
-// Batch 10, Greek, Polish, Turkish, Chinese, Japanese, Arabic, Persian and Hebrew); a page in another language runs the German set with the
+// Batch 10, Greek, Polish, Turkish, Chinese, Japanese, Arabic, Persian, Hebrew and Hungarian); a page in another language runs the German set with the
 // "Task language" notice
 export const AFP_MATERIAL_SPEC: TaskMaterialSpec<AfpMaterial> = defineMaterialSpec<AfpMaterial>({
     taskName: "affective_priming",

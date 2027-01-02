@@ -53,7 +53,7 @@ test("02: the page names its run and its summary when it asks for the deletion, 
     for (const step of ["setShareSummary(false)", "setSendStatus(\"IDLE\")", "setSendMsg(t(\"submission.notShared\"))", "safeLocalStorage.removeItem(queueKey)"]) {
         assert.ok(outcome.includes(step), step)
     }
-    for (const code of ["de", "en", "fr", "es", "it", "pt-BR", "pl", "tr", "ja"]) {
+    for (const code of ["de", "en", "fr", "es", "it", "pt-BR", "pl", "tr", "ja", "hu"]) {
         const messages = JSON.parse(read(`messages/${code}.json`))
         assert.ok(typeof messages.pages.result.submission.notShared === "string" && messages.pages.result.submission.notShared.length > 0, code)
     }

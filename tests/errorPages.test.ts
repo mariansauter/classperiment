@@ -6,15 +6,15 @@ import test from "node:test"
 import { GLOBAL_ERROR_TEXTS, globalErrorLocale } from "../src/lib/globalErrorTexts"
 
 // v0.26 (LANG-9): localised not-found and error pages instead of Next's
-// English defaults, in all nine languages
+// English defaults, in all ten languages
 
 type Tree = { [key: string]: string | Tree }
-const LOCALES = ["en", "de", "fr", "es", "it", "pt-BR", "pl", "ja", "tr"] as const
+const LOCALES = ["en", "de", "fr", "es", "it", "pt-BR", "pl", "ja", "tr", "hu"] as const
 const KEYS = ["notFoundTitle", "notFoundText", "errorTitle", "errorText", "retry", "home"]
 const read = (file: string) => fs.readFileSync(path.resolve(process.cwd(), file), "utf8").replace(/^﻿/, "")
 const errorPages = (locale: string) => ((JSON.parse(read(`messages/${locale}.json`)) as Tree).common as Tree).errorPages as Record<string, string>
 
-test("error pages: the texts exist in all nine languages, plain in English and German, machine drafts in the seven further ones", () => {
+test("error pages: the texts exist in all ten languages, plain in English and German, machine drafts in the eight further ones", () => {
     for (const locale of LOCALES) {
         const texts = errorPages(locale)
         assert.deepEqual(Object.keys(texts), KEYS, locale)
@@ -23,7 +23,7 @@ test("error pages: the texts exist in all nine languages, plain in English and G
     for (const locale of ["en", "de"]) {
         for (const key of KEYS) assert.doesNotMatch(errorPages(locale)[key], /—|–| - /, `${locale}: ${key}`)
     }
-    for (const locale of ["fr", "es", "it", "pt-BR", "pl", "ja", "tr"]) {
+    for (const locale of ["fr", "es", "it", "pt-BR", "pl", "ja", "tr", "hu"]) {
         const status = JSON.parse(read(`scripts/i18n/status/${locale}.status.json`)) as Record<string, string>
         for (const key of KEYS) assert.equal(status[`common.errorPages.${key}`], "machine-draft", `${locale}: ${key}`)
     }
@@ -49,6 +49,7 @@ test("error pages: the last-resort page takes the address's language, else the b
     // a language the site does not have: English
     assert.equal(globalErrorLocale("/", "el"), "en")
     assert.equal(globalErrorLocale("/", "tr-TR"), "tr")
+    assert.equal(globalErrorLocale("/", "hu-HU"), "hu")
     assert.equal(globalErrorLocale("", undefined), "en")
 })
 

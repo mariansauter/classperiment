@@ -41,13 +41,13 @@ function fakeNext(locales: string[]): string {
 
 // v0.22.0 (Batch 7, X2): the preview side derives from the registry, so a
 // further preview language is data only; the live set stays literal (v0.23:
-// the owner switched fr, es, pt-BR and it live, v1.1.0: pl and ja, v1.2.0: tr, so
-// production routes these nine; DECISIONS-B7 §1 and §8).
-const LIVE = ["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja"]
+// the owner switched fr, es, pt-BR and it live, v1.1.0: pl and ja, v1.2.0: tr, v1.3.0: hu, so
+// production routes these ten; DECISIONS-B7 §1 and §8).
+const LIVE = ["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja", "hu"]
 const REGISTRY_ROWS: LocaleRow[] = Object.values(LOCALE_REGISTRY as Record<string, LocaleInfo>).map((info) => ({ code: info.code, status: info.status }))
 const NON_LIVE = REGISTRY_ROWS.filter((row) => row.status === "preview" || row.status === "pseudo").map((row) => row.code)
 
-test("assertProductionLocales: reads the registry like the messages generator (en, de, fr, es, pt-BR, it, pl, tr, ja live; every other row a preview or the pseudo locale)", () => {
+test("assertProductionLocales: reads the registry like the messages generator (en, de, fr, es, pt-BR, it, pl, tr, ja, hu live; every other row a preview or the pseudo locale)", () => {
     const rows = script.loadRegistry(process.cwd())
     assert.deepEqual(rows, REGISTRY_ROWS)
     assert.deepEqual(rows.filter((row) => row.status === "live").map((row) => row.code), LIVE)
@@ -56,7 +56,7 @@ test("assertProductionLocales: reads the registry like the messages generator (e
     assert.ok(NON_LIVE.includes("fr-XA"), "the CI preview build names fr-XA")
 })
 
-test("assertProductionLocales: a production build with the nine live locales passes; a missing one or any further locale fails", () => {
+test("assertProductionLocales: a production build with the ten live locales passes; a missing one or any further locale fails", () => {
     const locales = script.loadRegistry(process.cwd())
     const dirs: string[] = []
     try {
@@ -76,7 +76,7 @@ test("assertProductionLocales: a production build with the nine live locales pas
         // the build of v0.22 (en and de only) no longer passes: each further live locale is missing
         const twoOnly = fakeNext(["en", "de"])
         dirs.push(twoOnly)
-        assert.deepEqual(script.checkBuildOutput(twoOnly, locales), ["fr", "es", "pt-BR", "it", "pl", "tr", "ja"].map((code) => `/${code} (live) has no prerendered route in the build output`))
+        assert.deepEqual(script.checkBuildOutput(twoOnly, locales), ["fr", "es", "pt-BR", "it", "pl", "tr", "ja", "hu"].map((code) => `/${code} (live) has no prerendered route in the build output`))
         assert.match(script.checkBuildOutput(path.join(os.tmpdir(), "cp-next-does-not-exist"), locales)[0], /no build output/)
     } finally {
         for (const dir of dirs) fs.rmSync(dir, { recursive: true, force: true })

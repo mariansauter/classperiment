@@ -9,7 +9,7 @@ import { isBaseLocale, isKnownLocale } from "./info"
 // en and de keep the exact strings of v0.21, style by style: the three German
 // euro styles of the app are pinned here, not unified (Allais groups with a
 // no-break space, delay discounting with a point, endowment not at all).
-// Further registry languages (fr, es, it, pt-BR: live since v0.23; pl, ja: since v1.1.0; tr: since v1.2.0) get the notation of
+// Further registry languages (fr, es, it, pt-BR: live since v0.23; pl, ja: since v1.1.0; tr: since v1.2.0; hu: since v1.3.0) get the notation of
 // Intl.NumberFormat for their number tag with the euro sign: French
 // "1 000 000 €" (U+202F between the groups). The tasks pass their MATERIAL's
 // language, so this notation appears once a task has material in that

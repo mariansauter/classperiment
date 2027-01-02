@@ -15,7 +15,7 @@
 // order (300 ms fixation, the name with "Was this object in the picture?" and
 // "Seen" / "Not seen" on the assigned sides, at most 6 s, an answer ends the
 // item; no correctness, no categories). The names are those of the page's
-// language (German, English, French, Spanish, Italian, Brazilian Portuguese, Greek, Polish, Turkish, Chinese, Japanese, Arabic, Persian, Hebrew;
+// language (German, English, French, Spanish, Italian, Brazilian Portuguese, Greek, Polish, Turkish, Chinese, Japanese, Arabic, Persian, Hebrew, Hungarian;
 // German on a page in any other language, with the notice).
 //
 // Interruptions: during the picture a hidden page, a window without focus, a

@@ -10,7 +10,7 @@ Live deployment: https://classperiment.com (the previous address class.cognimize
 
 - Next.js 16 (App Router, Turbopack builds) + React 19 + TypeScript
 - Tailwind CSS + shadcn-style components
-- next-intl (English and German as base languages; since v0.23 also French, Spanish, Brazilian Portuguese and Italian, since v1.1 Polish and Japanese, since v1.2 Turkish, live with a notice that the translation is not verified yet); every page lives under `/en`, `/de`, `/fr`, `/es`, `/pt-BR`, `/it`, `/pl`, `/tr` or `/ja`, and unprefixed paths redirect there from small server pages (`src/app/<route>/page.tsx`, language from cookie or `Accept-Language`)
+- next-intl (English and German as base languages; since v0.23 also French, Spanish, Brazilian Portuguese and Italian, since v1.1 Polish and Japanese, since v1.2 Turkish, since v1.3 Hungarian, live with a notice that the translation is not verified yet); every page lives under `/en`, `/de`, `/fr`, `/es`, `/pt-BR`, `/it`, `/pl`, `/tr`, `/ja` or `/hu`, and unprefixed paths redirect there from small server pages (`src/app/<route>/page.tsx`, language from cookie or `Accept-Language`)
 - Zustand with local persistence for the student client
 - In-memory server state for live sessions; PostgreSQL (via drizzle-orm) for published class results, one anonymous usage record per session, and feedback entries
 - Hand-rolled WebSocket push for the live instructor dashboard (upgrades at `/api/ws`), with HTTP polling as fallback for both flows

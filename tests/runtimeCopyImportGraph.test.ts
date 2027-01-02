@@ -9,7 +9,7 @@ import { BASE_LOCALES } from "../src/lib/locale/registry"
 // v0.22.0 (Batch 7, B1): the en/de bundle stays as it was. The DOM rewrite
 // (runtimeLocalization.tsx) and the lookup reach the dictionaries of the base
 // locales (en, de) through static imports and every other locale (the live
-// fr, es, it, pt-BR, pl, tr and ja too) only through the dynamic
+// fr, es, it, pt-BR, pl, tr, ja and hu too) only through the dynamic
 // import() calls of the generated locales.ts; the test-only eager entry
 // (all.ts) and the English template are never part of the app's graph.
 

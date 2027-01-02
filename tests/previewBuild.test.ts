@@ -13,7 +13,7 @@ import { PREVIEW_ROBOTS, isPreviewBuild } from "../src/lib/seo"
 // next.config.js sends X-Robots-Tag with every response, robots.txt
 // disallows everything, the sitemap is empty. A production build keeps its
 // headers, robots.txt and sitemap as they were. v0.23: fr, es, it and pt-BR
-// are live (v1.1.0: pl and ja, v1.2.0: tr too), so a build that names only them is no
+// are live (v1.1.0: pl and ja, v1.2.0: tr, v1.3.0: hu too), so a build that names only them is no
 // preview build any more; only the pseudo locale fr-XA or a preview row makes one.
 
 const ROOT = process.cwd()
@@ -24,7 +24,7 @@ function source(rel: string): string {
     return fs.readFileSync(path.join(ROOT, rel), "utf8")
 }
 
-const VALUES = [undefined, "", " ", "en", "de", "en,de", "EN, De", "fr", "fr,es", "FR", " es ", "fr-XA", "fr-xa", "it", "pl", "ja", "tr", "pl,el", "zz", "xx,yy", "en,zz", "de,fr-XA", ",,fr,,"]
+const VALUES = [undefined, "", " ", "en", "de", "en,de", "EN, De", "fr", "fr,es", "FR", " es ", "fr-XA", "fr-xa", "it", "pl", "ja", "tr", "hu", "pl,el", "zz", "xx,yy", "en,zz", "de,fr-XA", ",,fr,,"]
 
 test("preview build: next.config.js's rule (scripts/i18n/previewBuild.cjs) equals the app's (enabledLocales + isPreviewBuild)", () => {
     for (const raw of VALUES) {
@@ -32,12 +32,12 @@ test("preview build: next.config.js's rule (scripts/i18n/previewBuild.cjs) equal
         assert.equal(previewBuild.isPreviewBuild(raw), isPreviewBuild(enabled), String(raw))
         assert.deepEqual(previewBuild.previewLocalesOf(raw), enabled.filter((code) => !(LIVE_LOCALES as readonly string[]).includes(code)), String(raw))
     }
-    // the test run itself is a production build: the nine live locales, no preview
+    // the test run itself is a production build: the ten live locales, no preview
     assert.equal(isPreviewBuild(), false)
     assert.equal(isPreviewBuild(["en", "de"]), false)
-    assert.equal(isPreviewBuild(["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja"]), false)
-    assert.equal(isPreviewBuild(["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja", "fr-XA"]), true)
-    assert.equal(previewBuild.isPreviewBuild("fr,es,it,pt-BR,pl,ja,tr"), false, "naming live locales makes no preview build")
+    assert.equal(isPreviewBuild(["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja", "hu"]), false)
+    assert.equal(isPreviewBuild(["en", "de", "fr", "es", "pt-BR", "it", "pl", "tr", "ja", "hu", "fr-XA"]), true)
+    assert.equal(previewBuild.isPreviewBuild("fr,es,it,pt-BR,pl,ja,tr,hu"), false, "naming live locales makes no preview build")
     assert.equal(previewBuild.isPreviewBuild("fr-XA"), true)
     assert.equal(previewBuild.isPreviewBuild("el"), true, "a preview row makes one")
 })

@@ -45,7 +45,7 @@ const SESSION_TASKS = [
 ].sort()
 
 // the page locales a student may have (the six routed ones, the Greek preview, regional forms, a tag outside the registry)
-const PAGE_LOCALES = ["en", "de", "fr", "es", "it", "pt-BR", "el", "en-US", "de-AT", "fr-CA", "pt", "nl", "zz", "pl", "tr", "zh-CN", "ja", "ar", "fa", "he"]
+const PAGE_LOCALES = ["en", "de", "fr", "es", "it", "pt-BR", "el", "en-US", "de-AT", "fr-CA", "pt", "nl", "zz", "pl", "tr", "zh-CN", "ja", "ar", "fa", "he", "hu"]
 
 test("the setting exists exactly for the tasks with language-dependent material, with their languages", () => {
     const withSetting = Object.keys(taskDefinitions).filter(hasSessionMaterialLanguage).sort()
@@ -79,7 +79,7 @@ test("a stored or requested value counts only if it is one of the task's languag
 })
 
 test("the create page starts with the lecturer's page language if the task has material in it, else the task's fallback for that page", () => {
-    // truth_effect: de en fr es it pt el pl tr zh ja ar fa he, fallback de
+    // truth_effect: de en fr es it pt el pl tr zh ja ar fa he hu, fallback de
     assert.equal(defaultSessionMaterialLanguage("truth_effect", "de"), "de")
     assert.equal(defaultSessionMaterialLanguage("truth_effect", "en"), "en")
     assert.equal(defaultSessionMaterialLanguage("truth_effect", "it"), "it")
@@ -92,6 +92,7 @@ test("the create page starts with the lecturer's page language if the task has m
     assert.equal(defaultSessionMaterialLanguage("truth_effect", "ar"), "ar")
     assert.equal(defaultSessionMaterialLanguage("truth_effect", "fa"), "fa")
     assert.equal(defaultSessionMaterialLanguage("truth_effect", "he"), "he")
+    assert.equal(defaultSessionMaterialLanguage("truth_effect", "hu"), "hu")
     assert.equal(defaultSessionMaterialLanguage("truth_effect", "nl"), "de")
     // semantic_priming: de en, fallback en
     assert.equal(defaultSessionMaterialLanguage("semantic_priming", "de"), "de")

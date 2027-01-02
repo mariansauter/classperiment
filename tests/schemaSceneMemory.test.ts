@@ -610,13 +610,13 @@ test("duration: the model mirrors the runner's numbers; the catalogue shows 3-5 
 
 // --- v0.23 (Batch 10): the object names of fr, es, it and pt -----------------------------------------
 
-// English since batch 11 (internal/batch11-english), four further languages since batch 10, Greek, Polish, Turkish, Chinese and Japanese since December 2026, Arabic, Persian and Hebrew since January 2027
-const FURTHER_LANGUAGES = [["en", "en", "scm-en-own-v1"], ["fr", "fr", "scm-fr-own-v1"], ["es", "es", "scm-es-own-v1"], ["it", "it", "scm-it-own-v1"], ["pt-BR", "pt", "scm-pt-BR-own-v1"], ["el", "el", "scm-el-own-v1"], ["pl", "pl", "scm-pl-own-v1"], ["tr", "tr", "scm-tr-own-v1"], ["zh-CN", "zh", "scm-zh-own-v1"], ["ja", "ja", "scm-ja-own-v1"], ["ar", "ar", "scm-ar-own-v1"], ["fa", "fa", "scm-fa-own-v1"], ["he", "he", "scm-he-own-v1"]] as const
+// English since batch 11 (internal/batch11-english), four further languages since batch 10, Greek, Polish, Turkish, Chinese and Japanese since December 2026, Arabic, Persian, Hebrew and Hungarian since January 2027
+const FURTHER_LANGUAGES = [["en", "en", "scm-en-own-v1"], ["fr", "fr", "scm-fr-own-v1"], ["es", "es", "scm-es-own-v1"], ["it", "it", "scm-it-own-v1"], ["pt-BR", "pt", "scm-pt-BR-own-v1"], ["el", "el", "scm-el-own-v1"], ["pl", "pl", "scm-pl-own-v1"], ["tr", "tr", "scm-tr-own-v1"], ["zh-CN", "zh", "scm-zh-own-v1"], ["ja", "ja", "scm-ja-own-v1"], ["ar", "ar", "scm-ar-own-v1"], ["fa", "fa", "scm-fa-own-v1"], ["he", "he", "scm-he-own-v1"], ["hu", "hu", "scm-hu-own-v1"]] as const
 // a run of another material version: the same records (the form depends on the ids only), its own version
 const inVersion = (records: ScmRecord[], version: string): ScmRecord[] => records.map((record) => (record.kind === "end" ? { ...record, materialVersion: version } : record))
 
 test("material per language: the same 16 objects, kinds, forms and places as German under names of their own; 16 different names, the size examples apart", () => {
-    assert.deepEqual(SCM_MATERIAL_SPEC.variants.map((variant) => [variant.language, variant.version]), [["de", "scm-de-own-v1"], ["en", "scm-en-own-v1"], ["fr", "scm-fr-own-v1"], ["es", "scm-es-own-v1"], ["it", "scm-it-own-v1"], ["pt", "scm-pt-BR-own-v1"], ["el", "scm-el-own-v1"], ["pl", "scm-pl-own-v1"], ["tr", "scm-tr-own-v1"], ["zh", "scm-zh-own-v1"], ["ja", "scm-ja-own-v1"], ["ar", "scm-ar-own-v1"], ["fa", "scm-fa-own-v1"], ["he", "scm-he-own-v1"]])
+    assert.deepEqual(SCM_MATERIAL_SPEC.variants.map((variant) => [variant.language, variant.version]), [["de", "scm-de-own-v1"], ["en", "scm-en-own-v1"], ["fr", "scm-fr-own-v1"], ["es", "scm-es-own-v1"], ["it", "scm-it-own-v1"], ["pt", "scm-pt-BR-own-v1"], ["el", "scm-el-own-v1"], ["pl", "scm-pl-own-v1"], ["tr", "scm-tr-own-v1"], ["zh", "scm-zh-own-v1"], ["ja", "scm-ja-own-v1"], ["ar", "scm-ar-own-v1"], ["fa", "scm-fa-own-v1"], ["he", "scm-he-own-v1"], ["hu", "scm-hu-own-v1"]])
     assert.equal(SCM_MATERIAL_SPEC.fallback, "de")
     assert.equal(SCM_MATERIAL_SPEC.pooling, "by-version")
     for (const variant of SCM_MATERIAL_SPEC.variants) {
@@ -667,6 +667,8 @@ test("material per language: the same 16 objects, kinds, forms and places as Ger
     assert.deepEqual(scmExamplesOf(scmMaterialOfLanguage("fa")).map((example) => example.de), ["سیب", "کلید"])
     assert.deepEqual(scmMaterialOfLanguage("he").objects.map(scmNameOf), ["ספר", "קלסר", "מקלדת", "טלפון", "מנורת שולחן", "לוח שנה", "מעטפה", "מעמד לעטים", "סנפיר צלילה", "סיר בישול", "כפפת אגרוף", "חללית צעצוע", "כינור", "גלגל ים", "כף שתילה", "בובת דובי"])
     assert.deepEqual(scmExamplesOf(scmMaterialOfLanguage("he")).map((example) => example.de), ["תפוח", "מפתח"])
+    assert.deepEqual(scmMaterialOfLanguage("hu").objects.map(scmNameOf), ["könyv", "iratrendező", "billentyűzet", "telefon", "asztali lámpa", "naptár", "boríték", "ceruzatartó", "békauszony", "fazék", "bokszkesztyű", "játékrakéta", "hegedű", "úszógumi", "kerti lapát", "plüssmaci"])
+    assert.deepEqual(scmExamplesOf(scmMaterialOfLanguage("hu")).map((example) => example.de), ["alma", "kulcs"])
     // a list of names: 、 in Chinese and Japanese, the Arabic comma in Arabic and Persian, a comma everywhere else
     assert.deepEqual(SCM_MATERIAL_SPEC.variants.filter((variant) => scmNameSeparator(variant.language) === "\u060c ").map((variant) => variant.language), ["ar", "fa"])
     assert.equal(scmNameSeparator("he"), ", ")
@@ -680,7 +682,7 @@ test("material per language: the same 16 objects, kinds, forms and places as Ger
     assert.deepEqual(Object.keys(SCM_MATERIAL), ["version", "objects", "slots"])
 })
 
-test("a page in en, fr, es, it, pt-BR, el, pl, tr, zh-CN, ja, ar, fa or he gets its own names and version; de and de-AT get the German names", () => {
+test("a page in en, fr, es, it, pt-BR, el, pl, tr, zh-CN, ja, ar, fa, he or hu gets its own names and version; de and de-AT get the German names", () => {
     for (const [locale, language, version] of FURTHER_LANGUAGES) {
         const resolved = resolveMaterial(SCM_MATERIAL_SPEC, locale)
         assert.deepEqual([resolved.materialLanguage, resolved.version, resolved.isFallback], [language, version, false], locale)
@@ -696,7 +698,7 @@ test("a page in en, fr, es, it, pt-BR, el, pl, tr, zh-CN, ja, ar, fa or he gets 
     assert.deepEqual([resolveMaterial(SCM_MATERIAL_SPEC, "en-US").materialLanguage, resolveMaterial(SCM_MATERIAL_SPEC, "en-US").isFallback], ["en", false])
     assert.equal(materialNoticeFor("schema_scene_memory", "en"), null)
     assert.equal(materialNoticeFor("schema_scene_memory", "de"), null)
-    assert.deepEqual(materialLanguagesOf("schema_scene_memory"), ["de", "en", "fr", "es", "it", "pt", "el", "pl", "tr", "zh", "ja", "ar", "fa", "he"])
+    assert.deepEqual(materialLanguagesOf("schema_scene_memory"), ["de", "en", "fr", "es", "it", "pt", "el", "pl", "tr", "zh", "ja", "ar", "fa", "he", "hu"])
     for (const variant of SCM_MATERIAL_SPEC.variants) {
         assert.equal(scmMaterialOfVersion(variant.version), variant.material)
         assert.equal(scmMaterialLanguageOfVersion(variant.version), variant.language)
@@ -744,7 +746,7 @@ test("presenter with further languages: the figures pool the runs, the table per
     const germanOnly = presenterOf([...people("scm-de-own-v1", 2), ...people("scm-de-own-v1", 2, 3).map((summary) => ({ ...summary, uiLanguage: "en" }))])
     assert.equal(germanOnly.itemOverview?.rows.length, 16)
     assert.ok(germanOnly.itemOverview?.rows.every((item) => /^[TU][1-8]$/.test(item.id) && item.lang === "de"))
-    for (const id of ["runsDe", "runsEn", "runsFr", "runsEs", "runsIt", "runsPt", "runsEl", "runsPl", "runsTr", "runsZh", "runsJa", "runsAr", "runsFa", "runsHe"]) assert.equal(row(germanOnly, id), undefined, id)
+    for (const id of ["runsDe", "runsEn", "runsFr", "runsEs", "runsIt", "runsPt", "runsEl", "runsPl", "runsTr", "runsZh", "runsJa", "runsAr", "runsFa", "runsHe", "runsHu"]) assert.equal(row(germanOnly, id), undefined, id)
     assert.deepEqual(germanOnly.methods?.warnings, [])
     assert.equal("panelData" in germanOnly, false)
     // an English class (batch 11): the English rows under "en:", its own row, no note; with a stored German run: both and the note
@@ -782,7 +784,7 @@ test("presenter with further languages: the figures pool the runs, the table per
     assert.equal(row(greek, "runsEl")?.amount, 2)
     assert.equal(row(greek, "runsEl")?.label, "Runs with the Greek object names (scm-el-own-v1)")
     assert.deepEqual(greek.methods?.warnings, [])
-    // a class in each language of the same month and of the next (ar, fa, he): its own sixteen rows and lang tag, its own row, no note
+    // a class in each language of the same month and of the next (ar, fa, he, hu): its own sixteen rows and lang tag, its own row, no note
     for (const [language, tag, version, id, label] of [
         ["pl", "pl", "scm-pl-own-v1", "runsPl", "Runs with the Polish object names (scm-pl-own-v1)"],
         ["tr", "tr", "scm-tr-own-v1", "runsTr", "Runs with the Turkish object names (scm-tr-own-v1)"],
@@ -790,7 +792,8 @@ test("presenter with further languages: the figures pool the runs, the table per
         ["ja", "ja", "scm-ja-own-v1", "runsJa", "Runs with the Japanese object names (scm-ja-own-v1)"],
         ["ar", "ar", "scm-ar-own-v1", "runsAr", "Runs with the Arabic object names (scm-ar-own-v1)"],
         ["fa", "fa", "scm-fa-own-v1", "runsFa", "Runs with the Persian object names (scm-fa-own-v1)"],
-        ["he", "he", "scm-he-own-v1", "runsHe", "Runs with the Hebrew object names (scm-he-own-v1)"]
+        ["he", "he", "scm-he-own-v1", "runsHe", "Runs with the Hebrew object names (scm-he-own-v1)"],
+        ["hu", "hu", "scm-hu-own-v1", "runsHu", "Runs with the Hungarian object names (scm-hu-own-v1)"]
     ]) {
         const own = presenterOf(people(version, 2))
         assert.deepEqual(own.itemOverview?.rows.map((item) => item.label), scmMaterialOfLanguage(language).objects.map(scmNameOf), language)
@@ -816,7 +819,7 @@ test("presenter with further languages: the figures pool the runs, the table per
     const read = (locale: string) => JSON.parse(fs.readFileSync(path.resolve(process.cwd(), `messages/${locale}.json`), "utf8")) as Record<string, unknown>
     const lookup = (messages: Record<string, unknown>, key: string) => key.split(".").reduce<unknown>((node, part) => (node && typeof node === "object" ? (node as Record<string, unknown>)[part] : undefined), messages)
     for (const messages of [read("en"), read("de")]) {
-        for (const id of ["De", "En", "Fr", "Es", "It", "Pt", "El", "Pl", "Tr", "Zh", "Ja", "Ar", "Fa", "He"]) assert.equal(typeof lookup(messages, `pages.instructorSession.results.presenter.labels.scmRuns${id}`), "string", id)
+        for (const id of ["De", "En", "Fr", "Es", "It", "Pt", "El", "Pl", "Tr", "Zh", "Ja", "Ar", "Fa", "He", "Hu"]) assert.equal(typeof lookup(messages, `pages.instructorSession.results.presenter.labels.scmRuns${id}`), "string", id)
         assert.equal(typeof lookup(messages, "pages.instructorSession.results.presenter.methodsWarnings.schema_scene_memory_mixedLanguages"), "string")
     }
 })
@@ -854,7 +857,7 @@ test("an unknown material version stands in no row (as DRM and the truth effect)
     assert.equal(withUnknown.hero.metric?.count, 3)
     assert.equal(withUnknown.itemOverview?.rows.length, 16)
     assert.equal(total(withUnknown, "T1"), 2)
-    for (const id of ["runsDe", "runsEn", "runsFr", "runsEs", "runsIt", "runsPt", "runsEl", "runsPl", "runsTr", "runsZh", "runsJa", "runsAr", "runsFa", "runsHe"]) assert.equal(row(withUnknown, id), undefined, id)
+    for (const id of ["runsDe", "runsEn", "runsFr", "runsEs", "runsIt", "runsPt", "runsEl", "runsPl", "runsTr", "runsZh", "runsJa", "runsAr", "runsFa", "runsHe", "runsHu"]) assert.equal(row(withUnknown, id), undefined, id)
     assert.deepEqual(withUnknown.methods?.warnings, [])
     // an Italian class with one run of an unknown version: the Italian row counts the Italian runs only, no note
     const italianWithUnknown = presenterOf([...people("scm-it-own-v1", 2), { ...people("scm-it-own-v1", 1)[0], materialVersion: "scm-it-own-v9" }])

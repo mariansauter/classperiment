@@ -34,7 +34,7 @@ import { readSessionMaterialLanguage } from "./sessionLanguage"
 // tasks have English material as well: an English page shows no
 // "whenFallback" notice, and the two "always" tasks say "Task language:
 // English." there, as the French page names French; de keeps the v0.21 rule.
-// Since December 2026 the same holds for Greek, Polish, Turkish, Chinese and Japanese, since January 2027 for Arabic, Persian and Hebrew pages (material in these languages).
+// Since December 2026 the same holds for Greek, Polish, Turkish, Chinese and Japanese, since January 2027 for Arabic, Persian, Hebrew and Hungarian pages (material in these languages).
 export type MaterialNoticeShow = "always" | "whenFallback"
 
 export interface MaterialNoticeSpec {
@@ -130,7 +130,7 @@ export function materialNoticeFor(taskName: string, uiLocale: string, sessionLan
 
 // The language a task's badge names in the catalogue and on the
 // instructions screen, or null. Only a UI locale other than en and de gets
-// one (since v0.23 also in production, on the fr, es, it and pt-BR pages, since v1.1.0 on pl and ja, since v1.2.0 on tr),
+// one (since v0.23 also in production, on the fr, es, it and pt-BR pages, since v1.1.0 on pl and ja, since v1.2.0 on tr, since v1.3.0 on hu),
 // and only for a task whose words come in another language (its material falls
 // back); neutral material and language-tagged shapes get none. v0.25: with
 // the session's material language (decision 5; the create page's choice, a

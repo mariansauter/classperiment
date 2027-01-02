@@ -7,7 +7,7 @@ import { LOCALE_REGISTRY, type AppLocale } from "./registry"
 // at build time into the server and the client bundle alike, so both see the
 // same list (a name without the prefix would reach the server only and give
 // the switcher a different list than the router). Production never sets it
-// and routes the live locales: en, de, fr, es, pt-BR, it, pl, tr and ja (v1.2.0).
+// and routes the live locales: en, de, fr, es, pt-BR, it, pl, tr, ja and hu (v1.3.0).
 
 const REGISTRY_CODES = Object.keys(LOCALE_REGISTRY) as AppLocale[]
 

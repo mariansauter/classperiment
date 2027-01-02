@@ -96,8 +96,8 @@ export const GENERIC_COLUMNS: readonly GenericColumn[] = [
     {
         name: "ui_locale",
         kind: "text",
-        en: "The language of the page the student ran the task on (en, de, fr, es, it, pt-BR, pl, ja or tr), as the run recorded it. Empty when the run recorded none: runs sent before Classperiment 0.23, and a summary that already had the most keys a run may send (64).",
-        de: "Die Sprache der Seite, auf der die Aufgabe lief (en, de, fr, es, it, pt-BR, pl, ja oder tr), so wie der Durchlauf sie gespeichert hat. Leer, wenn der Durchlauf keine gespeichert hat: Durchläufe, die vor Classperiment 0.23 gesendet wurden, und eine Zusammenfassung, die schon die größte erlaubte Zahl von Schlüsseln (64) hatte."
+        en: "The language of the page the student ran the task on (en, de, fr, es, it, pt-BR, pl, ja, tr or hu), as the run recorded it. Empty when the run recorded none: runs sent before Classperiment 0.23, and a summary that already had the most keys a run may send (64).",
+        de: "Die Sprache der Seite, auf der die Aufgabe lief (en, de, fr, es, it, pt-BR, pl, ja, tr oder hu), so wie der Durchlauf sie gespeichert hat. Leer, wenn der Durchlauf keine gespeichert hat: Durchläufe, die vor Classperiment 0.23 gesendet wurden, und eine Zusammenfassung, die schon die größte erlaubte Zahl von Schlüsseln (64) hatte."
     },
     {
         name: "material_language",

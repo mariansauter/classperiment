@@ -65,9 +65,9 @@ suite enforces that all registries stay in sync — run it early and often.
   course details that would identify them: name the role only ("a
   lecturer's wish", "a QA helper"). Literature references (authors and year
   of a published work, a norm set or a dataset) and named paradigms are fine.
-- The platform runs in nine languages: English and German are the base
+- The platform runs in ten languages: English and German are the base
   languages and complete; French, Spanish, Brazilian Portuguese, Italian,
-  Polish, Japanese and Turkish
+  Polish, Japanese, Turkish and Hungarian
   are live with a notice that the translation is not verified yet (see
   "Adding a language"). New UI copy goes through `messages/en.json` +
   `messages/de.json` with exact leaf-key parity (enforced by the smoke
@@ -88,8 +88,8 @@ suite enforces that all registries stay in sync — run it early and often.
   legal pages are never machine-translated: a further language's module
   needs `review` (`reviewedBy`), otherwise the page shows English with a
   notice.
-- Besides en and de, fr, es, it, pt-BR, pl, ja and tr are live with sparse message files:
-  a new or changed English text needs its text in all seven as well, and
+- Besides en and de, fr, es, it, pt-BR, pl, ja, tr and hu are live with sparse message files:
+  a new or changed English text needs its text in all eight as well, and
   `tests/messagesDrift.test.ts` fails until it has one (after editing their
   files by hand, run `node scripts/i18n/messagesDrift.cjs --write`; see
   `scripts/i18n/README.md`).
@@ -102,7 +102,7 @@ A further language is data, not code: every step below adds files for the
 new code (for example `fr`) or an entry in a data file, and nothing else. A
 new language starts as `preview` and is visible only in a preview build;
 production keeps exactly the live languages (en, de, and since v0.23 fr, es,
-pt-BR and it, since v1.1 pl and ja, since v1.2 tr) until the owner switches a language to `live`. A live
+pt-BR and it, since v1.1 pl and ja, since v1.2 tr, since v1.3 hu) until the owner switches a language to `live`. A live
 language keeps `verified: false` until a native speaker has read it: its
 pages then show a notice with a link to English (outside the student's way
 through a task). Switching a language live changes routing, the language

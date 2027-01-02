@@ -46,6 +46,11 @@
 // The shadda of the Arabic evaluation labels belongs to them: no fold of vowel signs here.
 // The Persian plural labels hold a half-space (\u200c).
 //
+// Hungarian (January 2027): an own set by the method of the German one, pasted as
+// delivered, labels included (internal/lang-wave/hu/material/iat_flowers_insects/
+// hu.json and hu.notes.md); no norms, no published list; not yet read by a native
+// speaker.
+//
 // The material is the one source of the labels: the runner, the category
 // overview, the side rails and the swap notice of section 5 read them from
 // the run's set. A page in one of these languages gets its own set (the
@@ -103,7 +108,7 @@ export const IAT_MATERIAL: IatMaterial = {
     }
 }
 
-// one set per material language: the German one, the English one of Batch 11, the four of Batch 10, those of December 2026 (el, pl, tr, zh, ja) and those of January 2027 (ar, fa, he), as delivered
+// one set per material language: the German one, the English one of Batch 11, the four of Batch 10, those of December 2026 (el, pl, tr, zh, ja) and those of January 2027 (ar, fa, he, hu), as delivered
 export const IAT_MATERIALS: Readonly<Record<IatLanguage, IatMaterial>> = {
     de: IAT_MATERIAL,
     en: {
@@ -391,12 +396,34 @@ export const IAT_MATERIALS: Readonly<Record<IatLanguage, IatMaterial>> = {
             pleasant: ["אהבה", "מתנה", "צחוק", "תענוג", "חיוך"],
             unpleasant: ["כאב", "שנאה", "פחד", "עצבות", "גועל"]
         }
+    },
+    hu: {
+        version: IAT_MATERIAL_VERSIONS.hu,
+        language: "hu",
+        labels: {
+            flowers: "Virágok",
+            insects: "Rovarok",
+            pleasant: "Kellemes",
+            unpleasant: "Kellemetlen"
+        },
+        combinedLabels: {
+            "flowers+pleasant": "Virágok vagy kellemes",
+            "flowers+unpleasant": "Virágok vagy kellemetlen",
+            "insects+pleasant": "Rovarok vagy kellemes",
+            "insects+unpleasant": "Rovarok vagy kellemetlen"
+        },
+        words: {
+            flowers: ["tulipán", "szegfű", "orchidea", "liliom", "pipacs"],
+            insects: ["hangya", "szúnyog", "darázs", "csótány", "poloska"],
+            pleasant: ["öröm", "szeretet", "béke", "boldogság", "nevetés"],
+            unpleasant: ["fájdalom", "gyűlölet", "háború", "bánat", "undor"]
+        }
     }
 }
 
 // the material registry's spec (src/lib/tasks/material): one set per
 // material language (German, the fallback, first; then English, the four of
-// Batch 10, Greek, Polish, Turkish, Chinese, Japanese, Arabic, Persian and Hebrew); a page in another language runs the German set with the
+// Batch 10, Greek, Polish, Turkish, Chinese, Japanese, Arabic, Persian, Hebrew and Hungarian); a page in another language runs the German set with the
 // "Task language" notice
 export const IAT_MATERIAL_SPEC: TaskMaterialSpec<IatMaterial> = defineMaterialSpec<IatMaterial>({
     taskName: "iat_flowers_insects",

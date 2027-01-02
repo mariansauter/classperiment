@@ -15,7 +15,7 @@ test("usage locale: each routed locale is stored as itself, anything else as nul
     assert.equal(matchLocale("en"), "en")
     assert.equal(matchLocale("de"), "de")
     // v0.23: the live languages are routed in a build without the preview variable
-    for (const code of ["fr", "es", "it", "pt-BR", "pl", "tr", "ja"]) assert.equal(matchLocale(code), code, code)
+    for (const code of ["fr", "es", "it", "pt-BR", "pl", "tr", "ja", "hu"]) assert.equal(matchLocale(code), code, code)
     for (const value of [undefined, "", "xx", "zz", "el"]) assert.equal(matchLocale(value), null, String(value))
     // the pseudo locale is not routed; as a tag it falls back to its base language, French
     assert.equal(matchLocale("fr-XA"), "fr")

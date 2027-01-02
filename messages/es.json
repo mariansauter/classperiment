@@ -262,7 +262,7 @@
         "title": "Conviene saber",
         "items": {
           "duration": "Con la configuración predeterminada, la tarea en sí dura entre medio minuto y unos seis minutos, según la tarea; la duración estimada aparece junto a cada una.",
-          "languages": "Disponible en inglés y alemán; el español, el francés, el italiano, el portugués de Brasil, el polaco, el japonés y el turco son nuevos y aún no se han revisado.",
+          "languages": "Disponible en inglés y alemán; el español, el francés, el italiano, el portugués de Brasil, el polaco, el japonés, el turco y el húngaro son nuevos y aún no se han revisado.",
           "devices": "Funciona en el navegador de un teléfono, una tableta o un portátil.",
           "csv": "Los resultados se pueden exportar como archivo CSV.",
           "feedback": "¿Preguntas o problemas? Para eso está el enlace “Comentarios” del pie de página."
@@ -1883,6 +1883,7 @@
             "teRunsAr": "Rondas con las afirmaciones en árabe (علم الفلك AR 1)",
             "teRunsFa": "Rondas con las afirmaciones en persa (نجوم FA 1)",
             "teRunsHe": "Rondas con las afirmaciones en hebreo (אסטרונומיה HE 1)",
+            "teRunsHu": "Rondas con las afirmaciones en húngaro (Csillagászat HU 1)",
             "teItemsTitle": "Las afirmaciones una por una",
             "teItemDifference": "Repetidas − nuevas",
             "teTagTrue": "verdadera",
@@ -2259,6 +2260,7 @@
             "scmRunsAr": "Rondas con los nombres de los objetos en árabe (scm-ar-own-v1)",
             "scmRunsFa": "Rondas con los nombres de los objetos en persa (scm-fa-own-v1)",
             "scmRunsHe": "Rondas con los nombres de los objetos en hebreo (scm-he-own-v1)",
+            "scmRunsHu": "Rondas con los nombres de los objetos en húngaro (scm-hu-own-v1)",
             "scmPresentTypical": "Presentes, típicos",
             "scmPresentUnusual": "Presentes, inusuales",
             "scmMissingTypical": "Ausentes, típicos",
@@ -2442,6 +2444,7 @@
             "ecRunsAr": "Rondas con el material en árabe (ec-word-ar-v1)",
             "ecRunsFa": "Rondas con el material en persa (ec-word-fa-v1)",
             "ecRunsHe": "Rondas con el material en hebreo (ec-word-he-v1)",
+            "ecRunsHu": "Rondas con el material en húngaro (ec-word-hu-v1)",
             "materialVersionRuns": "Rondas con la versión del material {version}",
             "ecTimingOff": "Fases de emparejamiento desviadas más de 50 ms de lo previsto (suma de todas las rondas)",
             "ecTimingMax": "Mayor desviación de una fase de emparejamiento respecto a lo previsto, mediana entre personas",

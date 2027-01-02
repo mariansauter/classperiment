@@ -262,7 +262,7 @@
         "title": "Bilmekte fayda var",
         "items": {
           "duration": "Varsayılan ayarlarla görev, türüne göre yarım dakika ile yaklaşık altı dakika arasında sürer. Tahmini süre her görevin yanında yazar.",
-          "languages": "İngilizce ve Almanca kullanılabilir. Türkçe, Fransızca, İspanyolca, İtalyanca, Brezilya Portekizcesi, Lehçe ve Japonca yenidir, son okumaları henüz yapılmadı.",
+          "languages": "İngilizce ve Almanca kullanılabilir. Türkçe, Fransızca, İspanyolca, İtalyanca, Brezilya Portekizcesi, Lehçe, Japonca ve Macarca yenidir, son okumaları henüz yapılmadı.",
           "devices": "Telefon, tablet ya da dizüstü bilgisayarda, tarayıcıda çalışır.",
           "csv": "Sonuçları CSV dosyası olarak dışa aktarabilirsiniz.",
           "feedback": "Sorunuz ya da bir sorun mu var? Sayfanın altındaki geri bildirim bağlantısını kullanın."
@@ -1883,6 +1883,7 @@
             "teRunsAr": "Arapça ifadelerle yapılan katılımlar (علم الفلك AR 1)",
             "teRunsFa": "Farsça ifadelerle yapılan katılımlar (نجوم FA 1)",
             "teRunsHe": "İbranice ifadelerle yapılan katılımlar (אסטרונומיה HE 1)",
+            "teRunsHu": "Macarca ifadelerle yapılan katılımlar (Csillagászat HU 1)",
             "teItemsTitle": "İfadeler tek tek",
             "teItemDifference": "Tekrarlanan − yeni",
             "teTagTrue": "doğru",
@@ -2259,6 +2260,7 @@
             "scmRunsAr": "Nesne adları Arapça olan katılımlar (scm-ar-own-v1)",
             "scmRunsFa": "Nesne adları Farsça olan katılımlar (scm-fa-own-v1)",
             "scmRunsHe": "Nesne adları İbranice olan katılımlar (scm-he-own-v1)",
+            "scmRunsHu": "Nesne adları Macarca olan katılımlar (scm-hu-own-v1)",
             "scmPresentTypical": "Resimde var, tipik",
             "scmPresentUnusual": "Resimde var, alışılmadık",
             "scmMissingTypical": "Resimde yok, tipik",
@@ -2442,6 +2444,7 @@
             "ecRunsAr": "Materyali Arapça olan katılımlar (ec-word-ar-v1)",
             "ecRunsFa": "Materyali Farsça olan katılımlar (ec-word-fa-v1)",
             "ecRunsHe": "Materyali İbranice olan katılımlar (ec-word-he-v1)",
+            "ecRunsHu": "Materyali Macarca olan katılımlar (ec-word-hu-v1)",
             "materialVersionRuns": "Katılımlar, materyal sürümü: {version}",
             "ecTimingOff": "Süresi plandan 50 ms’den fazla sapan eşleştirme adımları (tüm katılımların toplamı)",
             "ecTimingMax": "Bir eşleştirme adımının plandan en büyük sapması, kişilerin medyanı",

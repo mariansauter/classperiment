@@ -262,7 +262,7 @@
         "title": "Warto wiedzieć",
         "items": {
           "duration": "Przy ustawieniach domyślnych samo zadanie trwa od pół minuty do około sześciu minut, zależnie od zadania. Szacowany czas jest podany przy każdym zadaniu.",
-          "languages": "Dostępny w języku angielskim i niemieckim. Wersje w języku polskim, francuskim, hiszpańskim, włoskim, portugalskim (brazylijskim), japońskim i tureckim są nowe i nie przeszły jeszcze korekty.",
+          "languages": "Dostępny w języku angielskim i niemieckim. Wersje w języku polskim, francuskim, hiszpańskim, włoskim, portugalskim (brazylijskim), japońskim, tureckim i węgierskim są nowe i nie przeszły jeszcze korekty.",
           "devices": "Działa w przeglądarce na telefonie, tablecie lub laptopie.",
           "csv": "Wyniki możesz wyeksportować do pliku CSV.",
           "feedback": "Masz pytanie albo coś nie działa? Użyj linku „Opinia” w stopce."
@@ -1883,6 +1883,7 @@
             "teRunsAr": "Podejścia z arabskimi stwierdzeniami (علم الفلك AR 1)",
             "teRunsFa": "Podejścia z perskimi stwierdzeniami (نجوم FA 1)",
             "teRunsHe": "Podejścia z hebrajskimi stwierdzeniami (אסטרונומיה HE 1)",
+            "teRunsHu": "Podejścia z węgierskimi stwierdzeniami (Csillagászat HU 1)",
             "teItemsTitle": "Poszczególne stwierdzenia",
             "teItemDifference": "Powtórzone − nowe",
             "teTagTrue": "prawdziwe",
@@ -2259,6 +2260,7 @@
             "scmRunsAr": "Podejścia z arabskimi nazwami przedmiotów (scm-ar-own-v1)",
             "scmRunsFa": "Podejścia z perskimi nazwami przedmiotów (scm-fa-own-v1)",
             "scmRunsHe": "Podejścia z hebrajskimi nazwami przedmiotów (scm-he-own-v1)",
+            "scmRunsHu": "Podejścia z węgierskimi nazwami przedmiotów (scm-hu-own-v1)",
             "scmPresentTypical": "Na obrazku, typowe",
             "scmPresentUnusual": "Na obrazku, nietypowe",
             "scmMissingTypical": "Brakujące, typowe",
@@ -2442,6 +2444,7 @@
             "ecRunsAr": "Podejścia z arabskim materiałem (ec-word-ar-v1)",
             "ecRunsFa": "Podejścia z perskim materiałem (ec-word-fa-v1)",
             "ecRunsHe": "Podejścia z hebrajskim materiałem (ec-word-he-v1)",
+            "ecRunsHu": "Podejścia z węgierskim materiałem (ec-word-hu-v1)",
             "materialVersionRuns": "Podejścia z materiałem w wersji {version}",
             "ecTimingOff": "Fazy pokazu par, które odbiegały od planu o ponad 50 ms (suma ze wszystkich podejść)",
             "ecTimingMax": "Największe odchylenie fazy pokazu par od planu, mediana wartości poszczególnych osób",

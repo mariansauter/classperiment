@@ -24,7 +24,8 @@ export const LOCALE_SUGGESTION_TEXTS: Readonly<Record<string, { text: string; ac
     ja: { text: "このページには日本語版もあります。", action: "日本語に切り替える", close: "閉じる" },
     ar: { text: "هذه الصفحة متاحة أيضًا بالعربية.", action: "الانتقال إلى العربية", close: "إغلاق" },
     fa: { text: "این صفحه به فارسی هم در دسترس است.", action: "رفتن به نسخه فارسی", close: "بستن" },
-    he: { text: "הדף הזה זמין גם בעברית.", action: "מעבר לעברית", close: "סגירה" }
+    he: { text: "הדף הזה זמין גם בעברית.", action: "מעבר לעברית", close: "סגירה" },
+    hu: { text: "Ez az oldal magyarul is elérhető.", action: "Váltás magyarra", close: "Bezárás" }
 }
 
 export const LOCALE_SUGGESTION_STORAGE_KEY = "classperiment.localeSuggestion.closed"

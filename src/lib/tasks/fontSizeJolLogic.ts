@@ -11,7 +11,7 @@
 
 import { FSJ_JOL_VALUES, FSJ_SIZES, FSJ_STRUCTURE, FSJ_TIMING } from "./taskMetadata"
 import { FSJ_MATERIAL, type FsjMaterial, type FsjSize } from "./fontSizeJolMaterials"
-import { foldArabic, foldDiacritics, foldGreek, foldHebrew, foldJapanese, foldPersian, foldPolish, foldTurkish, formatEntries, normalizeEntry, scoreFreeRecall, type FreeRecallEntryKind } from "./freeRecallLogic"
+import { foldArabic, foldDiacritics, foldGreek, foldHebrew, foldHungarian, foldJapanese, foldPersian, foldPolish, foldTurkish, formatEntries, normalizeEntry, scoreFreeRecall, type FreeRecallEntryKind } from "./freeRecallLogic"
 import { meanOrNull, medianOrNull } from "./taskMath"
 
 export type { FsjSize } from "./fontSizeJolMaterials"
@@ -208,6 +208,7 @@ export function isFsjEndRecord(record: FsjRecord): record is FsjEndRecord {
 // The Persian pool: the same towards the Persian letters, with or without a
 // half-space, also from an Arabic keyboard (foldPersian).
 // The Hebrew pool: without vowel points, final letters as the ordinary ones (foldHebrew).
+// The Hungarian pool: with or without the accents, ö and ő as o, ü and ű as u (foldHungarian).
 // Chinese and Japanese words are short, and one edit makes another word: these
 // pools have no typo-tolerant pass.
 export function scoreFsjRecall(normalizedEntries: readonly string[], material: FsjMaterial = FSJ_MATERIAL) {
@@ -239,6 +240,8 @@ function fsjFoldOf(material: FsjMaterial): ((value: string) => string) | undefin
             return foldPersian
         case "he":
             return foldHebrew
+        case "hu":
+            return foldHungarian
         default:
             return foldDiacritics
     }

@@ -58,6 +58,10 @@
 //   drm-ar-own-v1
 //   drm-fa-own-v1
 //   drm-he-own-v1
+// Hungarian (January 2027; internal/lang-wave/hu/material/drm_false_recognition/
+// hu.json and hu.notes.md): own lists by the same method and rules; no norms, not yet
+// read by a native speaker:
+//   drm-hu-own-v1
 // The Brazilian material has the material language "pt" (a pt-BR page
 // resolves to it); its version id keeps the delivered spelling. A page whose
 // language has a variant gets it (no notice); every other page the German
@@ -341,8 +345,26 @@ export const DRM_MATERIAL_HE: DrmMaterial = {
     }
 }
 
+// Hungarian (hu.json, January 2027)
+export const DRM_MATERIAL_HU: DrmMaterial = {
+    version: "drm-hu-own-v1",
+    themes: {
+        S: { lure: "alvás", words: ["párna", "horkolás", "éjszaka", "álom", "takaró", "fáradtság", "matrac", "ásítás", "pizsama", "ágy", "pihenés", "ébresztőóra"] },
+        A: { lure: "orvos", words: ["rendelő", "diagnózis", "beteg", "recept", "vizsgálat", "kórház", "sztetoszkóp", "kezelés", "injekció", "védőoltás", "egészség", "gyógyszer"] },
+        F: { lure: "ablak", words: ["üveg", "függöny", "keret", "kilátás", "szellőztetés", "redőny", "reluxa", "párkány", "ajtó", "erkély", "fény", "szúnyogháló"] },
+        M: { lure: "zene", words: ["dallam", "ritmus", "koncert", "hegedű", "gitár", "zongora", "énekes", "hangszer", "karmester", "kotta", "trombita", "fülhallgató"] }
+    },
+    practice: {
+        study: ["labda", "krumpli"],
+        test: [
+            { word: "labda", old: true },
+            { word: "alagút", old: false }
+        ]
+    }
+}
+
 // the material registry's spec (src/lib/tasks/material): German (the
-// fallback), English, then the twelve further languages; a page without a
+// fallback), English, then the thirteen further languages; a page without a
 // variant of its own runs the German set with the "Task language" notice
 export const DRM_MATERIAL_SPEC: TaskMaterialSpec<DrmMaterial> = {
     taskName: "drm_false_recognition",
@@ -361,7 +383,8 @@ export const DRM_MATERIAL_SPEC: TaskMaterialSpec<DrmMaterial> = {
         { language: "ja", version: DRM_MATERIAL_JA.version, material: DRM_MATERIAL_JA },
         { language: "ar", version: DRM_MATERIAL_AR.version, material: DRM_MATERIAL_AR },
         { language: "fa", version: DRM_MATERIAL_FA.version, material: DRM_MATERIAL_FA },
-        { language: "he", version: DRM_MATERIAL_HE.version, material: DRM_MATERIAL_HE }
+        { language: "he", version: DRM_MATERIAL_HE.version, material: DRM_MATERIAL_HE },
+        { language: "hu", version: DRM_MATERIAL_HU.version, material: DRM_MATERIAL_HU }
     ],
     fallback: "de",
     whenMissing: "fallback-badge",

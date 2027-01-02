@@ -43,8 +43,8 @@ test("the notice shows on the consent page (where a join link lands) and on ever
     assert.equal(showsUnverifiedNotice("fr", "/results-archive"), true)
 })
 
-test("v0.23: fr, es, it and pt-BR, v1.1.0: pl and ja, v1.2.0: tr are live and unverified, routed in a build without the preview variable, and show the notice as they did as previews", () => {
-    for (const code of ["fr", "es", "it", "pt-BR", "pl", "tr", "ja"] as const) {
+test("v0.23: fr, es, it and pt-BR, v1.1.0: pl and ja, v1.2.0: tr, v1.3.0: hu are live and unverified, routed in a build without the preview variable, and show the notice as they did as previews", () => {
+    for (const code of ["fr", "es", "it", "pt-BR", "pl", "tr", "ja", "hu"] as const) {
         assert.equal(LOCALE_REGISTRY[code].status, "live", code)
         assert.equal(LOCALE_REGISTRY[code].verified, false, code)
         assert.ok((ENABLED_LOCALES as readonly string[]).includes(code), `${code} is routed`)

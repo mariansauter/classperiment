@@ -262,7 +262,7 @@
         "title": "Bon à savoir",
         "items": {
           "duration": "Avec les réglages par défaut, la passation elle-même dure entre trente secondes et six minutes environ selon la tâche ; la durée estimée figure à côté de chaque tâche.",
-          "languages": "Disponible en anglais et en allemand ; le français, l’espagnol, l’italien, le portugais du Brésil, le polonais, le japonais et le turc sont nouveaux et n’ont pas encore été relus.",
+          "languages": "Disponible en anglais et en allemand ; le français, l’espagnol, l’italien, le portugais du Brésil, le polonais, le japonais, le turc et le hongrois sont nouveaux et n’ont pas encore été relus.",
           "devices": "Fonctionne dans le navigateur, sur téléphone, tablette ou ordinateur portable.",
           "csv": "Vous pouvez exporter les résultats au format CSV.",
           "feedback": "Des questions ou un problème ? Utilisez le lien « Votre avis » en bas de page."
@@ -1883,6 +1883,7 @@
             "teRunsAr": "Passations avec les affirmations en arabe (علم الفلك AR 1)",
             "teRunsFa": "Passations avec les affirmations en persan (نجوم FA 1)",
             "teRunsHe": "Passations avec les affirmations en hébreu (אסטרונומיה HE 1)",
+            "teRunsHu": "Passations avec les affirmations en hongrois (Csillagászat HU 1)",
             "teItemsTitle": "Détail des affirmations",
             "teItemDifference": "Répétées − nouvelles",
             "teTagTrue": "vraie",
@@ -2259,6 +2260,7 @@
             "scmRunsAr": "Passations avec les noms d’objets en arabe (scm-ar-own-v1)",
             "scmRunsFa": "Passations avec les noms d’objets en persan (scm-fa-own-v1)",
             "scmRunsHe": "Passations avec les noms d’objets en hébreu (scm-he-own-v1)",
+            "scmRunsHu": "Passations avec les noms d’objets en hongrois (scm-hu-own-v1)",
             "scmPresentTypical": "Présent, typique",
             "scmPresentUnusual": "Présent, inhabituel",
             "scmMissingTypical": "Absent, typique",
@@ -2442,6 +2444,7 @@
             "ecRunsAr": "Passations avec le matériel arabe (ec-word-ar-v1)",
             "ecRunsFa": "Passations avec le matériel persan (ec-word-fa-v1)",
             "ecRunsHe": "Passations avec le matériel hébreu (ec-word-he-v1)",
+            "ecRunsHu": "Passations avec le matériel hongrois (ec-word-hu-v1)",
             "materialVersionRuns": "Passations avec la version du matériel {version}",
             "ecTimingOff": "Phases d’appariement décalées de plus de 50 ms par rapport au calendrier prévu (somme sur les passations)",
             "ecTimingMax": "Plus grand écart d’une phase d’appariement par rapport au calendrier prévu, médiane sur les personnes",
